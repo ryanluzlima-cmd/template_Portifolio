@@ -161,41 +161,185 @@
                     </article>
 
                     <!-- Card 1: Projetos -->
-                    <article class="leque-card" data-index="1" style="--offset: -1; --abs: 1; --i: 1;">
+                                       <!-- Card 1: Projetos -->
+                    <article class="leque-card card-projetos" data-index="1" style="--offset: -1; --abs: 1; --i: 1;">
+                        <!-- Camada floral decorativa exclusiva do card Meus projetos -->
+                        <div class="card-floral-layer" aria-hidden="true">
+                            <!-- Pétalas flutuantes -->
+                            <div class="card-petals">
+                                <span class="petal petal-1"></span>
+                                <span class="petal petal-2"></span>
+                                <span class="petal petal-3"></span>
+                                <span class="petal petal-4"></span>
+                                <span class="petal petal-5"></span>
+                                <span class="petal petal-6"></span>
+                                <span class="petal petal-7"></span>
+                            </div>
+
+                            <!-- Composição vetorial de margaridas no canto inferior esquerdo -->
+                            <svg class="card-daisies-svg" viewBox="0 0 260 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <radialGradient id="daisyHalo" cx="34%" cy="74%" r="54%">
+                                        <stop offset="0%" stop-color="#FFC414" stop-opacity="0.22" />
+                                        <stop offset="55%" stop-color="#FFC414" stop-opacity="0.06" />
+                                        <stop offset="100%" stop-color="#FFC414" stop-opacity="0" />
+                                    </radialGradient>
+
+                                    <linearGradient id="daisyPetalFront" x1="0" y1="-45" x2="0" y2="-9" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FFFDF8" />
+                                        <stop offset="68%" stop-color="#F6EEDC" />
+                                        <stop offset="100%" stop-color="#DFD2B6" />
+                                    </linearGradient>
+
+                                    <linearGradient id="daisyPetalBack" x1="0" y1="-43" x2="0" y2="-9" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#ECE3D0" />
+                                        <stop offset="72%" stop-color="#D4C7AC" />
+                                        <stop offset="100%" stop-color="#AFA084" />
+                                    </linearGradient>
+
+                                    <radialGradient id="daisyCenter" cx="38%" cy="35%" r="65%">
+                                        <stop offset="0%" stop-color="#FFE680" />
+                                        <stop offset="45%" stop-color="#FFC414" />
+                                        <stop offset="82%" stop-color="#C87E04" />
+                                        <stop offset="100%" stop-color="#6F4000" />
+                                    </radialGradient>
+
+                                    <linearGradient id="daisyStem" x1="16" y1="240" x2="140" y2="90" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#1A3527" />
+                                        <stop offset="55%" stop-color="#315B44" />
+                                        <stop offset="100%" stop-color="#4F8164" />
+                                    </linearGradient>
+
+                                    <linearGradient id="daisyLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#538567" />
+                                        <stop offset="55%" stop-color="#2D543F" />
+                                        <stop offset="100%" stop-color="#173022" />
+                                    </linearGradient>
+
+                                    <g id="daisyPetalF">
+                                        <path d="M 0 -9 C -3.8 -20, -4.6 -35, -1.6 -43.5 C -0.6 -45.5, 0.6 -45.5, 1.6 -43.5 C 4.6 -35, 3.8 -20, 0 -9 Z" fill="url(#daisyPetalFront)" />
+                                        <path d="M 0 -11 L 0 -36" stroke="rgba(168, 142, 96, 0.28)" stroke-width="0.6" stroke-linecap="round" />
+                                    </g>
+
+                                    <g id="daisyPetalB">
+                                        <path d="M 0 -9 C -3.5 -19, -4.2 -33, -1.4 -41 C -0.5 -43, 0.5 -43, 1.4 -41 C 4.2 -33, 3.5 -19, 0 -9 Z" fill="url(#daisyPetalBack)" />
+                                    </g>
+
+                                    <g id="daisyBlossom">
+                                        <!-- Camada posterior de pétalas -->
+                                        <g opacity="0.86">
+                                            <use href="#daisyPetalB" transform="rotate(22.5)" />
+                                            <use href="#daisyPetalB" transform="rotate(67.5)" />
+                                            <use href="#daisyPetalB" transform="rotate(112.5)" />
+                                            <use href="#daisyPetalB" transform="rotate(157.5)" />
+                                            <use href="#daisyPetalB" transform="rotate(202.5)" />
+                                            <use href="#daisyPetalB" transform="rotate(247.5)" />
+                                            <use href="#daisyPetalB" transform="rotate(292.5)" />
+                                            <use href="#daisyPetalB" transform="rotate(337.5)" />
+                                        </g>
+                                        <!-- Camada frontal de pétalas -->
+                                        <g>
+                                            <use href="#daisyPetalF" transform="rotate(0)" />
+                                            <use href="#daisyPetalF" transform="rotate(45)" />
+                                            <use href="#daisyPetalF" transform="rotate(90)" />
+                                            <use href="#daisyPetalF" transform="rotate(135)" />
+                                            <use href="#daisyPetalF" transform="rotate(180)" />
+                                            <use href="#daisyPetalF" transform="rotate(225)" />
+                                            <use href="#daisyPetalF" transform="rotate(270)" />
+                                            <use href="#daisyPetalF" transform="rotate(315)" />
+                                        </g>
+                                        <!-- Miolo dourado com sombreamento e textura sutil -->
+                                        <circle cx="0" cy="0" r="12" fill="rgba(54, 28, 0, 0.55)" />
+                                        <circle cx="0" cy="0" r="10.8" fill="url(#daisyCenter)" />
+                                        <circle cx="0" cy="0" r="7.4" fill="none" stroke="rgba(255, 240, 168, 0.55)" stroke-width="1.2" stroke-dasharray="1.3 2.4" />
+                                        <circle cx="-2.8" cy="-2.8" r="3.6" fill="rgba(255, 248, 204, 0.45)" />
+                                    </g>
+                                </defs>
+
+                                <!-- Brilho ambiente quente atrás do arranjo -->
+                                <rect width="260" height="240" fill="url(#daisyHalo)" />
+
+                                <!-- Caules e folhas discretas em verde botânico escuro -->
+                                <g class="daisy-foliage" opacity="0.88">
+                                    <path d="M 10 244 C 14 190, 26 140, 46 94" stroke="url(#daisyStem)" stroke-width="2.1" stroke-linecap="round" />
+                                    <path d="M 32 246 C 54 202, 86 154, 116 118" stroke="url(#daisyStem)" stroke-width="1.7" stroke-linecap="round" opacity="0.72" />
+                                    <path d="M 22 246 C 46 218, 68 192, 88 166" stroke="url(#daisyStem)" stroke-width="2.4" stroke-linecap="round" />
+                                    <path d="M 48 244 C 94 226, 134 212, 168 198" stroke="url(#daisyStem)" stroke-width="2" stroke-linecap="round" />
+
+                                    <!-- Folhas finas e elegantes -->
+                                    <path d="M 21 170 C 4 156, 2 138, 12 126 C 22 138, 26 154, 21 170 Z" fill="url(#daisyLeaf)" opacity="0.76" />
+                                    <path d="M 44 206 C 32 186, 40 164, 56 156 C 60 174, 56 194, 44 206 Z" fill="url(#daisyLeaf)" opacity="0.74" />
+                                    <path d="M 64 228 C 80 208, 104 202, 124 210 C 106 226, 84 234, 64 228 Z" fill="url(#daisyLeaf)" opacity="0.82" />
+                                    <path d="M 104 222 C 122 214, 140 218, 152 232 C 132 236, 116 232, 104 222 Z" fill="url(#daisyLeaf)" opacity="0.72" />
+                                    <path d="M 34 134 C 50 124, 66 124, 78 134 C 64 142, 48 142, 34 134 Z" fill="url(#daisyLeaf)" opacity="0.64" />
+                                </g>
+
+                                <!-- Margaridas em profundidades, tamanhos e inclinações variadas -->
+                                <g transform="translate(116, 118) rotate(14) scale(0.48, 0.44)" opacity="0.62">
+                                    <use href="#daisyBlossom" />
+                                </g>
+                                <g transform="translate(46, 94) rotate(-18) scale(0.74, 0.68)" opacity="0.88">
+                                    <use href="#daisyBlossom" />
+                                </g>
+                                <g transform="translate(168, 198) rotate(22) scale(0.68, 0.60)" opacity="0.86">
+                                    <use href="#daisyBlossom" />
+                                </g>
+                                <g transform="translate(88, 166) rotate(-8) scale(0.98)">
+                                    <use href="#daisyBlossom" />
+                                </g>
+                            </svg>
+                        </div>
+
                         <div class="card-preview">
                             <span class="card-numero">02</span>
                             <h4>Meus projetos</h4>
-                            <p>BeeFlux, Controle de Gastos e Portfólio Pessoal.</p>
+                            <p>Sistema web para gerenciamento de confeitarias, com foco em organização, estoque, pedidos, receitas e controle financeiro.</p>
                             <span class="card-cta">Abrir →</span>
                         </div>
+
                         <div class="card-conteudo">
                             <div class="card-conteudo-header">
                                 <span class="card-numero">02 / 05</span>
                                 <h3>Meus projetos</h3>
                             </div>
-                            <div class="projeto">
-                                <h4>BeeFlux</h4>
-                                <p><strong>Sistema de gestão para confeitarias</strong></p>
-                                <p>Projeto acadêmico desenvolvido em equipe, com o objetivo de facilitar a administração de pequenas confeitarias. O sistema busca centralizar diferentes atividades administrativas, como controle de estoque, gerenciamento de pedidos, receitas, fornecedores e movimentações financeiras.</p>
-                                <p class="tech">Tecnologias: TypeScript, Node.js, Express e MySQL.</p>
-                                <p><em>Meu envolvimento:</em> Desenvolvimento e organização do banco de dados, estruturação de tabelas e relacionamento entre informações.</p>
-                            </div>
 
-                            <div class="projeto">
-                                <h4>Controle de Gastos</h4>
-                                <p><strong>Aplicação de gerenciamento financeiro pessoal</strong></p>
-                                <p>Projeto desenvolvido para praticar lógica de programação, organização de código e desenvolvimento com TypeScript. A aplicação tem como objetivo permitir o registro e a organização de despesas, utilizando categorias e informações financeiras.</p>
-                                <p class="tech">Tecnologias: TypeScript e Vitest.</p>
-                            </div>
+                            <div class="beeflux-showcase">
+                                <div class="beeflux-topo">
+                                    <span class="beeflux-badge">Projeto em destaque</span>
+                                    <h4 class="beeflux-titulo">BeeFlux</h4>
+                                    <p class="beeflux-subtitulo">Sistema Web de Gerenciamento para Confeitarias</p>
+                                </div>
 
-                            <div class="projeto">
-                                <h4>Portfólio Pessoal</h4>
-                                <p><strong>Meu espaço profissional na internet</strong></p>
-                                <p>Projeto desenvolvido para apresentar minha trajetória acadêmica, habilidades técnicas, experiências e projetos.</p>
-                                <p class="tech">Tecnologias: HTML, CSS e JavaScript.</p>
+                                <div class="beeflux-descricao">
+                                    <p>O <strong>BeeFlux</strong> é um sistema web desenvolvido com o objetivo de auxiliar na organização e no gerenciamento de pequenas confeitarias, centralizando informações sobre produtos, estoque, receitas, pedidos e movimentações financeiras.</p>
+                                </div>
+
+                                <div class="beeflux-divisor" aria-hidden="true"></div>
+
+                                <div class="beeflux-detalhes">
+                                    <div class="beeflux-bloco beeflux-participacao">
+                                        <span class="beeflux-label">Minha participação</span>
+                                        <p>Atuei principalmente no desenvolvimento back-end e na estruturação do banco de dados, contribuindo para a organização do projeto, modelagem de dados, desenvolvimento de funcionalidades e integração entre a aplicação e o banco de dados. Também participei da organização e coordenação das atividades da equipe.</p>
+                                    </div>
+
+                                    <div class="beeflux-bloco beeflux-stack">
+                                        <span class="beeflux-label">Ferramentas e tecnologias utilizadas</span>
+                                        <ul class="beeflux-tags">
+                                            <li>Node.js</li>
+                                            <li>Express</li>
+                                            <li>TypeScript</li>
+                                            <li>JavaScript</li>
+                                            <li>MySQL</li>
+                                            <li>SQL</li>
+                                            <li>HTML</li>
+                                            <li>CSS</li>
+                                        </ul>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </article>
+
 
                     <!-- Card 2: Formação -->
                     <article class="leque-card" data-index="2" style="--offset: 0; --abs: 0; --i: 2;">

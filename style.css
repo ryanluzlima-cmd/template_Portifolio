@@ -368,15 +368,8 @@ header {
 }
 
 /* Sincroniza setas e botão "Voltar" com a cor do card aberto */
+/* Card 01 — Habilidades técnicas: Vermelho (#E82F39) */
 .leque-section:has(.leque-card[data-index="0"].ativo) {
-    --ativo-main: #FFC414;
-    --ativo-rgb: 255, 196, 20;
-    --ativo-glow-rgb: 255, 204, 51;
-    --ativo-light: #FFD44D;
-    --ativo-text-on-solid: #0D0902;
-}
-
-.leque-section:has(.leque-card[data-index="1"].ativo) {
     --ativo-main: #E82F39;
     --ativo-rgb: 232, 47, 57;
     --ativo-glow-rgb: 245, 72, 82;
@@ -384,6 +377,16 @@ header {
     --ativo-text-on-solid: #FFFFFF;
 }
 
+/* Card 02 — Meus projetos: Amarelo (#FFC414) */
+.leque-section:has(.leque-card[data-index="1"].ativo) {
+    --ativo-main: #FFC414;
+    --ativo-rgb: 255, 196, 20;
+    --ativo-glow-rgb: 255, 204, 51;
+    --ativo-light: #FFD44D;
+    --ativo-text-on-solid: #0D0902;
+}
+
+/* Card 03 — Formação acadêmica: Azul (#1785D9) */
 .leque-section:has(.leque-card[data-index="2"].ativo) {
     --ativo-main: #1785D9;
     --ativo-rgb: 23, 133, 217;
@@ -392,6 +395,7 @@ header {
     --ativo-text-on-solid: #FFFFFF;
 }
 
+/* Card 04 — Experiência profissional: Azul-escuro (#211B6B) */
 .leque-section:has(.leque-card[data-index="3"].ativo) {
     --ativo-main: #211B6B;
     --ativo-rgb: 33, 27, 107;
@@ -400,6 +404,7 @@ header {
     --ativo-text-on-solid: #FFFFFF;
 }
 
+/* Card 05 — Objetivos profissionais: Roxo (#6B2392) */
 .leque-section:has(.leque-card[data-index="4"].ativo) {
     --ativo-main: #6B2392;
     --ativo-rgb: 107, 35, 146;
@@ -412,27 +417,9 @@ header {
    IDENTIDADE INDIVIDUAL DOS 5 CARDS
    ========================================= */
 
-/* Card 01 — Amarelo (#FFC414) */
+/* Card 01 — Habilidades técnicas — Vermelho (#E82F39) */
 .leque-card[data-index="0"],
 .indicador[data-index="0"] {
-    --card-main: #FFC414;
-    --card-rgb: 255, 196, 20;
-    --card-glow-rgb: 255, 206, 56;
-    --card-light: #FFD44D;
-    --card-soft: #FFE799;
-    --card-surface-top: rgba(68, 50, 7, 0.64);
-    --card-surface-mid: rgba(15, 12, 5, 0.95);
-    --card-surface-bottom: rgba(6, 5, 3, 0.98);
-    --card-border: rgba(255, 196, 20, 0.42);
-    --card-border-hover: rgba(255, 214, 84, 0.92);
-    --card-border-active: rgba(255, 196, 20, 0.65);
-    --card-pill-bg: linear-gradient(135deg, #FFD44D 0%, #FFC414 100%);
-    --card-text-on-solid: #0D0902;
-}
-
-/* Card 02 — Vermelho (#E82F39) */
-.leque-card[data-index="1"],
-.indicador[data-index="1"] {
     --card-main: #E82F39;
     --card-rgb: 232, 47, 57;
     --card-glow-rgb: 245, 74, 84;
@@ -448,7 +435,25 @@ header {
     --card-text-on-solid: #FFFFFF;
 }
 
-/* Card 03 — Azul (#1785D9) */
+/* Card 02 — Meus projetos — Amarelo (#FFC414) */
+.leque-card[data-index="1"],
+.indicador[data-index="1"] {
+    --card-main: #FFC414;
+    --card-rgb: 255, 196, 20;
+    --card-glow-rgb: 255, 206, 56;
+    --card-light: #FFD44D;
+    --card-soft: #FFE799;
+    --card-surface-top: rgba(68, 50, 7, 0.64);
+    --card-surface-mid: rgba(15, 12, 5, 0.95);
+    --card-surface-bottom: rgba(6, 5, 3, 0.98);
+    --card-border: rgba(255, 196, 20, 0.42);
+    --card-border-hover: rgba(255, 214, 84, 0.92);
+    --card-border-active: rgba(255, 196, 20, 0.65);
+    --card-pill-bg: linear-gradient(135deg, #FFD44D 0%, #FFC414 100%);
+    --card-text-on-solid: #0D0902;
+}
+
+/* Card 03 — Formação acadêmica — Azul (#1785D9) */
 .leque-card[data-index="2"],
 .indicador[data-index="2"] {
     --card-main: #1785D9;
@@ -466,7 +471,7 @@ header {
     --card-text-on-solid: #FFFFFF;
 }
 
-/* Card 04 — Azul-escuro (#211B6B) */
+/* Card 04 — Experiência profissional — Azul-escuro (#211B6B) */
 .leque-card[data-index="3"],
 .indicador[data-index="3"] {
     --card-main: #211B6B;
@@ -484,7 +489,7 @@ header {
     --card-text-on-solid: #FFFFFF;
 }
 
-/* Card 05 — Roxo (#6B2392) */
+/* Card 05 — Objetivos profissionais — Roxo (#6B2392) */
 .leque-card[data-index="4"],
 .indicador[data-index="4"] {
     --card-main: #6B2392;
@@ -651,7 +656,7 @@ header {
         inset 0 0 28px rgba(var(--card-glow-rgb), 0.18);
     opacity: 0;
     pointer-events: none;
-    z-index: 2;
+    z-index: 3;
     transition: opacity 0.38s ease;
 }
 
@@ -797,11 +802,236 @@ header {
 }
 
 /* =========================================
+   CAMADA FLORAL — MARGARIDAS & PÉTALAS (CARD 02)
+   ========================================= */
+.card-floral-layer {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.card-daisies-svg {
+    position: absolute;
+    left: -10px;
+    bottom: -10px;
+    width: 124px;
+    height: auto;
+    opacity: 0.34;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.72));
+    transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.45s ease,
+                transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: bottom left;
+}
+
+.card-projetos:hover .card-daisies-svg {
+    opacity: 0.48;
+}
+
+.leque-section.espalhado .card-projetos.ativo .card-daisies-svg {
+    left: -8px;
+    bottom: -8px;
+    width: 235px;
+    opacity: 0.86;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 18px rgba(255, 196, 20, 0.16));
+}
+
+/* Pétalas soltas flutuantes */
+.card-petals {
+    position: absolute;
+    inset: 0;
+    opacity: 0.55;
+    transition: opacity 0.45s ease;
+}
+
+.leque-section.espalhado .card-projetos.ativo .card-petals {
+    opacity: 0.95;
+}
+
+.petal {
+    position: absolute;
+    display: block;
+    border-radius: 52% 48% 54% 46% / 76% 74% 26% 24%;
+    background: linear-gradient(
+        160deg,
+        rgba(255, 253, 246, 0.94) 0%,
+        rgba(246, 236, 210, 0.80) 64%,
+        rgba(255, 196, 20, 0.28) 100%
+    );
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.45),
+        0 0 8px rgba(255, 196, 20, 0.16);
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.petal-1 {
+    left: 12%;
+    bottom: 14%;
+    width: 7px;
+    height: 18px;
+    --p-max: 0.36;
+    animation: petalDriftA 17s ease-in-out -3s infinite;
+}
+
+.petal-2 {
+    left: 24%;
+    bottom: 8%;
+    width: 6px;
+    height: 15px;
+    --p-max: 0.28;
+    animation: petalDriftB 21s ease-in-out -9s infinite;
+}
+
+.petal-3 {
+    left: 8%;
+    bottom: 28%;
+    width: 8px;
+    height: 20px;
+    --p-max: 0.32;
+    animation: petalDriftC 19s ease-in-out -13s infinite;
+}
+
+.petal-4 {
+    left: 38%;
+    bottom: 12%;
+    width: 6px;
+    height: 14px;
+    --p-max: 0.26;
+    animation: petalDriftD 23s ease-in-out -6s infinite;
+}
+
+.petal-5 {
+    left: 18%;
+    bottom: 22%;
+    width: 7px;
+    height: 17px;
+    --p-max: 0.30;
+    animation: petalDriftB 15s ease-in-out -11s infinite;
+}
+
+.petal-6 {
+    left: 52%;
+    bottom: 16%;
+    width: 5.5px;
+    height: 13px;
+    --p-max: 0.24;
+    animation: petalDriftA 25s ease-in-out -17s infinite;
+}
+
+.petal-7 {
+    left: 30%;
+    bottom: 30%;
+    width: 7.5px;
+    height: 18px;
+    --p-max: 0.28;
+    animation: petalDriftC 20s ease-in-out -4s infinite;
+}
+
+@keyframes petalDriftA {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(-18deg) scale(0.85);
+    }
+    16% {
+        opacity: var(--p-max);
+    }
+    48% {
+        opacity: calc(var(--p-max) * 0.9);
+        transform: translate3d(68px, -78px, 0) rotate(32deg) scale(1);
+    }
+    78% {
+        opacity: calc(var(--p-max) * 0.72);
+        transform: translate3d(132px, -138px, 0) rotate(68deg) scale(0.95);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(185px, -182px, 0) rotate(102deg) scale(0.82);
+    }
+}
+
+@keyframes petalDriftB {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(24deg) scale(0.8);
+    }
+    18% {
+        opacity: var(--p-max);
+    }
+    52% {
+        opacity: calc(var(--p-max) * 0.85);
+        transform: translate3d(110px, -46px, 0) rotate(-28deg) scale(1);
+    }
+    82% {
+        opacity: calc(var(--p-max) * 0.68);
+        transform: translate3d(205px, -96px, 0) rotate(-64deg) scale(0.92);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(265px, -124px, 0) rotate(-98deg) scale(0.78);
+    }
+}
+
+@keyframes petalDriftC {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(-10deg) scale(0.86);
+    }
+    15% {
+        opacity: var(--p-max);
+    }
+    46% {
+        opacity: calc(var(--p-max) * 0.92);
+        transform: translate3d(38px, -94px, 0) rotate(26deg) scale(1.02);
+    }
+    76% {
+        opacity: calc(var(--p-max) * 0.7);
+        transform: translate3d(16px, -168px, 0) rotate(-16deg) scale(0.94);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(62px, -225px, 0) rotate(28deg) scale(0.8);
+    }
+}
+
+@keyframes petalDriftD {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(14deg) scale(0.82);
+    }
+    20% {
+        opacity: var(--p-max);
+    }
+    55% {
+        opacity: calc(var(--p-max) * 0.88);
+        transform: translate3d(92px, -84px, 0) rotate(72deg) scale(0.98);
+    }
+    84% {
+        opacity: calc(var(--p-max) * 0.65);
+        transform: translate3d(168px, -118px, 0) rotate(118deg) scale(0.9);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(220px, -150px, 0) rotate(154deg) scale(0.76);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-petals .petal {
+        animation: none;
+        opacity: 0;
+    }
+}
+
+/* =========================================
    ELEMENTOS INTERNOS — PREVIEW
    ========================================= */
 .card-preview {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -851,6 +1081,12 @@ header {
     margin-bottom: 0;
 }
 
+.card-projetos .card-preview p {
+    font-size: 0.81rem;
+    line-height: 1.46;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
+}
+
 .card-cta {
     display: inline-block;
     font-family: 'Space Grotesk', sans-serif;
@@ -860,6 +1096,7 @@ header {
     margin-top: 12px;
     padding-top: 10px;
     border-top: 1px solid rgba(var(--card-glow-rgb), 0.24);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     transition: color 0.3s ease, text-shadow 0.3s ease, border-color 0.3s ease;
 }
 
@@ -871,7 +1108,7 @@ header {
 
 .card-conteudo {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     display: none;
 }
 
@@ -914,6 +1151,11 @@ header {
         inset 0 0 36px rgba(var(--card-rgb), 0.14);
     padding: 34px;
     z-index: 5;
+}
+
+/* Respiro inferior no card de projetos para valorizar as margaridas sem sobrepor o texto */
+.leque-section.espalhado .card-projetos.ativo {
+    padding-bottom: 64px;
 }
 
 .leque-section.espalhado .leque-card.ativo::before {
@@ -979,6 +1221,164 @@ header {
 
 .leque-card .card-conteudo li::marker {
     color: var(--card-light);
+}
+
+/* =========================================
+   APRESENTAÇÃO DEDICADA — BEEFLUX
+   ========================================= */
+.beeflux-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.beeflux-topo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.beeflux-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--card-soft);
+    background: rgba(var(--card-rgb), 0.14);
+    border: 1px solid rgba(var(--card-glow-rgb), 0.34);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+}
+
+.beeflux-badge::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--card-main);
+    box-shadow: 0 0 8px rgba(var(--card-glow-rgb), 0.9);
+}
+
+.leque-card .card-conteudo .beeflux-titulo {
+    font-size: clamp(1.65rem, 2.8vw, 2.05rem);
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 0;
+    letter-spacing: -0.02em;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85), 0 0 20px rgba(var(--card-glow-rgb), 0.22);
+}
+
+.beeflux-subtitulo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.02rem;
+    font-weight: 500;
+    color: var(--card-light);
+    margin-bottom: 0;
+}
+
+.beeflux-descricao {
+    background: linear-gradient(135deg, rgba(var(--card-rgb), 0.10) 0%, rgba(12, 10, 5, 0.80) 100%);
+    border: 1px solid rgba(var(--card-glow-rgb), 0.22);
+    border-radius: 10px;
+    padding: 18px 22px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 8px 22px rgba(0, 0, 0, 0.34);
+}
+
+.beeflux-descricao p {
+    margin-bottom: 0;
+    font-size: 0.97rem;
+    line-height: 1.72;
+    color: #E2E6EE;
+}
+
+.beeflux-divisor {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, rgba(var(--card-glow-rgb), 0.55) 0%, rgba(var(--card-glow-rgb), 0.16) 55%, transparent 100%);
+}
+
+.beeflux-detalhes {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.beeflux-bloco {
+    background: linear-gradient(155deg, rgba(18, 14, 7, 0.88) 0%, rgba(9, 8, 5, 0.90) 100%);
+    border: 1px solid rgba(var(--card-glow-rgb), 0.24);
+    border-radius: 10px;
+    padding: 20px 22px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 24px rgba(0, 0, 0, 0.42);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.beeflux-bloco:hover {
+    border-color: rgba(var(--card-glow-rgb), 0.48);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.10),
+        0 12px 26px rgba(0, 0, 0, 0.48),
+        0 0 18px rgba(var(--card-glow-rgb), 0.12);
+}
+
+.beeflux-participacao {
+    border-left: 3px solid var(--card-main);
+    box-shadow:
+        inset 12px 0 24px -16px rgba(var(--card-glow-rgb), 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 10px 24px rgba(0, 0, 0, 0.42);
+}
+
+.beeflux-participacao p {
+    margin-bottom: 0;
+    font-size: 0.93rem;
+    line-height: 1.68;
+    color: #D8DDE6;
+}
+
+.beeflux-label {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--card-light);
+    margin-bottom: 12px;
+}
+
+.beeflux-tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.beeflux-tags li {
+    margin: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.80rem;
+    color: var(--card-soft);
+    background: linear-gradient(145deg, rgba(var(--card-rgb), 0.16), rgba(14, 11, 5, 0.86));
+    border: 1px solid rgba(var(--card-glow-rgb), 0.34);
+    padding: 5px 12px;
+    border-radius: 6px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.beeflux-tags li:hover {
+    color: #FFFFFF;
+    border-color: var(--card-light);
+    box-shadow: 0 0 14px rgba(var(--card-glow-rgb), 0.28);
+    transform: translateY(-1px);
 }
 
 /* Setas laterais */
@@ -1111,16 +1511,6 @@ header {
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.projeto:hover {
-    border-color: rgba(var(--card-glow-rgb), 0.45);
-    border-left-color: var(--card-light);
-    box-shadow:
-        inset 12px 0 24px -14px rgba(var(--card-glow-rgb), 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.10),
-        0 12px 26px rgba(0, 0, 0, 0.45),
-        0 0 20px rgba(var(--card-glow-rgb), 0.14);
-}
-
 .projeto:last-child {
     margin-bottom: 0;
 }
@@ -1130,6 +1520,7 @@ header {
     font-size: 0.85rem;
     color: var(--card-soft);
 }
+
 
 
 /* =========================================
@@ -1264,4 +1655,31 @@ footer {
         position: static;
         transform: none;
     }
+        .card-projetos .card-preview p {
+        font-size: 0.75rem;
+        line-height: 1.38;
+    }
+
+    .card-daisies-svg {
+        width: 102px;
+    }
+
+    .leque-section.espalhado .card-projetos.ativo {
+        padding-bottom: 54px;
+    }
+
+    .leque-section.espalhado .card-projetos.ativo .card-daisies-svg {
+        width: 175px;
+        opacity: 0.68;
+    }
+
+    .beeflux-detalhes {
+        grid-template-columns: 1fr;
+    }
+
+    .beeflux-descricao,
+    .beeflux-bloco {
+        padding: 16px 18px;
+    }
+
 }
