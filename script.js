@@ -696,3 +696,591 @@ function initEmeraldCyberWaves() {
     medirContainer();
     iniciarAnimacao();
 }
+
+function initEmeraldMolecularFooter() {
+    const footer = document.getElementById('contato');
+    const canvas = document.getElementById('footerMolecularCanvas');
+    if (!footer || !canvas) return;
+
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
+
+    const PALETA = {
+        menta: '85, 242, 201',     // #55F2C9
+        turquesa: '72, 207, 171',  // #48CFAB
+        medio: '58, 166, 137',     // #3AA689
+        profundo: '44, 125, 103',  // #2C7D67
+        petroleo: '22, 76, 66',    // #164C42
+        gelo: '242, 245, 244'      // #F2F5F4
+    };
+
+    const TWO_PI = Math.PI * 2;
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let prefersReducedMotion = reducedMotionQuery.matches;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let isMobile = false;
+
+    let hexagons = [];
+    let particles = [];
+    let circuitTraces = [];
+
+    let elapsedTime = 0;
+    let lastTimestamp = 0;
+    let rafId = null;
+    let isPageVisible = !document.hidden;
+    let isInViewport = true;
+
+    function randomBetween(min, max) {
+        return min + Math.random() * (max - min);
+    }
+
+    // Distribuição orgânica priorizando laterais e regiões superior/inferior para manter o centro limpo
+    function gerarPosicaoOrganica(radius) {
+        const margin = radius + 12;
+        const zona = Math.random();
+        let x, y;
+
+        if (zona < 0.36) {
+            // Lateral esquerda
+            x = randomBetween(margin, Math.max(margin + 10, width * 0.30));
+            y = randomBetween(margin, Math.max(margin + 10, height - margin));
+        } else if (zona < 0.72) {
+            // Lateral direita
+            x = randomBetween(Math.min(width - margin - 10, width * 0.70), width - margin);
+            y = randomBetween(margin, Math.max(margin + 10, height - margin));
+        } else if (zona < 0.86) {
+            // Faixa superior
+            x = randomBetween(margin, Math.max(margin + 10, width - margin));
+            y = randomBetween(margin, Math.max(margin + 10, height * 0.28));
+        } else {
+            // Faixa inferior
+            x = randomBetween(margin, Math.max(margin + 10, width - margin));
+            y = randomBetween(Math.min(height - margin - 10, height * 0.72), height - margin);
+        }
+
+        return { x, y };
+    }
+
+    // Atenuação suave de opacidade na área central onde ficam os textos e links
+    function fatorVisibilidadeCentro(x, y) {
+        const dx = (x - width * 0.5) / (width * 0.34);
+        const dy = (y - height * 0.5) / (height * 0.38);
+        const dist = Math.hypot(dx, dy);
+        if (dist >= 1.15) return 1;
+        if (dist <= 0.35) return 0.24;
+        const t = (dist - 0.35) / 0.80;
+        return 0.24 + t * 0.76;
+    }
+
+    function criarElementos() {
+        hexagons = [];
+        particles = [];
+        circuitTraces = [];
+
+        const hexCount = width < 640 ? 11 : width < 1024 ? 17 : 24;
+        const particleCount = width < 640 ? 18 : width < 1024 ? 28 : 40;
+        const traceCount = width < 640 ? 4 : width < 1024 ? 7 : 10;
+
+        // 1. Geração procedural dos 3 tipos de hexágonos
+        for (let i = 0; i < hexCount; i++) {
+            const roll = Math.random();
+            let type;
+            if (roll < 0.50) {
+                type = 'hollow';     // Vazado (verde profundo e turquesa)
+            } else if (roll < 0.82) {
+                type = 'filled';     // Preenchido (verde petróleo e tons escuros)
+            } else {
+                type = 'highlight';  // Destaque (verde menta com brilho neon sutil)
+            }
+
+            const baseRadius = isMobile
+                ? randomBetween(11, 24)
+                : randomBetween(13, 34);
+
+            // Tenta evitar sobreposição inicial excessiva
+            let pos = gerarPosicaoOrganica(baseRadius);
+            for (let attempt = 0; attempt < 10; attempt++) {
+                let overlapped = false;
+                for (let j = 0; j < hexagons.length; j++) {
+                    const other = hexagons[j];
+                    const minDist = (baseRadius + other.baseRadius) * 1.15;
+                    if (Math.hypot(pos.x - other.x, pos.y - other.y) < minDist) {
+                        overlapped = true;
+                        break;
+                    }
+                }
+                if (!overlapped) break;
+                pos = gerarPosicaoOrganica(baseRadius);
+            }
+
+            const speed = randomBetween(5, 16) * (type === 'filled' ? 0.78 : 1);
+            const angle = randomBetween(0, TWO_PI);
+
+            hexagons.push({
+                type,
+                x: pos.x,
+                y: pos.y,
+                baseRadius,
+                radius: baseRadius,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                speed,
+                dirAngle: angle,
+                wanderSpeed: randomBetween(0.12, 0.34),
+                wanderPhase: randomBetween(0, TWO_PI),
+                rotation: randomBetween(0, TWO_PI),
+                rotSpeed: randomBetween(-0.14, 0.14),
+                lineWidth: type === 'highlight'
+                    ? randomBetween(1.2, 1.8)
+                    : randomBetween(0.8, 1.45),
+                baseAlpha: type === 'filled'
+                    ? randomBetween(0.20, 0.42)
+                    : type === 'highlight'
+                        ? randomBetween(0.55, 0.82)
+                        : randomBetween(0.28, 0.58),
+                pulseSpeed: randomBetween(0.45, 1.1),
+                pulsePhase: randomBetween(0, TWO_PI),
+                scaleAmp: randomBetween(0.02, 0.06),
+                strokeColor: type === 'highlight'
+                    ? PALETA.menta
+                    : Math.random() < 0.5 ? PALETA.profundo : PALETA.turquesa,
+                fillColor: Math.random() < 0.65 ? PALETA.petroleo : PALETA.medio,
+                hasInnerHex: type !== 'filled' && Math.random() < 0.28
+            });
+        }
+
+        // 2. Pequenos pontos circulares (partículas flutuantes)
+        for (let i = 0; i < particleCount; i++) {
+            const pAngle = randomBetween(0, TWO_PI);
+            const pSpeed = randomBetween(4, 14);
+            const isAccent = Math.random() < 0.22;
+            const isIce = !isAccent && Math.random() < 0.14;
+
+            particles.push({
+                x: randomBetween(8, Math.max(10, width - 8)),
+                y: randomBetween(8, Math.max(10, height - 8)),
+                vx: Math.cos(pAngle) * pSpeed,
+                vy: Math.sin(pAngle) * pSpeed,
+                radius: isAccent ? randomBetween(1.6, 2.6) : randomBetween(1.0, 2.0),
+                color: isAccent ? PALETA.menta : isIce ? PALETA.gelo : PALETA.turquesa,
+                baseAlpha: isAccent ? randomBetween(0.45, 0.85) : randomBetween(0.22, 0.52),
+                pulseSpeed: randomBetween(0.6, 1.6),
+                pulsePhase: randomBetween(0, TWO_PI),
+                glow: isAccent
+            });
+        }
+
+        // 3. Pequenos segmentos geométricos semelhantes a circuitos eletrônicos
+        for (let i = 0; i < traceCount; i++) {
+            const pos = gerarPosicaoOrganica(28);
+            const seg1 = randomBetween(18, 42);
+            const seg2 = randomBetween(14, 34);
+            const bendDir = Math.random() < 0.5 ? 1 : -1;
+            const baseAngle = (Math.floor(Math.random() * 6) * Math.PI) / 3;
+            const moveAngle = randomBetween(0, TWO_PI);
+            const moveSpeed = randomBetween(3, 8);
+
+            circuitTraces.push({
+                x: pos.x,
+                y: pos.y,
+                vx: Math.cos(moveAngle) * moveSpeed,
+                vy: Math.sin(moveAngle) * moveSpeed,
+                seg1,
+                seg2,
+                angle: baseAngle,
+                bendAngle: baseAngle + (Math.PI / 3) * bendDir,
+                alpha: randomBetween(0.16, 0.34),
+                color: Math.random() < 0.35 ? PALETA.turquesa : PALETA.profundo,
+                pulsePhase: randomBetween(0, TWO_PI)
+            });
+        }
+    }
+
+    function aplicarResize() {
+        const rect = footer.getBoundingClientRect();
+        const w = Math.max(1, Math.round(rect.width));
+        const h = Math.max(1, Math.round(rect.height));
+
+        if (Math.abs(w - width) < 2 && Math.abs(h - height) < 2) return;
+
+        width = w;
+        height = h;
+        isMobile = width < 768;
+        dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        criarElementos();
+        if (prefersReducedMotion) {
+            renderizar(elapsedTime);
+        }
+    }
+
+    // Atualização física suave e independente de cada elemento
+    function atualizarElementos(dt, t) {
+        // 1. Hexágonos
+        for (let i = 0; i < hexagons.length; i++) {
+            const h = hexagons[i];
+
+            // Mudança gradual e orgânica de direção
+            h.dirAngle += Math.sin(t * h.wanderSpeed + h.wanderPhase) * 0.22 * dt;
+            const targetVx = Math.cos(h.dirAngle) * h.speed;
+            const targetVy = Math.sin(h.dirAngle) * h.speed;
+
+            h.vx += (targetVx - h.vx) * Math.min(1, dt * 1.5);
+            h.vy += (targetVy - h.vy) * Math.min(1, dt * 1.5);
+
+            // Repulsão suave entre hexágonos para evitar sobreposição excessiva
+            for (let j = i + 1; j < hexagons.length; j++) {
+                const other = hexagons[j];
+                const dx = h.x - other.x;
+                const dy = h.y - other.y;
+                const dist = Math.hypot(dx, dy);
+                const minDist = (h.baseRadius + other.baseRadius) * 1.18;
+
+                if (dist > 0.001 && dist < minDist) {
+                    const force = ((minDist - dist) / minDist) * 14 * dt;
+                    const nx = dx / dist;
+                    const ny = dy / dist;
+
+                    h.vx += nx * force;
+                    h.vy += ny * force;
+                    other.vx -= nx * force;
+                    other.vy -= ny * force;
+                }
+            }
+
+            // Limita velocidade para manter o movimento sempre sereno
+            const curSpeed = Math.hypot(h.vx, h.vy);
+            const maxSpeed = h.speed * 1.35;
+            if (curSpeed > maxSpeed) {
+                h.vx = (h.vx / curSpeed) * maxSpeed;
+                h.vy = (h.vy / curSpeed) * maxSpeed;
+            }
+
+            h.x += h.vx * dt;
+            h.y += h.vy * dt;
+            h.rotation += h.rotSpeed * dt;
+            h.radius = h.baseRadius * (1 + Math.sin(t * h.pulseSpeed + h.pulsePhase) * h.scaleAmp);
+
+            // Retorno suave nas bordas do footer
+            const pad = h.baseRadius + 10;
+            if (h.x < pad) {
+                h.x = pad;
+                h.vx = Math.abs(h.vx);
+                h.dirAngle = Math.atan2(h.vy, h.vx);
+            } else if (h.x > width - pad) {
+                h.x = width - pad;
+                h.vx = -Math.abs(h.vx);
+                h.dirAngle = Math.atan2(h.vy, h.vx);
+            }
+
+            if (h.y < pad) {
+                h.y = pad;
+                h.vy = Math.abs(h.vy);
+                h.dirAngle = Math.atan2(h.vy, h.vx);
+            } else if (h.y > height - pad) {
+                h.y = height - pad;
+                h.vy = -Math.abs(h.vy);
+                h.dirAngle = Math.atan2(h.vy, h.vx);
+            }
+        }
+
+        // 2. Partículas circulares
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+
+            if (p.x < -8) p.x = width + 8;
+            if (p.x > width + 8) p.x = -8;
+            if (p.y < -8) p.y = height + 8;
+            if (p.y > height + 8) p.y = -8;
+        }
+
+        // 3. Segmentos de circuito
+        for (let i = 0; i < circuitTraces.length; i++) {
+            const tr = circuitTraces[i];
+            tr.x += tr.vx * dt;
+            tr.y += tr.vy * dt;
+
+            const margin = 50;
+            if (tr.x < -margin) tr.x = width + margin;
+            if (tr.x > width + margin) tr.x = -margin;
+            if (tr.y < -margin) tr.y = height + margin;
+            if (tr.y > height + margin) tr.y = -margin;
+        }
+    }
+
+    function tracarCaminhoHexagono(cx, cy, radius, rotation) {
+        ctx.beginPath();
+        for (let s = 0; s < 6; s++) {
+            const ang = rotation + (s * Math.PI) / 3;
+            const px = cx + Math.cos(ang) * radius;
+            const py = cy + Math.sin(ang) * radius;
+            if (s === 0) {
+                ctx.moveTo(px, py);
+            } else {
+                ctx.lineTo(px, py);
+            }
+        }
+        ctx.closePath();
+    }
+
+    function desenharConexoes() {
+        const maxDist = isMobile ? 120 : 165;
+
+        for (let i = 0; i < hexagons.length; i++) {
+            const a = hexagons[i];
+            let conexoesAtuais = 0;
+
+            for (let j = i + 1; j < hexagons.length; j++) {
+                if (conexoesAtuais >= 2) break;
+                const b = hexagons[j];
+                const dx = b.x - a.x;
+                const dy = b.y - a.y;
+                const dist = Math.hypot(dx, dy);
+
+                if (dist > (a.radius + b.radius) * 0.9 && dist < maxDist) {
+                    const fade = 1 - dist / maxDist;
+                    const midVis = fatorVisibilidadeCentro((a.x + b.x) * 0.5, (a.y + b.y) * 0.5);
+                    const alpha = fade * 0.30 * midVis;
+
+                    if (alpha < 0.02) continue;
+
+                    const isHighlightLink = a.type === 'highlight' || b.type === 'highlight';
+                    ctx.strokeStyle = isHighlightLink
+                        ? `rgba(${PALETA.turquesa}, ${(alpha * 1.15).toFixed(3)})`
+                        : `rgba(${PALETA.profundo}, ${alpha.toFixed(3)})`;
+                    ctx.lineWidth = isHighlightLink ? 1.0 : 0.75;
+
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.lineTo(b.x, b.y);
+                    ctx.stroke();
+
+                    // Pequeno nó de conexão no ponto médio em alguns pares
+                    if (fade > 0.45 && (i + j) % 3 === 0) {
+                        const mx = (a.x + b.x) * 0.5;
+                        const my = (a.y + b.y) * 0.5;
+                        ctx.fillStyle = `rgba(${PALETA.menta}, ${(alpha * 1.8).toFixed(3)})`;
+                        ctx.beginPath();
+                        ctx.arc(mx, my, 1.5, 0, TWO_PI);
+                        ctx.fill();
+                    }
+
+                    conexoesAtuais++;
+                }
+            }
+        }
+    }
+
+    function desenharCircuitos(t) {
+        for (let i = 0; i < circuitTraces.length; i++) {
+            const tr = circuitTraces[i];
+            const vis = fatorVisibilidadeCentro(tr.x, tr.y);
+            const pulse = 0.8 + 0.2 * Math.sin(t * 0.9 + tr.pulsePhase);
+            const alpha = tr.alpha * vis * pulse;
+
+            if (alpha < 0.02) continue;
+
+            const x1 = tr.x + Math.cos(tr.angle) * tr.seg1;
+            const y1 = tr.y + Math.sin(tr.angle) * tr.seg1;
+            const x2 = x1 + Math.cos(tr.bendAngle) * tr.seg2;
+            const y2 = y1 + Math.sin(tr.bendAngle) * tr.seg2;
+
+            ctx.strokeStyle = `rgba(${tr.color}, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(tr.x, tr.y);
+            ctx.lineTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+
+            // Terminais circulares discretos nas pontas do circuito
+            ctx.fillStyle = `rgba(${PALETA.menta}, ${(alpha * 1.45).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(tr.x, tr.y, 1.6, 0, TWO_PI);
+            ctx.arc(x2, y2, 1.6, 0, TWO_PI);
+            ctx.fill();
+        }
+    }
+
+    function desenharHexagonos(t) {
+        for (let i = 0; i < hexagons.length; i++) {
+            const h = hexagons[i];
+            const vis = fatorVisibilidadeCentro(h.x, h.y);
+            const pulse = 0.85 + 0.15 * Math.sin(t * h.pulseSpeed + h.pulsePhase);
+            const alpha = h.baseAlpha * vis * pulse;
+
+            if (alpha < 0.02) continue;
+
+            ctx.save();
+            tracarCaminhoHexagono(h.x, h.y, h.radius, h.rotation);
+
+            if (h.type === 'filled') {
+                ctx.fillStyle = `rgba(${h.fillColor}, ${(alpha * 0.72).toFixed(3)})`;
+                ctx.fill();
+                ctx.strokeStyle = `rgba(${PALETA.profundo}, ${(alpha * 0.95).toFixed(3)})`;
+                ctx.lineWidth = h.lineWidth;
+                ctx.stroke();
+            } else if (h.type === 'highlight') {
+                ctx.shadowColor = `rgba(${PALETA.menta}, ${(alpha * 0.65).toFixed(3)})`;
+                ctx.shadowBlur = isMobile ? 8 : 12;
+                ctx.strokeStyle = `rgba(${PALETA.menta}, ${alpha.toFixed(3)})`;
+                ctx.lineWidth = h.lineWidth;
+                ctx.stroke();
+
+                // Núcleo discreto no centro do hexágono de destaque
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = `rgba(${PALETA.gelo}, ${(alpha * 0.55).toFixed(3)})`;
+                ctx.beginPath();
+                ctx.arc(h.x, h.y, 1.5, 0, TWO_PI);
+                ctx.fill();
+            } else {
+                // Vazado
+                ctx.strokeStyle = `rgba(${h.strokeColor}, ${alpha.toFixed(3)})`;
+                ctx.lineWidth = h.lineWidth;
+                ctx.stroke();
+            }
+
+            // Hexágono interno sutil para profundidade molecular
+            if (h.hasInnerHex) {
+                ctx.shadowBlur = 0;
+                tracarCaminhoHexagono(h.x, h.y, h.radius * 0.54, h.rotation);
+                ctx.strokeStyle = `rgba(${h.strokeColor}, ${(alpha * 0.45).toFixed(3)})`;
+                ctx.lineWidth = 0.7;
+                ctx.stroke();
+            }
+
+            ctx.restore();
+        }
+    }
+
+    function desenharParticulas(t) {
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            const vis = fatorVisibilidadeCentro(p.x, p.y);
+            const pulse = 0.65 + 0.35 * Math.sin(t * p.pulseSpeed + p.pulsePhase);
+            const alpha = p.baseAlpha * vis * pulse;
+
+            if (alpha < 0.02) continue;
+
+            ctx.save();
+            if (p.glow) {
+                ctx.shadowColor = `rgba(${PALETA.menta}, ${(alpha * 0.7).toFixed(3)})`;
+                ctx.shadowBlur = 6;
+            }
+            ctx.fillStyle = `rgba(${p.color}, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, TWO_PI);
+            ctx.fill();
+            ctx.restore();
+        }
+    }
+
+    function renderizar(t) {
+        ctx.clearRect(0, 0, width, height);
+        desenharConexoes();
+        desenharCircuitos(t);
+        desenharHexagonos(t);
+        desenharParticulas(t);
+    }
+
+    function loop(timestamp) {
+        if (!isPageVisible || !isInViewport || prefersReducedMotion) {
+            rafId = null;
+            return;
+        }
+
+        if (!lastTimestamp) {
+            lastTimestamp = timestamp;
+        }
+
+        const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
+        lastTimestamp = timestamp;
+        elapsedTime += dt;
+
+        atualizarElementos(dt, elapsedTime);
+        renderizar(elapsedTime);
+
+        rafId = requestAnimationFrame(loop);
+    }
+
+    function iniciarAnimacao() {
+        if (prefersReducedMotion) {
+            renderizar(elapsedTime);
+            return;
+        }
+
+        if (!rafId && isPageVisible && isInViewport) {
+            lastTimestamp = 0;
+            rafId = requestAnimationFrame(loop);
+        }
+    }
+
+    function pausarAnimacao() {
+        if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+        lastTimestamp = 0;
+    }
+
+    if (typeof ResizeObserver !== 'undefined') {
+        const resizeObserver = new ResizeObserver(() => {
+            aplicarResize();
+        });
+        resizeObserver.observe(footer);
+    } else {
+        window.addEventListener('resize', aplicarResize, { passive: true });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        isPageVisible = !document.hidden;
+        if (isPageVisible) {
+            iniciarAnimacao();
+        } else {
+            pausarAnimacao();
+        }
+    });
+
+    if (typeof IntersectionObserver !== 'undefined') {
+        const intersectionObserver = new IntersectionObserver(
+            (entries) => {
+                isInViewport = entries[0].isIntersecting;
+                if (isInViewport) {
+                    iniciarAnimacao();
+                } else {
+                    pausarAnimacao();
+                }
+            },
+            { threshold: 0 }
+        );
+        intersectionObserver.observe(footer);
+    }
+
+    const onMotionChange = (e) => {
+        prefersReducedMotion = e.matches;
+        if (prefersReducedMotion) {
+            pausarAnimacao();
+            renderizar(elapsedTime);
+        } else {
+            iniciarAnimacao();
+        }
+    };
+
+    if (typeof reducedMotionQuery.addEventListener === 'function') {
+        reducedMotionQuery.addEventListener('change', onMotionChange);
+    } else if (typeof reducedMotionQuery.addListener === 'function') {
+        reducedMotionQuery.addListener(onMotionChange);
+    }
+
+    aplicarResize();
+    iniciarAnimacao();
+}
