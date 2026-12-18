@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+    /* Paleta Emerald Cyber */
+    --verde-menta: #55F2C9;
+    --turquesa: #48CFAB;
+    --verde-medio: #3AA689;
+    --verde-profundo: #2C7D67;
+    --verde-petroleo: #164C42;
+    --branco-gelo: #F2F5F4;
+    --cinza-esverdeado: #B8C5C1;
+    --preto: #000000;
+    --superficie-escura: #050D0B;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--preto);
+    color: var(--branco-gelo);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 48px 0;
+}
