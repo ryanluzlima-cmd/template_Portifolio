@@ -176,3 +176,172 @@ header {
     border-radius: 4px;
     margin-bottom: 14px;
 }
+
+
+.header-sub {
+    color: var(--cinza-esverdeado);
+    font-size: 1rem;
+    margin-bottom: 0;
+}
+
+.hero .container {
+    padding: 56px 0 72px;
+}
+
+.hero-content {
+    max-width: 760px;
+}
+
+/* Botões Cyber */
+.botoes {
+    margin-top: 32px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(22, 76, 66, 0.65), rgba(44, 125, 103, 0.45));
+    color: var(--verde-menta);
+    padding: 13px 26px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.96rem;
+    letter-spacing: 0.02em;
+    border-radius: 6px;
+    border: 1.5px solid var(--turquesa);
+    box-shadow: 0 0 18px rgba(72, 207, 171, 0.15);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    background: var(--verde-menta);
+    color: var(--preto);
+    border-color: var(--verde-menta);
+    box-shadow: 0 0 24px rgba(85, 242, 201, 0.38);
+    text-shadow: none;
+}
+
+.btn-outline {
+    background: rgba(0, 0, 0, 0.55);
+    color: var(--branco-gelo);
+    border-color: var(--verde-profundo);
+    box-shadow: none;
+}
+
+.btn-outline:hover {
+    background: rgba(22, 76, 66, 0.45);
+    color: var(--verde-menta);
+    border-color: var(--turquesa);
+    box-shadow: 0 0 20px rgba(72, 207, 171, 0.2);
+}
+
+/* =========================================
+   ÁREA PRINCIPAL — EMERALD CYBER WAVES
+   ========================================= */
+.main-content-waves {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--preto);
+    overflow: hidden;
+}
+
+.cyber-waves-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.main-content-waves > section {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================
+   SOBRE MIM (DARK MINIMALIST + GEOMETRIA)
+   ========================================= */
+.sobre-section {
+    padding-top: 64px;
+    padding-bottom: 40px;
+}
+
+.sobre-surface {
+    position: relative;
+    background: linear-gradient(155deg, rgba(22, 76, 66, 0.18) 0%, rgba(5, 13, 11, 0.80) 55%, rgba(0, 0, 0, 0.84) 100%);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(44, 125, 103, 0.44);
+    border-radius: 12px;
+    padding: 40px;
+    overflow: hidden;
+}
+
+.sobre-surface::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 180px;
+    height: 180px;
+    background: linear-gradient(225deg, rgba(85, 242, 201, 0.1) 0%, transparent 65%);
+    clip-path: polygon(100% 0, 0 0, 100% 100%);
+    pointer-events: none;
+}
+
+.sobre-container {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+    flex-wrap: wrap-reverse;
+    margin-top: 24px;
+}
+
+.sobre-texto {
+    flex: 1;
+    min-width: 280px;
+}
+
+.sobre-texto p:last-child {
+    margin-bottom: 0;
+}
+
+.sobre-foto-wrapper {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 240px;
+    margin: 0 auto;
+}
+
+.sobre-foto {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    background: linear-gradient(145deg, rgba(22, 76, 66, 0.45), rgba(0, 0, 0, 0.85));
+    border: 1.5px solid var(--turquesa);
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: var(--verde-menta);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    box-shadow: 0 0 24px rgba(85, 242, 201, 0.14), inset 0 0 20px rgba(22, 76, 66, 0.35);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sobre-foto:hover {
+    border-color: var(--verde-menta);
+    box-shadow: 0 0 32px rgba(85, 242, 201, 0.28), inset 0 0 20px rgba(22, 76, 66, 0.45);
+}
