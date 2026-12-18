@@ -822,3 +822,95 @@ footer {
     gap: 24px;
     margin-bottom: 20px;
 }
+
+/* =========================================
+   RESPONSIVO
+   ========================================= */
+@media (max-width: 1080px) {
+    .leque-section.modo-mesa:not(.espalhado) .leque-palco {
+        padding-top: 0;
+    }
+
+    .leque-section.modo-mesa:not(.espalhado) .leque-deck {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding-top: 12px;
+    }
+
+    .leque-section.modo-mesa:not(.espalhado) .leque-card {
+        position: relative;
+        transform: none;
+        transition-delay: 0ms;
+    }
+
+    .leque-section.modo-mesa:not(.espalhado) .leque-card:hover {
+        transform: translate3d(0, -8px, 0) scale(1.03);
+    }
+
+    .leque-palco {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+    }
+
+    .mesa-controle,
+    .leque-section.modo-mesa .mesa-controle {
+        position: static;
+        transform: none;
+        margin-bottom: 24px;
+    }
+
+    .leque-section.modo-mesa .mesa-controle {
+        margin-bottom: 52px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sobre-surface {
+        padding: 28px 22px;
+    }
+
+    .leque-deck {
+        width: 340px;
+        height: 290px;
+    }
+
+    .leque-card {
+        width: 185px;
+        height: 255px;
+        padding: 18px;
+        transform: translate3d(calc(var(--offset) * 32px), calc(var(--abs) * 10px), 0)
+                   rotate(calc(var(--offset) * 7deg));
+    }
+
+    .leque-section:not(.espalhado):not(.modo-mesa) .leque-deck:hover .leque-card {
+        transform: translate3d(calc(var(--offset) * 40px), calc(var(--abs) * 10px), 0)
+                   rotate(calc(var(--offset) * 8deg));
+    }
+
+    .leque-palco {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .leque-section.espalhado .leque-card.ativo {
+        padding: 22px;
+    }
+
+    .nav-seta {
+        order: 2;
+    }
+
+    .leque-deck {
+        order: 1;
+    }
+
+    .mesa-controle {
+        order: 3;
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+        position: static;
+        transform: none;
+    }
+}
