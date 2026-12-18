@@ -1,28 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ryan Template</title>
+    <title>Ryan Brayan - Portfólio</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!--Div para separar as seções que preciso-->
+    <!-- Wrapper de Topo (Header + Hero) com composição Low Poly -->
     <div class="hero-wrapper">
-        <!--Imagem formada por instruções matemáticas que definem formas e desenhos-->
         <svg class="low-poly-bg" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <!-- Defs, definição de gradientes e padrões para a criação da imagem-->
             <defs>
                 <radialGradient id="mintGlow" cx="72%" cy="28%" r="48%">
-                    <!--Define cores e pontos de transição para o gradiente radial-->
                     <stop offset="0%" stop-color="#55F2C9" stop-opacity="0.16" />
                     <stop offset="55%" stop-color="#164C42" stop-opacity="0.06" />
                     <stop offset="100%" stop-color="#000000" stop-opacity="0" />
                 </radialGradient>
             </defs>
-            <!--	Desenha um retângulo.-->
             <rect width="1440" height="720" fill="url(#mintGlow)" />
-            <!-- agrupa elementos svg-->
             <g class="poly-mesh" stroke="#2C7D67" stroke-opacity="0.22" stroke-width="1">
                 <polygon points="0,0 280,0 160,190" fill="#164C42" fill-opacity="0.22" />
                 <polygon points="280,0 590,0 410,160" fill="#000000" fill-opacity="0.4" />
@@ -49,8 +44,7 @@
 
         <header>
             <div class="container header-container">
-                <!--serve para agrupar um pequeno trecho de texto ou conteúdo HTML-->
-                <span class="cyber-tag">PORTFÓLIO</span>
+                <span class="cyber-tag">PORTFÓLIO // DEV</span>
                 <h1 class="decrypt-text" data-decrypt="Ryan Brayan">Ryan Brayan</h1>
                 <p class="decrypt-text header-sub" data-decrypt="Desenvolvedor em formação | ADS">Desenvolvedor em formação | ADS</p>
             </div>
@@ -59,179 +53,115 @@
         <section id="hero" class="hero">
             <div class="container">
                 <div class="hero-content">
-                    <h2 class="decrypt-text" data-decrypt="Praticando e Aplicando conhecimentos!">Praticando e Aplicando conhecimentos!</h2>
-                    <p>Prazer! Sou <strong>Ryan Brayan </strong>, estudante de Análise e Desenvolvimento de Sistemas (ADS), apaixonado por tecnologia, programação e inovação.</p>
+                    <h2 class="decrypt-text" data-decrypt="Transformando ideias em soluções digitais.">Transformando ideias em soluções digitais.</h2>
+                    <p>Olá! Sou <strong>Ryan Brayan</strong>, estudante de Análise e Desenvolvimento de Sistemas, apaixonado por tecnologia, programação e inovação.</p>
                     <p>Tenho interesse em desenvolvimento de software, principalmente no desenvolvimento back-end, banco de dados e análise de sistemas. Busco constantemente aprimorar meus conhecimentos e desenvolver soluções que possam resolver problemas reais.</p>
                     <div class="botoes">
-                        <a href="#habilidades" class="btn">Trajetória</a>
+                        <a href="#habilidades" class="btn">Ver minha trajetória</a>
                         <a href="#contato" class="btn btn-outline">Entrar em contato</a>
                     </div>
                 </div>
             </div>
         </section>
     </div>
-        <!-- Janela do "SOBRE MIM" -->
-    <section id="sobre" class="container sobre-section">
-        <div class="sobre-surface">
-            <div class="section-label"> 01 | PERFIL</div>
-            <h3>Sobre mim</h3>
-            <div class="sobre-container">
-                <div class="sobre-texto">
-                    <!-- TEXTOS - Simples
-                     -->
-                    <p>Sou estudante de Análise e Desenvolvimento de Sistemas na FATEC de Indaiatuba, com interesse em desenvolvimento de software e tecnologia da informação.</p>
-                    <p>Durante minha formação, venho adquirindo conhecimentos em lógica de programação, desenvolvimento web, banco de dados, arquitetura computacional e segurança da informação.</p>
-                    <p>Gosto de compreender como os sistemas funcionam, explorar novas tecnologias e transformar conhecimentos teóricos em aplicações práticas.</p>
-                    <p>Atualmente, meu foco é evoluir como desenvolvedor, ampliar minha experiência com projetos reais e construir uma carreira na área de tecnologia.</p>
-                </div>
-                <div class="sobre-foto-wrapper">
-                    <div class="sobre-foto">
-                        <!-- Substituir Imagem -->
-                        <span>Minha foto</span>
 
+    <!-- Área Principal com Background Animado Emerald Cyber Waves -->
+    <main class="main-content-waves" id="mainContent">
+        <canvas class="cyber-waves-canvas" id="cyberWavesCanvas" aria-hidden="true"></canvas>
+
+        <!-- Sobre Mim -->
+        <section id="sobre" class="container sobre-section">
+            <div class="sobre-surface">
+                <div class="section-label">01 // PERFIL</div>
+                <h3>Sobre mim</h3>
+                <div class="sobre-container">
+                    <div class="sobre-texto">
+                        <p>Sou estudante de Análise e Desenvolvimento de Sistemas na FATEC de Indaiatuba, com interesse em desenvolvimento de software e tecnologia da informação.</p>
+                        <p>Durante minha formação, venho adquirindo conhecimentos em lógica de programação, desenvolvimento web, banco de dados, arquitetura computacional e segurança da informação.</p>
+                        <p>Gosto de compreender como os sistemas funcionam, explorar novas tecnologias e transformar conhecimentos teóricos em aplicações práticas.</p>
+                        <p>Atualmente, meu foco é evoluir como desenvolvedor, ampliar minha experiência com projetos reais e construir uma carreira na área de tecnologia.</p>
+                    </div>
+                    <div class="sobre-foto-wrapper">
+                        <div class="sobre-foto">
+                            <!-- Substitua o src abaixo pelo caminho da sua imagem e remova o texto do span -->
+                            <span>Sua Foto</span>
+                            <!-- <img src="caminho/para/sua/foto.jpg" alt="Foto de Ryan Brayan"> -->
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="habilidades" class="container leque-section">
-        <div class="leque-topo">
-            <div>
-                <div class="section-label"> 02 | EXPLORAR</div>
-                <h3>Demonstrações e Experiências</h3>
-                <p class="leque-dica">Clique em qualquer cartão para explorar as categorias</p>
+        <!-- Categorias em formato de Leque / Mesa -->
+        <section id="habilidades" class="container leque-section">
+            <div class="leque-topo">
+                <div>
+                    <div class="section-label">02 // EXPLORAR</div>
+                    <h3>Minha trajetória</h3>
+                    <p class="leque-dica">Clique em qualquer cartão para explorar ou deslize o botão para distribuir na mesa</p>
+                </div>
+                <button type="button" class="btn-recolher" id="btnRecolher" aria-label="Voltar às cartas">
+                    ← Voltar ao leque
+                </button>
             </div>
-            <button type="button" class="btn-recolher" id="btnRecolher" aria-label="Recolher leque">
-                ← Voltar ao leque
-            </button>
-        </div>
-        <div class="leque-palco">
-            <button type="button" class="nav-seta prev" id="btnPrev" aria-label="Categoria anterior">&#10094;</button>
 
-            <div class="leque-deck" id="lequeDeck">
-                <!-- Card 0: Habilidades -->
-                <article class="leque-card" data-index="0" style="--offset: -2; --abs: 2;">
-                    <div class="card-preview">
-                        <span class="card-numero">01</span>
-                        <h4>Habilidades técnicas</h4>
-                        <p>JavaScript, TypeScript, Python, SQL, Node.js e bancos de dados.</p>
-                        <span class="card-cta">Abrir →</span>
-                    </div>
-                    <div class="card-conteudo">
-                        <div class="card-conteudo-header">
-                            <span class="card-numero">01 / 05</span>
-                            <h3>Habilidades técnicas</h3>
-                        </div>
-                        <div class="grid-habilidades">
-                            <div class="card-habilidade">
-                                <h4>Linguagens de programação</h4>
-                                <ul>
-                                    <li>JavaScript</li>
-                                    <li>TypeScript</li>
-                                    <li>Python</li>
-                                    <li>SQL</li>
-                                </ul>
-                            </div>
-                            <div class="card-habilidade">
-                                <h4>Desenvolvimento web</h4>
-                                <ul>
-                                    <li>HTML</li>
-                                    <li>CSS</li>
-                                    <li>Node.js</li>
-                                    <li>Express</li>
-                                </ul>
-                            </div>
-                            <div class="card-habilidade">
-                                <h4>Banco de dados</h4>
-                                <ul>
-                                    <li>MySQL</li>
-                                    <li>SQLite</li>
-                                </ul>
-                            </div>
-                            <div class="card-habilidade">
-                                <h4>Ferramentas</h4>
-                                <ul>
-                                    <li>Git &amp; GitHub</li>
-                                    <li>Visual Studio Code</li>
-                                    <li>MySQL Workbench</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-                <!-- Card 2: Formação -->
-                    <article class="leque-card" data-index="2" style="--offset: 0; --abs: 0; --i: 2;">
+            <div class="leque-palco">
+                <button type="button" class="nav-seta prev" id="btnPrev" aria-label="Categoria anterior">&#10094;</button>
+
+                <div class="leque-deck" id="lequeDeck">
+                    <!-- Card 0: Habilidades -->
+                    <article class="leque-card" data-index="0" style="--offset: -2; --abs: 2; --i: 0;">
                         <div class="card-preview">
-                            <span class="card-numero">03</span>
-                            <h4>Formação acadêmica</h4>
-                            <p>Análise e Desenvolvimento de Sistemas — FATEC Indaiatuba.</p>
+                            <span class="card-numero">01</span>
+                            <h4>Habilidades técnicas</h4>
+                            <p>JavaScript, TypeScript, Python, SQL, Node.js e bancos de dados.</p>
                             <span class="card-cta">Abrir →</span>
                         </div>
                         <div class="card-conteudo">
                             <div class="card-conteudo-header">
-                                <span class="card-numero">03 / 05</span>
-                                <h3>Formação acadêmica</h3>
+                                <span class="card-numero">01 / 05</span>
+                                <h3>Habilidades técnicas</h3>
                             </div>
-                            <h4>Análise e Desenvolvimento de Sistemas</h4>
-                            <p><strong>FATEC de Indaiatuba — Centro Paula Souza</strong></p>
-                            <p>Ensino superior tecnológico em andamento.</p>
-                            <p>Principais áreas de estudo:</p>
-                            <ul>
-                                <li>Desenvolvimento Web</li>
-                                <li>Banco de Dados</li>
-                                <li>Sistemas Operacionais</li>
-                                <li>Arquitetura e Organização Computacional</li>
-                                <li>Compliance e Segurança da Informação</li>
-                            </ul>
+                            <div class="grid-habilidades">
+                                <div class="card-habilidade">
+                                    <h4>Linguagens de programação</h4>
+                                    <ul>
+                                        <li>JavaScript</li>
+                                        <li>TypeScript</li>
+                                        <li>Python</li>
+                                        <li>SQL</li>
+                                    </ul>
+                                </div>
+                                <div class="card-habilidade">
+                                    <h4>Desenvolvimento web</h4>
+                                    <ul>
+                                        <li>HTML</li>
+                                        <li>CSS</li>
+                                        <li>Node.js</li>
+                                        <li>Express</li>
+                                    </ul>
+                                </div>
+                                <div class="card-habilidade">
+                                    <h4>Banco de dados</h4>
+                                    <ul>
+                                        <li>MySQL</li>
+                                        <li>SQLite</li>
+                                    </ul>
+                                </div>
+                                <div class="card-habilidade">
+                                    <h4>Ferramentas</h4>
+                                    <ul>
+                                        <li>Git &amp; GitHub</li>
+                                        <li>Visual Studio Code</li>
+                                        <li>MySQL Workbench</li>
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
                     </article>
 
-                    <!-- Card 3: Experiência -->
-                    <article class="leque-card" data-index="3" style="--offset: 1; --abs: 1; --i: 3;">
-                        <div class="card-preview">
-                            <span class="card-numero">04</span>
-                            <h4>Experiência profissional</h4>
-                            <p>Auxiliar de Produção na Zapp Metais e processos técnicos.</p>
-                            <span class="card-cta">Abrir →</span>
-                        </div>
-                        <div class="card-conteudo">
-                            <div class="card-conteudo-header">
-                                <span class="card-numero">04 / 05</span>
-                                <h3>Experiência profissional</h3>
-                            </div>
-                            <h4>Auxiliar de Produção</h4>
-                            <p><strong>Zapp Metais</strong></p>
-                            <p>Atuação na área de produção, com atividades relacionadas à operação e regulagem de máquinas utilizadas em processos de soldagem.</p>
-                            <ul>
-                                <li>Ajustes de parâmetros de funcionamento das máquinas.</li>
-                                <li>Configuração de força, tempo e velocidade.</li>
-                                <li>Manutenção de componentes de condução de corrente elétrica.</li>
-                                <li>Acompanhamento dos processos produtivos.</li>
-                            </ul>
-                            <p>Essa experiência contribuiu para desenvolver minha capacidade de resolução de problemas, atenção aos detalhes e compreensão de processos técnicos.</p>
-                        </div>
-                    </article>
+                
 
-                    <!-- Card 4: Objetivos -->
-                    <article class="leque-card" data-index="4" style="--offset: 2; --abs: 2; --i: 4;">
-                        <div class="card-preview">
-                            <span class="card-numero">05</span>
-                            <h4>Objetivos profissionais</h4>
-                            <p>Estágio ou dev júnior em back-end, sistemas e banco de dados.</p>
-                            <span class="card-cta">Abrir →</span>
-                        </div>
-                        <div class="card-conteudo">
-                            <div class="card-conteudo-header">
-                                <span class="card-numero">05 / 05</span>
-                                <h3>Objetivos profissionais</h3>
-                            </div>
-                            <p>Busco uma oportunidade de estágio ou desenvolvimento júnior na área de Tecnologia da Informação, onde possa aplicar meus conhecimentos, adquirir experiência prática e contribuir com projetos e soluções tecnológicas.</p>
-                            <p>Tenho especial interesse em desenvolvimento back-end, análise de sistemas e banco de dados, mantendo-me aberto a aprender novas tecnologias e explorar diferentes áreas da TI.</p>
-                        </div>
-                    </article>
-        </div>
-    </section>
     <script src="script.js"></script>
 </body>
 </html>
