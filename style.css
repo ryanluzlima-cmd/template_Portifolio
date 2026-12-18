@@ -511,3 +511,247 @@ header {
 .leque-section.modo-mesa:not(.espalhado) .leque-card:hover::after {
     opacity: 1;
 }
+/* Botão posicionado mais à esquerda das cartas */
+.mesa-controle {
+    position: absolute;
+    left: max(0px, calc(50% - 485px));
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 25;
+    transition: top 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                left 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.35s ease;
+}
+
+/* Quando distribui na mesa, o botão permanece alinhado mais à esquerda */
+.leque-section.modo-mesa .mesa-controle {
+    top: 0;
+    left: 12px;
+    transform: translateY(0);
+}
+
+.leque-section.espalhado .mesa-controle {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.toggle-mesa {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(5, 13, 11, 0.82);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(44, 125, 103, 0.6);
+    border-radius: 999px;
+    padding: 7px 14px 7px 8px;
+    cursor: pointer;
+    color: var(--cinza-esverdeado);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    transition: border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.toggle-mesa:hover {
+    border-color: var(--turquesa);
+    color: var(--branco-gelo);
+    box-shadow: 0 0 16px rgba(85, 242, 201, 0.16);
+}
+
+.toggle-trilho {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    border-radius: 999px;
+    background: rgba(22, 76, 66, 0.45);
+    border: 1px solid var(--verde-profundo);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--cinza-esverdeado);
+    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.toggle-mesa[aria-checked="true"] {
+    border-color: var(--verde-menta);
+    color: var(--verde-menta);
+}
+
+.toggle-mesa[aria-checked="true"] .toggle-trilho {
+    background: rgba(85, 242, 201, 0.22);
+    border-color: var(--verde-menta);
+}
+
+.toggle-mesa[aria-checked="true"] .toggle-thumb {
+    transform: translateX(18px);
+    background: var(--verde-menta);
+    box-shadow: 0 0 10px rgba(85, 242, 201, 0.75);
+}
+
+.card-preview {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-numero {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--verde-menta);
+    opacity: 0.9;
+}
+
+.card-preview h4 {
+    color: var(--branco-gelo);
+    font-size: 1.15rem;
+    margin: 8px 0 6px;
+}
+
+.card-preview p {
+    font-size: 0.86rem;
+    color: var(--cinza-esverdeado);
+    margin-bottom: 0;
+}
+
+.card-cta {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--turquesa);
+    margin-top: 12px;
+}
+
+.card-conteudo {
+    display: none;
+}
+
+/* Estado Espalhado (Carta Clicada / Aberta) */
+.leque-section.espalhado .leque-deck {
+    height: auto;
+    min-height: 360px;
+}
+
+.leque-section.espalhado .leque-card {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+    transition-delay: 0ms;
+    cursor: default;
+}
+
+.leque-section.espalhado .leque-card.ativo {
+    position: relative;
+    width: 100%;
+    height: auto;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    translate: 0px 0px !important;
+    background: linear-gradient(160deg, rgba(22, 76, 66, 0.24) 0%, rgba(5, 13, 11, 0.86) 55%, rgba(0, 0, 0, 0.90) 100%);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-color: var(--verde-profundo);
+    padding: 34px;
+    z-index: 5;
+}
+
+.leque-section.espalhado .leque-card.ativo .card-preview {
+    display: none;
+}
+
+.leque-section.espalhado .leque-card.ativo .card-conteudo {
+    display: block;
+}
+
+.card-conteudo-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(44, 125, 103, 0.45);
+}
+
+/* Setas laterais */
+.nav-seta {
+    display: none;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1.5px solid var(--verde-profundo);
+    background-color: rgba(22, 76, 66, 0.4);
+    color: var(--verde-menta);
+    font-size: 1.25rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.25s ease, transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nav-seta:hover {
+    background-color: var(--verde-menta);
+    color: var(--preto);
+    border-color: var(--verde-menta);
+    box-shadow: 0 0 18px rgba(85, 242, 201, 0.35);
+    transform: scale(1.08);
+}
+
+.leque-section.espalhado .nav-seta {
+    display: flex;
+}
+
+/* Indicadores inferiores */
+.leque-indicadores {
+    display: none;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.leque-section.espalhado .leque-indicadores {
+    display: flex;
+}
+
+.indicador {
+    background-color: rgba(22, 76, 66, 0.28);
+    color: var(--cinza-esverdeado);
+    border: 1px solid rgba(44, 125, 103, 0.5);
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.indicador:hover {
+    border-color: var(--turquesa);
+    color: var(--branco-gelo);
+}
+
+.indicador.ativo {
+    background-color: var(--verde-menta);
+    color: var(--preto);
+    border-color: var(--verde-menta);
+    font-weight: 600;
+}
+
+/* Grids internos */
+.grid-habilidades {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
