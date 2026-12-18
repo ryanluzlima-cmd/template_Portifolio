@@ -7,6 +7,69 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!--Div para separar as seções que preciso-->
+    <div class="hero-wrapper">
+        <!--Imagem formada por instruções matemáticas que definem formas e desenhos-->
+        <svg class="low-poly-bg" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <!-- Defs, definição de gradientes e padrões para a criação da imagem-->
+            <defs>
+                <radialGradient id="mintGlow" cx="72%" cy="28%" r="48%">
+                    <!--Define cores e pontos de transição para o gradiente radial-->
+                    <stop offset="0%" stop-color="#55F2C9" stop-opacity="0.16" />
+                    <stop offset="55%" stop-color="#164C42" stop-opacity="0.06" />
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+                </radialGradient>
+            </defs>
+            <!--	Desenha um retângulo.-->
+            <rect width="1440" height="720" fill="url(#mintGlow)" />
+            <!-- agrupa elementos svg-->
+            <g class="poly-mesh" stroke="#2C7D67" stroke-opacity="0.22" stroke-width="1">
+                <polygon points="0,0 280,0 160,190" fill="#164C42" fill-opacity="0.22" />
+                <polygon points="280,0 590,0 410,160" fill="#000000" fill-opacity="0.4" />
+                <polygon points="280,0 410,160 160,190" fill="#164C42" fill-opacity="0.14" />
+                <polygon points="590,0 960,0 780,180" fill="#164C42" fill-opacity="0.12" />
+                <polygon points="960,0 1240,0 1080,210" fill="#2C7D67" fill-opacity="0.18" />
+                <polygon points="1240,0 1440,0 1440,220 1080,210" fill="#164C42" fill-opacity="0.28" />
+                <polygon points="960,0 1080,210 780,180" fill="#3AA689" fill-opacity="0.10" />
+                <polygon points="1080,210 1440,220 1290,440" fill="#164C42" fill-opacity="0.20" />
+                <polygon points="780,180 1080,210 940,410" fill="#164C42" fill-opacity="0.13" />
+                <polygon points="1080,210 1290,440 940,410" fill="#2C7D67" fill-opacity="0.12" />
+                <polygon points="0,190 160,190 90,420" fill="#164C42" fill-opacity="0.15" />
+                <polygon points="160,190 410,160 280,390" fill="#164C42" fill-opacity="0.09" />
+                <polygon points="1290,440 1440,220 1440,560" fill="#2C7D67" fill-opacity="0.16" />
+                <polygon points="940,410 1290,440 1160,650" fill="#164C42" fill-opacity="0.10" />
+                <polygon points="1290,440 1440,560 1160,650" fill="#164C42" fill-opacity="0.22" />
+            </g>
+            <!-- Linhas sutis de destaque neon -->
+            <g stroke="#55F2C9" stroke-opacity="0.25" stroke-width="1" fill="none">
+                <polyline points="960,0 1080,210 1290,440" />
+                <polyline points="1080,210 1440,220" />
+            </g>
+        </svg>
+
+        <header>
+            <div class="container header-container">
+                <!--serve para agrupar um pequeno trecho de texto ou conteúdo HTML-->
+                <span class="cyber-tag">PORTFÓLIO</span>
+                <h1 class="decrypt-text" data-decrypt="Ryan Brayan">Ryan Brayan</h1>
+                <p class="decrypt-text header-sub" data-decrypt="Desenvolvedor em formação | ADS">Desenvolvedor em formação | ADS</p>
+            </div>
+        </header>
+
+        <section id="hero" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2 class="decrypt-text" data-decrypt="Praticando e Aplicando conhecimentos!">Praticando e Aplicando conhecimentos!</h2>
+                    <p>Prazer! Sou <strong>Ryan Brayan </strong>, estudante de Análise e Desenvolvimento de Sistemas (ADS), apaixonado por tecnologia, programação e inovação.</p>
+                    <p>Tenho interesse em desenvolvimento de software, principalmente no desenvolvimento back-end, banco de dados e análise de sistemas. Busco constantemente aprimorar meus conhecimentos e desenvolver soluções que possam resolver problemas reais.</p>
+                    <div class="botoes">
+                        <a href="#habilidades" class="btn">Ver minha trajetória</a>
+                        <a href="#contato" class="btn btn-outline">Entrar em contato</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
