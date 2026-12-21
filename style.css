@@ -18,16 +18,24 @@
 }
 
 /* =========================================
-   PALETA MOCHA & CARAMEL (TEMA MARROM)
+   PALETA BLACK EMERALD (TEMA ESCURO ORIGINAL)
+   ========================================= */
+html[data-theme="black-emerald"] {
+    --cinza-esverdeado: #B8C5C1;
+    --superficie-escura: #000000;
+}
+
+/* =========================================
+   PALETA MOCHA & CARAMEL (TEMA MARROM + CREME)
    ========================================= */
 html[data-theme="mocha"] {
-    --verde-menta: #E8DCCB;       /* Bege claro para títulos de destaque */
+    --verde-menta: #E8DCCB;       /* Bege claro para títulos no fundo escuro */
     --turquesa: #B78B62;          /* Caramelo para destaques e links */
     --verde-medio: #B78B62;       /* Caramelo */
-    --verde-profundo: #A68A70;    /* Taupe para bordas */
+    --verde-profundo: #A68A70;    /* Taupe */
     --verde-petroleo: #79543A;    /* Marrom */
-    --branco-gelo: #F5EFE6;       /* Creme para texto principal */
-    --cinza-esverdeado: #DCC8AD;  /* Areia para texto secundário */
+    --branco-gelo: #F5EFE6;       /* Creme */
+    --cinza-esverdeado: #DCC8AD;  /* Areia */
     --preto: #1D130F;
     --superficie-escura: #261A15; /* Chocolate escuro */
     --accent-rgb: 183, 139, 98;
@@ -238,8 +246,13 @@ li {
     transition: background 0.45s ease, border-color 0.45s ease;
 }
 
+html[data-theme="black-emerald"] .hero-wrapper {
+    background: #000000;
+    border-bottom-color: rgba(44, 125, 103, 0.45);
+}
+
 html[data-theme="mocha"] .hero-wrapper {
-    background: radial-gradient(circle at 72% 24%, rgba(183, 139, 98, 0.20) 0%, rgba(73, 50, 37, 0.45) 45%, #261A15 100%);
+    background: radial-gradient(circle at 72% 24%, rgba(183, 139, 98, 0.20) 0%, rgba(73, 50, 37, 0.48) 45%, #261A15 100%);
     border-bottom-color: rgba(166, 138, 112, 0.42);
 }
 
@@ -252,6 +265,10 @@ html[data-theme="mocha"] .hero-wrapper {
     pointer-events: none;
     filter: brightness(1.22);
     transition: filter 0.4s ease;
+}
+
+html[data-theme="black-emerald"] .low-poly-bg {
+    filter: none;
 }
 
 html[data-theme="mocha"] .low-poly-bg {
@@ -270,7 +287,19 @@ html[data-theme="mocha"] .low-poly-bg {
 .poly-dark { fill: rgba(5, 13, 11, 0.36); }
 .poly-accent-lines { stroke: rgba(85, 242, 201, 0.28); }
 
-/* Cores do SVG Low Poly — Mocha & Caramel (Low Poly Terroso) */
+/* Cores do SVG Low Poly — Black Emerald */
+html[data-theme="black-emerald"] .hero-glow-start { stop-color: #55F2C9; stop-opacity: 0.16; }
+html[data-theme="black-emerald"] .hero-glow-mid { stop-color: #164C42; stop-opacity: 0.06; }
+html[data-theme="black-emerald"] .hero-glow-end { stop-color: #000000; stop-opacity: 0; }
+html[data-theme="black-emerald"] .poly-mesh { stroke: rgba(44, 125, 103, 0.22); }
+html[data-theme="black-emerald"] .poly-a { fill: rgba(22, 76, 66, 0.22); }
+html[data-theme="black-emerald"] .poly-b { fill: rgba(22, 76, 66, 0.12); }
+html[data-theme="black-emerald"] .poly-c { fill: rgba(44, 125, 103, 0.16); }
+html[data-theme="black-emerald"] .poly-d { fill: rgba(58, 166, 137, 0.10); }
+html[data-theme="black-emerald"] .poly-dark { fill: rgba(0, 0, 0, 0.42); }
+html[data-theme="black-emerald"] .poly-accent-lines { stroke: rgba(85, 242, 201, 0.25); }
+
+/* Cores do SVG Low Poly — Mocha & Caramel */
 html[data-theme="mocha"] .hero-glow-start { stop-color: #B78B62; stop-opacity: 0.24; }
 html[data-theme="mocha"] .hero-glow-mid { stop-color: #79543A; stop-opacity: 0.12; }
 html[data-theme="mocha"] .hero-glow-end { stop-color: #261A15; stop-opacity: 0; }
@@ -291,6 +320,11 @@ header,
 header {
     border-bottom: 1px solid rgba(var(--deep-rgb), 0.32);
     background: linear-gradient(180deg, rgba(var(--deep-rgb), 0.26) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+html[data-theme="black-emerald"] header {
+    border-bottom-color: rgba(44, 125, 103, 0.28);
+    background: linear-gradient(180deg, rgba(22, 76, 66, 0.22) 0%, rgba(0, 0, 0, 0) 100%);
 }
 
 .header-container {
@@ -326,6 +360,8 @@ header {
 
 .hero-content {
     max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
 }
 
 /* Botões Hero */
@@ -335,6 +371,7 @@ header {
     gap: 14px;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
 }
 
 .btn {
@@ -430,6 +467,7 @@ header {
 }
 
 .personalizador-card {
+    text-align: left;
     background: linear-gradient(155deg, rgba(var(--surface-rgb), 0.42) 0%, rgba(12, 22, 19, 0.88) 100%);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -439,9 +477,14 @@ header {
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
+html[data-theme="black-emerald"] .personalizador-card {
+    background: linear-gradient(155deg, rgba(22, 76, 66, 0.24) 0%, rgba(4, 10, 8, 0.94) 100%);
+    border-color: rgba(44, 125, 103, 0.50);
+}
+
 html[data-theme="mocha"] .personalizador-card {
-    background: linear-gradient(155deg, rgba(73, 50, 37, 0.88) 0%, rgba(38, 26, 21, 0.94) 100%);
-    border-color: rgba(166, 138, 112, 0.50);
+    background: linear-gradient(155deg, rgba(73, 50, 37, 0.90) 0%, rgba(38, 26, 21, 0.95) 100%);
+    border-color: rgba(166, 138, 112, 0.52);
 }
 
 .personalizador-topo {
@@ -533,11 +576,15 @@ html[data-theme="mocha"] .personalizador-card {
 }
 
 .swatch-emerald {
-    background: linear-gradient(135deg, #55F2C9 0%, #164C42 100%);
+    background: linear-gradient(135deg, #55F2C9 0%, #2C7D67 100%);
+}
+
+.swatch-black-emerald {
+    background: linear-gradient(135deg, #55F2C9 0%, #0D2922 48%, #000000 100%);
 }
 
 .swatch-mocha {
-    background: linear-gradient(135deg, #E8DCCB 0%, #B78B62 52%, #493225 100%);
+    background: linear-gradient(135deg, #F5EFE6 0%, #B78B62 55%, #261A15 100%);
 }
 
 /* =========================================
@@ -551,8 +598,12 @@ html[data-theme="mocha"] .personalizador-card {
     transition: background 0.45s ease;
 }
 
+html[data-theme="black-emerald"] .main-content-waves {
+    background: #000000;
+}
+
 html[data-theme="mocha"] .main-content-waves {
-    background: linear-gradient(180deg, #261A15 0%, #2D1F19 52%, #231712 100%);
+    background: linear-gradient(180deg, #32221B 0%, #3A2820 50%, #2B1D17 100%);
 }
 
 .cyber-waves-canvas {
@@ -588,12 +639,57 @@ html[data-theme="mocha"] .main-content-waves {
     padding: 40px;
     overflow: hidden;
     box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.10);
-    transition: background 0.4s ease, border-color 0.4s ease;
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                background 0.4s ease,
+                border-color 0.4s ease,
+                box-shadow 0.4s ease;
 }
 
+html[data-theme="black-emerald"] .sobre-surface {
+    background: linear-gradient(155deg, rgba(22, 76, 66, 0.18) 0%, rgba(5, 13, 11, 0.80) 55%, rgba(0, 0, 0, 0.84) 100%);
+    border-color: rgba(44, 125, 103, 0.44);
+    box-shadow: none;
+}
+
+/* Sobre mim no tema Mocha & Caramel: fundo Creme (#F5EFE6) + borda Chocolate (#261A15) */
 html[data-theme="mocha"] .sobre-surface {
-    background: linear-gradient(155deg, rgba(121, 84, 58, 0.34) 0%, rgba(73, 50, 37, 0.88) 55%, rgba(48, 33, 25, 0.92) 100%);
-    border-color: rgba(166, 138, 112, 0.52);
+    background: #F5EFE6;
+    border: 2px solid #261A15;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(183, 139, 98, 0.28);
+}
+
+html[data-theme="mocha"] .sobre-surface::before {
+    background: linear-gradient(225deg, rgba(183, 139, 98, 0.22) 0%, transparent 65%);
+}
+
+html[data-theme="mocha"] .sobre-surface .section-label {
+    color: #79543A;
+}
+
+html[data-theme="mocha"] .sobre-surface h3 {
+    color: #261A15;
+    text-shadow: none;
+}
+
+html[data-theme="mocha"] .sobre-surface p {
+    color: #493225;
+}
+
+html[data-theme="mocha"] .sobre-surface strong {
+    color: #261A15;
+}
+
+html[data-theme="mocha"] .sobre-foto {
+    border: 2px solid #261A15;
+    background: #E8DCCB;
+    color: #261A15;
+    box-shadow: 0 12px 26px rgba(38, 26, 21, 0.24);
+}
+
+html[data-theme="mocha"] .sobre-foto:hover {
+    border-color: #79543A;
+    box-shadow: 0 22px 42px rgba(38, 26, 21, 0.52), 0 8px 18px rgba(38, 26, 21, 0.30);
 }
 
 .sobre-surface::before {
@@ -648,13 +744,34 @@ html[data-theme="mocha"] .sobre-surface {
     color: var(--verde-menta);
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.88rem;
+    cursor: pointer;
     box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.16), inset 0 0 20px rgba(var(--surface-rgb), 0.35);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.35s ease,
+                box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sobre-foto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at center, transparent 42%, rgba(0, 0, 0, 0.48) 100%);
+    box-shadow: inset 0 0 34px rgba(0, 0, 0, 0.52);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .sobre-foto:hover {
+    transform: translateY(-4px) scale(1.04);
     border-color: var(--verde-menta);
-    box-shadow: 0 0 32px rgba(var(--accent-rgb), 0.28), inset 0 0 20px rgba(var(--surface-rgb), 0.45);
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.78),
+                0 0 36px rgba(var(--accent-rgb), 0.34);
+}
+
+.sobre-foto:hover::after {
+    opacity: 1;
 }
 
 .sobre-foto img {
@@ -662,6 +779,14 @@ html[data-theme="mocha"] .sobre-surface {
     height: 100%;
     object-fit: cover;
     border-radius: 16px;
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.45s ease;
+    will-change: transform;
+}
+
+.sobre-foto:hover img {
+    transform: scale(1.1);
+    filter: contrast(1.04);
 }
 
 /* =========================================
@@ -678,7 +803,7 @@ html[data-theme="mocha"] .sobre-surface {
     --ativo-text-on-solid: var(--preto);
 }
 
-/* Sincroniza setas, contador e botão "Voltar" com a cor do card ativo (Emerald) */
+/* Sincroniza setas, contador e botão "Voltar" com a cor do card ativo */
 .leque-section[data-ativo="0"] {
     --ativo-main: #E82F39;
     --ativo-rgb: 232, 47, 57;
@@ -719,17 +844,16 @@ html[data-theme="mocha"] .sobre-surface {
     --ativo-text-on-solid: #FFFFFF;
 }
 
-/* No tema Mocha & Caramel, os controles de navegação usam Caramelo / Taupe */
 html[data-theme="mocha"] .leque-section[data-ativo] {
     --ativo-main: #B78B62;
     --ativo-rgb: 183, 139, 98;
     --ativo-glow-rgb: 220, 200, 173;
-    --ativo-light: #E8DCCB;
+    --ativo-light: #F5EFE6;
     --ativo-text-on-solid: #261A15;
 }
 
 /* =========================================
-   IDENTIDADE INDIVIDUAL DOS 5 CARDS (+15% CLAROS)
+   IDENTIDADE INDIVIDUAL DOS 5 CARDS (EMERALD +15%)
    ========================================= */
 .leque-card[data-index="0"],
 .indicador[data-index="0"] {
@@ -816,22 +940,241 @@ html[data-theme="mocha"] .leque-section[data-ativo] {
     --card-text-on-solid: #FFFFFF;
 }
 
-/* Harmonização dos 5 cards no tema Mocha & Caramel (Café #493225 + Caramelo #B78B62 + Taupe #A68A70) */
+/* Superfícies originais mais escuras no tema Black Emerald */
+html[data-theme="black-emerald"] .leque-card[data-index="0"] {
+    --card-surface-top: rgba(76, 14, 20, 0.66);
+    --card-surface-mid: rgba(16, 6, 8, 0.95);
+    --card-surface-bottom: rgba(7, 3, 4, 0.98);
+}
+
+html[data-theme="black-emerald"] .leque-card[data-index="1"] {
+    --card-surface-top: rgba(68, 50, 7, 0.64);
+    --card-surface-mid: rgba(15, 12, 5, 0.95);
+    --card-surface-bottom: rgba(6, 5, 3, 0.98);
+}
+
+html[data-theme="black-emerald"] .leque-card[data-index="2"] {
+    --card-surface-top: rgba(10, 48, 82, 0.68);
+    --card-surface-mid: rgba(5, 12, 20, 0.95);
+    --card-surface-bottom: rgba(3, 6, 11, 0.98);
+}
+
+html[data-theme="black-emerald"] .leque-card[data-index="3"] {
+    --card-surface-top: rgba(33, 27, 107, 0.88);
+    --card-surface-mid: rgba(11, 9, 34, 0.96);
+    --card-surface-bottom: rgba(5, 4, 15, 0.98);
+}
+
+html[data-theme="black-emerald"] .leque-card[data-index="4"] {
+    --card-surface-top: rgba(107, 35, 146, 0.70);
+    --card-surface-mid: rgba(17, 7, 24, 0.95);
+    --card-surface-bottom: rgba(7, 3, 11, 0.98);
+}
+
+/* =========================================
+   CARDS NO TEMA MOCHA & CARAMEL (CREME #F5EFE6 + BORDA CHOCOLATE #261A15)
+   ========================================= */
 html[data-theme="mocha"] .leque-card,
 html[data-theme="mocha"] .indicador {
-    --card-main: #B78B62;
-    --card-rgb: 183, 139, 98;
-    --card-glow-rgb: 220, 200, 173;
-    --card-light: #E8DCCB;
-    --card-soft: #DCC8AD;
-    --card-surface-top: rgba(121, 84, 58, 0.62);
-    --card-surface-mid: rgba(73, 50, 37, 0.94);
-    --card-surface-bottom: rgba(52, 35, 26, 0.97);
-    --card-border: rgba(166, 138, 112, 0.52);
-    --card-border-hover: rgba(232, 220, 203, 0.88);
-    --card-border-active: rgba(183, 139, 98, 0.78);
-    --card-pill-bg: linear-gradient(135deg, #C79C73 0%, #9E734C 100%);
+    --card-main: #79543A;
+    --card-rgb: 121, 84, 58;
+    --card-glow-rgb: 183, 139, 98;
+    --card-light: #261A15;
+    --card-soft: #493225;
+    --card-border: #261A15;
+    --card-border-hover: #261A15;
+    --card-border-active: #261A15;
+    --card-pill-bg: linear-gradient(135deg, #F5EFE6 0%, #E8DCCB 100%);
     --card-text-on-solid: #261A15;
+}
+
+html[data-theme="mocha"] .leque-card,
+html[data-theme="mocha"] .leque-section.modo-seguimento .leque-card.ativo,
+html[data-theme="mocha"] .leque-section.espalhado .leque-card.ativo {
+    background: #F5EFE6;
+    border: 2px solid #261A15;
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.40), 0 0 0 1px rgba(183, 139, 98, 0.28);
+}
+
+html[data-theme="mocha"] .leque-section.modo-padronizar .leque-card:hover,
+html[data-theme="mocha"] .leque-section.modo-padronizar .leque-card.aberta,
+html[data-theme="mocha"] .leque-section.modo-leque:not(.espalhado) .leque-deck .leque-card:hover,
+html[data-theme="mocha"] .leque-section.modo-distribuir:not(.espalhado) .leque-card:hover {
+    border-color: #261A15;
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(220, 200, 173, 0.55);
+}
+
+html[data-theme="mocha"] .leque-card::before {
+    background: linear-gradient(
+        90deg,
+        transparent 10%,
+        rgba(183, 139, 98, 0.45) 50%,
+        transparent 90%
+    ) top center / 80% 2px no-repeat;
+    opacity: 0.7;
+}
+
+html[data-theme="mocha"] .leque-card::after {
+    box-shadow: 0 16px 36px -6px rgba(38, 26, 21, 0.35);
+}
+
+html[data-theme="mocha"] .card-numero {
+    color: #79543A;
+    text-shadow: none;
+}
+
+html[data-theme="mocha"] .card-numero::before {
+    background-color: #79543A;
+    box-shadow: none;
+}
+
+html[data-theme="mocha"] .card-accordion-trigger:hover {
+    background: rgba(183, 139, 98, 0.14);
+}
+
+html[data-theme="mocha"] .card-accordion-titulo,
+html[data-theme="mocha"] .card-preview h4,
+html[data-theme="mocha"] .leque-card:hover .card-preview h4 {
+    color: #261A15;
+    text-shadow: none;
+}
+
+html[data-theme="mocha"] .leque-card.aberta .card-accordion-titulo,
+html[data-theme="mocha"] .card-accordion-trigger:hover .card-accordion-titulo {
+    color: #79543A;
+    text-shadow: none;
+}
+
+html[data-theme="mocha"] .card-accordion-resumo,
+html[data-theme="mocha"] .card-preview p,
+html[data-theme="mocha"] .card-projetos .card-preview p {
+    color: #493225;
+    text-shadow: none;
+}
+
+html[data-theme="mocha"] .card-cta,
+html[data-theme="mocha"] .leque-card:hover .card-cta {
+    color: #79543A;
+    border-top-color: rgba(38, 26, 21, 0.18);
+    text-shadow: none;
+}
+
+html[data-theme="mocha"] .card-accordion-seta {
+    border: 1.5px solid #261A15;
+    background: #E8DCCB;
+    color: #261A15;
+    box-shadow: none;
+}
+
+html[data-theme="mocha"] .card-accordion-trigger:hover .card-accordion-seta {
+    background: #DCC8AD;
+    border-color: #261A15;
+    box-shadow: none;
+}
+
+html[data-theme="mocha"] .leque-card.aberta .card-accordion-seta {
+    background: #261A15;
+    border-color: #261A15;
+    color: #F5EFE6;
+    box-shadow: none;
+}
+
+html[data-theme="mocha"] .leque-section.modo-padronizar .card-conteudo {
+    border-top-color: rgba(38, 26, 21, 0.18);
+}
+
+html[data-theme="mocha"] .card-conteudo-header {
+    border-bottom-color: rgba(38, 26, 21, 0.20);
+}
+
+html[data-theme="mocha"] .card-conteudo-header::after {
+    background: linear-gradient(90deg, #261A15, transparent);
+    box-shadow: none;
+}
+
+html[data-theme="mocha"] .leque-card .card-conteudo-header h3,
+html[data-theme="mocha"] .leque-card .card-conteudo h4,
+html[data-theme="mocha"] .leque-card .card-conteudo .beeflux-titulo {
+    color: #261A15;
+    text-shadow: none;
+}
+
+html[data-theme="mocha"] .leque-card .card-conteudo p,
+html[data-theme="mocha"] .leque-card .card-conteudo ul {
+    color: #493225;
+}
+
+html[data-theme="mocha"] .leque-card .card-conteudo strong {
+    color: #261A15;
+}
+
+html[data-theme="mocha"] .leque-card .card-conteudo li::marker {
+    color: #79543A;
+}
+
+html[data-theme="mocha"] .card-habilidade {
+    background: #EFE6D8;
+    border: 1.5px solid #261A15;
+    box-shadow: 0 6px 14px rgba(38, 26, 21, 0.08);
+}
+
+html[data-theme="mocha"] .card-habilidade:hover {
+    border-color: #79543A;
+    box-shadow: 0 10px 20px rgba(38, 26, 21, 0.14);
+}
+
+html[data-theme="mocha"] .beeflux-badge {
+    background: #E8DCCB;
+    border: 1px solid #261A15;
+    color: #261A15;
+}
+
+html[data-theme="mocha"] .beeflux-badge::before {
+    background: #79543A;
+    box-shadow: none;
+}
+
+html[data-theme="mocha"] .beeflux-subtitulo,
+html[data-theme="mocha"] .beeflux-label {
+    color: #79543A;
+}
+
+html[data-theme="mocha"] .beeflux-descricao,
+html[data-theme="mocha"] .beeflux-bloco {
+    background: #EFE6D8;
+    border: 1.5px solid #261A15;
+    box-shadow: 0 6px 14px rgba(38, 26, 21, 0.08);
+}
+
+html[data-theme="mocha"] .beeflux-participacao {
+    border-left: 4px solid #261A15;
+}
+
+html[data-theme="mocha"] .beeflux-descricao p,
+html[data-theme="mocha"] .beeflux-participacao p {
+    color: #493225;
+}
+
+html[data-theme="mocha"] .beeflux-divisor {
+    background: linear-gradient(90deg, #261A15 0%, rgba(38, 26, 21, 0.22) 60%, transparent 100%);
+}
+
+html[data-theme="mocha"] .beeflux-tags li {
+    background: #F5EFE6;
+    border: 1px solid #261A15;
+    color: #261A15;
+    box-shadow: none;
+}
+
+html[data-theme="mocha"] .beeflux-tags li:hover {
+    background: #261A15;
+    border-color: #261A15;
+    color: #F5EFE6;
+    box-shadow: none;
+}
+
+html[data-theme="mocha"] .card-daisies-svg {
+    filter: drop-shadow(0 6px 12px rgba(38, 26, 21, 0.24));
 }
 
 /* Cabeçalho da seção e seletor de modos */
@@ -872,8 +1215,13 @@ html[data-theme="mocha"] .indicador {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
+html[data-theme="black-emerald"] .modo-controle {
+    background: rgba(5, 13, 11, 0.86);
+    border-color: rgba(44, 125, 103, 0.62);
+}
+
 html[data-theme="mocha"] .modo-controle {
-    background: rgba(73, 50, 37, 0.88);
+    background: rgba(73, 50, 37, 0.90);
     border-color: rgba(166, 138, 112, 0.58);
 }
 
@@ -1306,7 +1654,15 @@ html[data-theme="mocha"] .modo-controle {
 }
 
 html[data-theme="mocha"] .seguimento-contador {
-    background: rgba(73, 50, 37, 0.90);
+    background: #F5EFE6;
+    border: 1.5px solid #261A15;
+    color: #261A15;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+}
+
+html[data-theme="mocha"] .seguimento-contador::before {
+    background-color: #79543A;
+    box-shadow: none;
 }
 
 .seguimento-contador::before {
@@ -1574,6 +1930,19 @@ html[data-theme="mocha"] .seguimento-contador {
     transition: background-color 0.25s ease, transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease, opacity 0.25s ease;
 }
 
+html[data-theme="mocha"] .nav-seta {
+    background: #F5EFE6;
+    border: 2px solid #261A15;
+    color: #261A15;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+}
+
+html[data-theme="mocha"] .nav-seta:hover:not(:disabled) {
+    background: #261A15;
+    color: #F5EFE6;
+    border-color: #B78B62;
+}
+
 .leque-section.modo-seguimento .nav-seta,
 .leque-section.espalhado .nav-seta {
     display: flex;
@@ -1627,8 +1996,25 @@ html[data-theme="mocha"] .seguimento-contador {
 }
 
 html[data-theme="mocha"] .indicador {
-    background: rgba(52, 35, 26, 0.88);
-    color: #DCC8AD;
+    background: rgba(73, 50, 37, 0.88);
+    border-color: rgba(166, 138, 112, 0.48);
+    color: #E8DCCB;
+}
+
+html[data-theme="mocha"] .indicador::before {
+    background-color: #B78B62;
+    box-shadow: none;
+}
+
+html[data-theme="mocha"] .indicador.ativo {
+    background: #F5EFE6;
+    border: 1.5px solid #261A15;
+    color: #261A15;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.30);
+}
+
+html[data-theme="mocha"] .indicador.ativo::before {
+    background-color: #261A15;
 }
 
 .indicador::before {
@@ -1733,7 +2119,7 @@ html[data-theme="mocha"] .indicador {
     position: absolute;
     inset: 0;
     z-index: 1;
-    opacity: 0.60;
+    opacity: 0.55;
     transition: opacity 0.45s ease;
 }
 
@@ -1744,10 +2130,10 @@ html[data-theme="mocha"] .indicador {
 .leque-section.modo-padronizar .card-projetos.aberta .card-petals,
 .leque-section.modo-seguimento .card-projetos.ativo .card-petals,
 .leque-section.espalhado .card-projetos.ativo .card-petals {
-    opacity: 0.96;
+    opacity: 0.95;
 }
 
-/* Pétalas Tom sobre Tom (amarelo/dourado/âmbar) */
+/* 7 pétalas originais em Tom sobre Tom (amarelo/dourado/âmbar) */
 .petal {
     position: absolute;
     display: block;
@@ -1765,20 +2151,13 @@ html[data-theme="mocha"] .indicador {
     will-change: transform, opacity;
 }
 
-.petal-1  { left: 12%; bottom: 14%; width: 7px;   height: 18px; --p-max: 0.38; animation: petalDriftA 17s ease-in-out -3s infinite; }
-.petal-2  { left: 24%; bottom: 8%;  width: 6px;   height: 15px; --p-max: 0.30; animation: petalDriftB 21s ease-in-out -9s infinite; }
-.petal-3  { left: 8%;  bottom: 28%; width: 8px;   height: 20px; --p-max: 0.34; animation: petalDriftC 19s ease-in-out -13s infinite; }
-.petal-4  { left: 38%; bottom: 12%; width: 6px;   height: 14px; --p-max: 0.28; animation: petalDriftD 23s ease-in-out -6s infinite; }
-.petal-5  { left: 18%; bottom: 22%; width: 7px;   height: 17px; --p-max: 0.32; animation: petalDriftB 15s ease-in-out -11s infinite; }
-.petal-6  { left: 52%; bottom: 16%; width: 5.5px; height: 13px; --p-max: 0.26; animation: petalDriftA 25s ease-in-out -17s infinite; }
-.petal-7  { left: 30%; bottom: 30%; width: 7.5px; height: 18px; --p-max: 0.30; animation: petalDriftC 20s ease-in-out -4s infinite; }
-.petal-8  { left: 6%;  bottom: 6%;  width: 6.5px; height: 16px; --p-max: 0.34; animation: petalDriftB 18s ease-in-out -2s infinite; }
-.petal-9  { left: 44%; bottom: 6%;  width: 7px;   height: 17px; --p-max: 0.30; animation: petalDriftC 22s ease-in-out -7s infinite; }
-.petal-10 { left: 62%; bottom: 10%; width: 5.5px; height: 14px; --p-max: 0.26; animation: petalDriftD 19s ease-in-out -14s infinite; }
-.petal-11 { left: 15%; bottom: 34%; width: 8px;   height: 19px; --p-max: 0.32; animation: petalDriftA 24s ease-in-out -8s infinite; }
-.petal-12 { left: 72%; bottom: 18%; width: 6px;   height: 15px; --p-max: 0.25; animation: petalDriftC 20s ease-in-out -16s infinite; }
-.petal-13 { left: 34%; bottom: 20%; width: 6.5px; height: 16px; --p-max: 0.31; animation: petalDriftD 16s ease-in-out -5s infinite; }
-.petal-14 { left: 56%; bottom: 26%; width: 7px;   height: 17px; --p-max: 0.28; animation: petalDriftB 23s ease-in-out -12s infinite; }
+.petal-1 { left: 12%; bottom: 14%; width: 7px;   height: 18px; --p-max: 0.36; animation: petalDriftA 17s ease-in-out -3s infinite; }
+.petal-2 { left: 24%; bottom: 8%;  width: 6px;   height: 15px; --p-max: 0.28; animation: petalDriftB 21s ease-in-out -9s infinite; }
+.petal-3 { left: 8%;  bottom: 28%; width: 8px;   height: 20px; --p-max: 0.32; animation: petalDriftC 19s ease-in-out -13s infinite; }
+.petal-4 { left: 38%; bottom: 12%; width: 6px;   height: 14px; --p-max: 0.26; animation: petalDriftD 23s ease-in-out -6s infinite; }
+.petal-5 { left: 18%; bottom: 22%; width: 7px;   height: 17px; --p-max: 0.30; animation: petalDriftB 15s ease-in-out -11s infinite; }
+.petal-6 { left: 52%; bottom: 16%; width: 5.5px; height: 13px; --p-max: 0.24; animation: petalDriftA 25s ease-in-out -17s infinite; }
+.petal-7 { left: 30%; bottom: 30%; width: 7.5px; height: 18px; --p-max: 0.28; animation: petalDriftC 20s ease-in-out -4s infinite; }
 
 @keyframes petalDriftA {
     0%   { opacity: 0; transform: translate3d(0, 0, 0) rotate(-18deg) scale(0.85); }
@@ -1891,11 +2270,6 @@ html[data-theme="mocha"] .indicador {
 .leque-card .card-conteudo p,
 .leque-card .card-conteudo ul {
     color: #DCE2EA;
-}
-
-html[data-theme="mocha"] .leque-card .card-conteudo p,
-html[data-theme="mocha"] .leque-card .card-conteudo ul {
-    color: #E8DCCB;
 }
 
 .leque-card .card-conteudo strong {
@@ -2058,7 +2432,7 @@ html[data-theme="mocha"] .leque-card .card-conteudo ul {
     padding: 5px 12px;
     border-radius: 6px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
 }
 
 .beeflux-tags li:hover {
@@ -2084,10 +2458,6 @@ html[data-theme="mocha"] .leque-card .card-conteudo ul {
     transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
-html[data-theme="mocha"] .card-habilidade {
-    background: linear-gradient(155deg, rgba(121, 84, 58, 0.28) 0%, rgba(44, 30, 23, 0.82) 100%);
-}
-
 .card-habilidade:hover {
     border-color: rgba(var(--card-glow-rgb), 0.56);
     box-shadow:
@@ -2101,7 +2471,7 @@ html[data-theme="mocha"] .card-habilidade {
 }
 
 /* =========================================
-   FOOTER — EMERALD ESCURO ORIGINAL / MOCHA
+   FOOTER — ESCURO ORIGINAL / MOCHA
    ========================================= */
 footer {
     position: relative;
@@ -2176,6 +2546,21 @@ html[data-theme="mocha"] footer {
 @media (max-width: 768px) {
     .sobre-surface {
         padding: 28px 22px;
+        text-align: center;
+    }
+
+    .sobre-container {
+        flex-direction: column-reverse;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 28px;
+    }
+
+    .sobre-texto {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+        text-align: center;
     }
 
     .leque-topo {

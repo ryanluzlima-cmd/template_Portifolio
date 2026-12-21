@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
-    // PERSONALIZAÇÃO VISUAL — TEMA & TEXTURA
+    // PERSONALIZAÇÃO VISUAL — 3 TEMAS & 4 TEXTURAS
     // =========================================
     const rootEl = document.documentElement;
     const btnTogglePersonalizar = document.getElementById('btnTogglePersonalizar');
@@ -69,29 +69,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const NOMES_TEMAS = {
         emerald: 'Emerald Cyber',
+        'black-emerald': 'Black Emerald',
         mocha: 'Mocha & Caramel'
     };
 
     const NOMES_TEXTURAS = {
-        'low-poly': 'Low Poly',
+        molecular: 'Molecular Network',
         'halftone-wave': 'Halftone Wave',
-        'molecular': 'Molecular Network',
-        'cyber-waves': 'Cyber Waves'
+        'cyber-waves': 'Cyber Waves',
+        'low-poly': 'Low Poly'
     };
 
     const TEXTURA_PADRAO_POR_TEMA = {
-        emerald: 'cyber-waves',
-        mocha: 'low-poly'
+        emerald: 'molecular',
+        'black-emerald': 'cyber-waves',
+        mocha: 'halftone-wave'
     };
 
     let temaAtual = 'emerald';
-    let texturaAtual = 'cyber-waves';
+    let texturaAtual = TEXTURA_PADRAO_POR_TEMA[temaAtual];
 
     try {
         const temaSalvo = localStorage.getItem('portfolio_theme');
         const texturaSalva = localStorage.getItem('portfolio_texture');
         if (temaSalvo && NOMES_TEMAS[temaSalvo]) temaAtual = temaSalvo;
-        if (texturaSalva && NOMES_TEXTURAS[texturaSalva]) texturaAtual = texturaSalva;
+        if (texturaSalva && NOMES_TEXTURAS[texturaSalva]) {
+            texturaAtual = texturaSalva;
+        } else {
+            texturaAtual = TEXTURA_PADRAO_POR_TEMA[temaAtual];
+        }
     } catch (_) {
         // Ignora indisponibilidade de localStorage
     }
@@ -148,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => {
             const escolha = btn.getAttribute('data-theme-choice');
             if (!escolha || escolha === temaAtual) return;
-            // Ao trocar a paleta, aplica a textura recomendada como padrão (ex: Low Poly no Mocha)
+            // Aplica a textura padrão da paleta escolhida (mantendo troca livre depois)
             aplicarPersonalizacao(escolha, TEXTURA_PADRAO_POR_TEMA[escolha] || texturaAtual, true);
         });
     });
@@ -157,7 +163,6 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => {
             const escolha = btn.getAttribute('data-texture-choice');
             if (!escolha || escolha === texturaAtual) return;
-            // Permite combinar livremente qualquer textura com a paleta ativa
             aplicarPersonalizacao(temaAtual, escolha, true);
         });
     });
@@ -687,7 +692,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Inicializa os 3 sistemas de Canvas e aplica tema/textura salvos
+    // Inicializa os 3 sistemas de Canvas e aplica tema/textura ativos
     initMainBackgroundCanvas();
     initProjetosDottedMeshWave();
     initFooterMolecularCanvas();
@@ -706,8 +711,21 @@ function getCanvasPalette(theme) {
             c4: '183, 139, 98',    // Caramelo #B78B62
             c5: '232, 220, 203',   // Bege #E8DCCB
             gelo: '245, 239, 230', // Creme #F5EFE6
-            fadeTopo: '38, 26, 21',
+            fadeTopo: '50, 34, 27',
             fadeBase: '26, 17, 13'
+        };
+    }
+
+    if (theme === 'black-emerald') {
+        return {
+            c1: '22, 76, 66',      // Petróleo #164C42
+            c2: '44, 125, 103',    // Profundo #2C7D67
+            c3: '58, 166, 137',    // Médio #3AA689
+            c4: '72, 207, 171',    // Turquesa #48CFAB
+            c5: '85, 242, 201',    // Menta #55F2C9
+            gelo: '242, 245, 244', // Gelo #F2F5F4
+            fadeTopo: '0, 0, 0',
+            fadeBase: '0, 0, 0'
         };
     }
 
@@ -725,7 +743,7 @@ function getCanvasPalette(theme) {
 
 // =========================================
 // CANVAS PRINCIPAL — 4 TEXTURAS COMBINÁVEIS
-// (Cyber Waves | Low Poly | Halftone Wave | Molecular Network)
+// (Molecular Network | Halftone Wave | Cyber Waves | Low Poly)
 // =========================================
 function initMainBackgroundCanvas() {
     const container = document.getElementById('mainContent');
@@ -744,7 +762,7 @@ function initMainBackgroundCanvas() {
     let prefersReducedMotion = reducedMotionQuery.matches;
 
     let currentTheme = document.documentElement.getAttribute('data-theme') || 'emerald';
-    let currentTexture = document.documentElement.getAttribute('data-texture') || 'cyber-waves';
+    let currentTexture = document.documentElement.getAttribute('data-texture') || 'molecular';
     let paleta = getCanvasPalette(currentTheme);
 
     const glowSprite = document.createElement('canvas');
@@ -773,7 +791,6 @@ function initMainBackgroundCanvas() {
     let needsResize = true;
     let isMobile = false;
 
-    // Estruturas das texturas
     let cols = 0;
     let rows = 0;
     let points = [];
@@ -828,7 +845,7 @@ function initMainBackgroundCanvas() {
             }
         }
 
-        // 2. Grade Low Poly Terroso / Geométrico
+        // 2. Grade Low Poly
         const lpEsp = width < 640 ? 115 : 135;
         lpCols = Math.max(6, Math.ceil((width + lpEsp * 2) / lpEsp) + 1);
         lpRows = Math.max(6, Math.ceil((height + lpEsp * 2) / lpEsp) + 1);
@@ -905,7 +922,7 @@ function initMainBackgroundCanvas() {
 
         const gradBase = ctx.createLinearGradient(0, height - fadeAltura, 0, height);
         gradBase.addColorStop(0, `rgba(${paleta.fadeTopo}, 0)`);
-        gradBase.addColorStop(1, `rgba(${paleta.fadeBase}, 0.92)`);
+        gradBase.addColorStop(1, `rgba(${paleta.fadeBase}, 0.94)`);
         ctx.fillStyle = gradBase;
         ctx.fillRect(0, height - fadeAltura, width, fadeAltura);
     }
@@ -981,10 +998,10 @@ function initMainBackgroundCanvas() {
         }
 
         const facetStyles = [
-            `rgba(${paleta.c1}, 0.06)`,
-            `rgba(${paleta.c2}, 0.08)`,
-            `rgba(${paleta.c3}, 0.10)`,
-            `rgba(${paleta.c4}, 0.13)`
+            `rgba(${paleta.c1}, 0.055)`,
+            `rgba(${paleta.c2}, 0.075)`,
+            `rgba(${paleta.c3}, 0.095)`,
+            `rgba(${paleta.c4}, 0.125)`
         ];
 
         for (let i = 0; i < 4; i++) {
@@ -993,10 +1010,10 @@ function initMainBackgroundCanvas() {
         }
 
         const edgeStyles = [
-            `rgba(${paleta.c1}, 0.26)`,
-            `rgba(${paleta.c2}, 0.28)`,
-            `rgba(${paleta.c3}, 0.32)`,
-            `rgba(${paleta.c4}, 0.40)`
+            `rgba(${paleta.c1}, 0.25)`,
+            `rgba(${paleta.c2}, 0.27)`,
+            `rgba(${paleta.c3}, 0.31)`,
+            `rgba(${paleta.c4}, 0.39)`
         ];
 
         ctx.lineWidth = isMobile ? 0.65 : 0.8;
@@ -1033,7 +1050,7 @@ function initMainBackgroundCanvas() {
             if (pt.peak > 0.70) {
                 const intensidade = (pt.peak - 0.70) / 0.30;
                 const haloRaio = (isMobile ? 9 : 13) + intensidade * (isMobile ? 6 : 9);
-                ctx.globalAlpha = intensidade * (isMobile ? 0.50 : 0.68);
+                ctx.globalAlpha = intensidade * (isMobile ? 0.52 : 0.70);
                 ctx.drawImage(glowSprite, pt.x - haloRaio, pt.y - haloRaio, haloRaio * 2, haloRaio * 2);
                 ctx.globalAlpha = 1;
             }
@@ -1052,7 +1069,7 @@ function initMainBackgroundCanvas() {
         }
     }
 
-    // Textura B: Low Poly Terroso / Geométrico
+    // Textura B: Low Poly
     function renderLowPoly(t) {
         for (let i = 0; i < lowPolyPoints.length; i++) {
             const p = lowPolyPoints[i];
@@ -1128,10 +1145,10 @@ function initMainBackgroundCanvas() {
                     Math.sin(nx * 6.5 - t * 0.75 + ny * 3.0) * 0.55 +
                     Math.cos(nx * 3.8 + ny * 5.2 + t * 0.52) * 0.45;
 
-                const norm = (wave + 1) * 0.5; // 0..1
+                const norm = (wave + 1) * 0.5;
                 const y = yBase + wave * 9;
                 const radius = 0.9 + Math.pow(norm, 1.55) * (isMobile ? 4.2 : 5.2);
-                const alpha = 0.10 + norm * 0.42;
+                const alpha = 0.12 + norm * 0.44;
 
                 ctx.fillStyle =
                     norm > 0.74
@@ -1163,7 +1180,6 @@ function initMainBackgroundCanvas() {
             if (n.y > height + 20) n.y = -20;
         }
 
-        // Conexões
         for (let i = 0; i < molNodes.length; i++) {
             const a = molNodes[i];
             let linksCount = 0;
@@ -1175,7 +1191,7 @@ function initMainBackgroundCanvas() {
 
                 if (dist < maxDist) {
                     const fade = 1 - dist / maxDist;
-                    ctx.strokeStyle = `rgba(${paleta.c3}, ${(fade * 0.32).toFixed(3)})`;
+                    ctx.strokeStyle = `rgba(${paleta.c3}, ${(fade * 0.34).toFixed(3)})`;
                     ctx.lineWidth = 0.85;
                     ctx.beginPath();
                     ctx.moveTo(a.x, a.y);
@@ -1186,7 +1202,6 @@ function initMainBackgroundCanvas() {
             }
         }
 
-        // Nós e hexágonos
         for (let i = 0; i < molNodes.length; i++) {
             const n = molNodes[i];
             const pulse = 0.78 + 0.22 * Math.sin(t * 1.1 + n.phase);
@@ -1202,12 +1217,12 @@ function initMainBackgroundCanvas() {
                     else ctx.lineTo(px, py);
                 }
                 ctx.closePath();
-                ctx.strokeStyle = `rgba(${paleta.c4}, ${(0.38 * pulse).toFixed(3)})`;
+                ctx.strokeStyle = `rgba(${paleta.c4}, ${(0.40 * pulse).toFixed(3)})`;
                 ctx.lineWidth = 1.05;
                 ctx.stroke();
             }
 
-            ctx.fillStyle = `rgba(${paleta.c5}, ${(0.62 * pulse).toFixed(3)})`;
+            ctx.fillStyle = `rgba(${paleta.c5}, ${(0.64 * pulse).toFixed(3)})`;
             ctx.beginPath();
             ctx.arc(n.x, n.y, n.radius, 0, TWO_PI);
             ctx.fill();
@@ -1334,6 +1349,7 @@ function initProjetosDottedMeshWave() {
 
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let prefersReducedMotion = reducedMotionQuery.matches;
+    let currentTheme = document.documentElement.getAttribute('data-theme') || 'emerald';
 
     let width = 0;
     let height = 0;
@@ -1374,6 +1390,12 @@ function initProjetosDottedMeshWave() {
         const spanX = width - padX * 2;
         const spanY = height * 0.78;
 
+        // No tema Mocha (fundo Creme #F5EFE6), usa roxo um pouco mais fechado para manter boa leitura
+        const ehMocha = currentTheme === 'mocha';
+        const corLinha = ehMocha ? '126, 34, 206' : '168, 85, 247';
+        const corPontoBase = ehMocha ? '126, 34, 206' : '168, 85, 247';
+        const corPontoPico = ehMocha ? '147, 51, 234' : '216, 180, 254';
+
         for (let r = 0; r < rows; r++) {
             const v = rows > 1 ? r / (rows - 1) : 0.5;
             const perspectiva = 0.72 + v * 0.34;
@@ -1392,7 +1414,7 @@ function initProjetosDottedMeshWave() {
                 if (c === 0) ctx.moveTo(x, y);
                 else ctx.lineTo(x, y);
             }
-            ctx.strokeStyle = `rgba(168, 85, 247, ${(0.07 + v * 0.08).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(${corLinha}, ${(0.07 + v * 0.08).toFixed(3)})`;
             ctx.lineWidth = 0.75;
             ctx.stroke();
 
@@ -1407,12 +1429,12 @@ function initProjetosDottedMeshWave() {
 
                 const pico = (onda + 17) / 34;
                 const raio = 1.05 + pico * 1.45 * (0.75 + v * 0.4);
-                const alpha = (0.16 + pico * 0.42) * (0.65 + v * 0.35);
+                const alpha = (0.14 + pico * 0.36) * (0.65 + v * 0.35);
 
                 ctx.fillStyle =
                     pico > 0.72
-                        ? `rgba(216, 180, 254, ${alpha.toFixed(3)})`
-                        : `rgba(168, 85, 247, ${alpha.toFixed(3)})`;
+                        ? `rgba(${corPontoPico}, ${alpha.toFixed(3)})`
+                        : `rgba(${corPontoBase}, ${alpha.toFixed(3)})`;
 
                 ctx.beginPath();
                 ctx.arc(x, y, raio, 0, Math.PI * 2);
@@ -1454,6 +1476,12 @@ function initProjetosDottedMeshWave() {
         }
         lastTimestamp = 0;
     }
+
+    window.addEventListener('portfolio:visualchange', (e) => {
+        if (!e.detail || !e.detail.theme) return;
+        currentTheme = e.detail.theme;
+        renderizar(elapsedTime);
+    });
 
     if (typeof ResizeObserver !== 'undefined') {
         new ResizeObserver(aplicarResize).observe(card);
@@ -1499,7 +1527,7 @@ function initProjetosDottedMeshWave() {
 }
 
 // =========================================
-// FOOTER — MOLECULAR NETWORK (EMERALD ESCURO / MOCHA)
+// FOOTER — MOLECULAR NETWORK (ESCURO ORIGINAL / MOCHA)
 // =========================================
 function initFooterMolecularCanvas() {
     const footer = document.getElementById('contato');

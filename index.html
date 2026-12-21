@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="emerald" data-texture="cyber-waves">
+<html lang="pt-BR" data-theme="emerald" data-texture="molecular">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -81,7 +81,7 @@
                             <div class="personalizador-card">
                                 <div class="personalizador-topo">
                                     <span class="personalizador-titulo">Personalização visual</span>
-                                    <span class="personalizador-status" id="personalizadorStatus">Emerald Cyber · Cyber Waves</span>
+                                    <span class="personalizador-status" id="personalizadorStatus">Emerald Cyber · Molecular Network</span>
                                 </div>
 
                                 <div class="personalizador-grupos">
@@ -100,6 +100,15 @@
                                             <button
                                                 type="button"
                                                 class="opcao-chip"
+                                                data-theme-choice="black-emerald"
+                                                aria-pressed="false"
+                                            >
+                                                <span class="chip-swatch swatch-black-emerald" aria-hidden="true"></span>
+                                                <span>Black Emerald</span>
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="opcao-chip"
                                                 data-theme-choice="mocha"
                                                 aria-pressed="false"
                                             >
@@ -114,11 +123,11 @@
                                         <div class="personalizador-opcoes" role="group" aria-label="Escolher textura de fundo">
                                             <button
                                                 type="button"
-                                                class="opcao-chip"
-                                                data-texture-choice="low-poly"
-                                                aria-pressed="false"
+                                                class="opcao-chip ativo"
+                                                data-texture-choice="molecular"
+                                                aria-pressed="true"
                                             >
-                                                <span>Low Poly</span>
+                                                <span>Molecular Network</span>
                                             </button>
                                             <button
                                                 type="button"
@@ -131,18 +140,18 @@
                                             <button
                                                 type="button"
                                                 class="opcao-chip"
-                                                data-texture-choice="molecular"
+                                                data-texture-choice="cyber-waves"
                                                 aria-pressed="false"
                                             >
-                                                <span>Molecular Network</span>
+                                                <span>Cyber Waves</span>
                                             </button>
                                             <button
                                                 type="button"
-                                                class="opcao-chip ativo"
-                                                data-texture-choice="cyber-waves"
-                                                aria-pressed="true"
+                                                class="opcao-chip"
+                                                data-texture-choice="low-poly"
+                                                aria-pressed="false"
                                             >
-                                                <span>Cyber Waves</span>
+                                                <span>Low Poly</span>
                                             </button>
                                         </div>
                                     </div>
@@ -155,7 +164,7 @@
         </section>
     </div>
 
-    <!-- Área Principal com Canvas Dinâmico (Cyber Waves / Low Poly / Halftone Wave / Molecular Network) -->
+    <!-- Área Principal com Canvas Dinâmico (Molecular Network / Halftone Wave / Cyber Waves / Low Poly) -->
     <main class="main-content-waves" id="mainContent">
         <canvas class="cyber-waves-canvas" id="cyberWavesCanvas" aria-hidden="true"></canvas>
 
@@ -353,7 +362,7 @@
                             <!-- Dotted Mesh Wave em roxo -->
                             <canvas class="card-dotted-wave-canvas" id="projetosDottedWaveCanvas"></canvas>
 
-                            <!-- Pétalas flutuantes (14 unidades) -->
+                            <!-- Pétalas flutuantes originais (7 unidades) -->
                             <div class="card-petals">
                                 <span class="petal petal-1"></span>
                                 <span class="petal petal-2"></span>
@@ -362,13 +371,6 @@
                                 <span class="petal petal-5"></span>
                                 <span class="petal petal-6"></span>
                                 <span class="petal petal-7"></span>
-                                <span class="petal petal-8"></span>
-                                <span class="petal petal-9"></span>
-                                <span class="petal petal-10"></span>
-                                <span class="petal petal-11"></span>
-                                <span class="petal petal-12"></span>
-                                <span class="petal petal-13"></span>
-                                <span class="petal petal-14"></span>
                             </div>
 
                             <!-- Composição vetorial de margaridas Tom sobre Tom (amarelo/dourado/âmbar) -->
@@ -421,7 +423,6 @@
                                     </g>
 
                                     <g id="daisyBlossom">
-                                        <!-- Camada posterior de pétalas -->
                                         <g opacity="0.88">
                                             <use href="#daisyPetalB" transform="rotate(22.5)" />
                                             <use href="#daisyPetalB" transform="rotate(67.5)" />
@@ -432,7 +433,6 @@
                                             <use href="#daisyPetalB" transform="rotate(292.5)" />
                                             <use href="#daisyPetalB" transform="rotate(337.5)" />
                                         </g>
-                                        <!-- Camada frontal de pétalas -->
                                         <g>
                                             <use href="#daisyPetalF" transform="rotate(0)" />
                                             <use href="#daisyPetalF" transform="rotate(45)" />
@@ -443,7 +443,6 @@
                                             <use href="#daisyPetalF" transform="rotate(270)" />
                                             <use href="#daisyPetalF" transform="rotate(315)" />
                                         </g>
-                                        <!-- Miolo âmbar/dourado -->
                                         <circle cx="0" cy="0" r="12" fill="rgba(46, 24, 0, 0.62)" />
                                         <circle cx="0" cy="0" r="10.8" fill="url(#daisyCenter)" />
                                         <circle cx="0" cy="0" r="7.4" fill="none" stroke="rgba(255, 224, 102, 0.55)" stroke-width="1.2" stroke-dasharray="1.3 2.4" />
@@ -451,10 +450,8 @@
                                     </g>
                                 </defs>
 
-                                <!-- Brilho ambiente quente atrás do arranjo -->
                                 <rect width="260" height="240" fill="url(#daisyHalo)" />
 
-                                <!-- Caules e folhas em tom sobre tom dourado-escuro -->
                                 <g class="daisy-foliage" opacity="0.82">
                                     <path d="M 10 244 C 14 190, 26 140, 46 94" stroke="url(#daisyStem)" stroke-width="2.1" stroke-linecap="round" />
                                     <path d="M 32 246 C 54 202, 86 154, 116 118" stroke="url(#daisyStem)" stroke-width="1.7" stroke-linecap="round" opacity="0.72" />
@@ -468,7 +465,6 @@
                                     <path d="M 34 134 C 50 124, 66 124, 78 134 C 64 142, 48 142, 34 134 Z" fill="url(#daisyLeaf)" opacity="0.64" />
                                 </g>
 
-                                <!-- Margaridas em profundidades, tamanhos e inclinações variadas -->
                                 <g transform="translate(116, 118) rotate(14) scale(0.48, 0.44)" opacity="0.58">
                                     <use href="#daisyBlossom" />
                                 </g>
@@ -752,7 +748,7 @@
         </section>
     </main>
 
-    <!-- Footer com Background Animado Molecular Network (mantido escuro no Emerald Cyber) -->
+    <!-- Footer com Background Animado Molecular Network -->
     <footer id="contato">
         <canvas class="footer-molecular-canvas" id="footerMolecularCanvas" aria-hidden="true"></canvas>
         <div class="container footer-content reveal-text">
