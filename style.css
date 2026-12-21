@@ -135,23 +135,14 @@ li {
 
 .reveal-text.visivel {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
     will-change: auto;
 }
 
-/* Preserva as transições próprias do leque e do botão Distribuir */
 .leque-deck.reveal-text {
     transition: width 0.65s cubic-bezier(0.16, 1, 0.3, 1),
                 opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
                 transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.toggle-mesa.reveal-text {
-    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.3s ease,
-                color 0.3s ease,
-                box-shadow 0.3s ease;
 }
 
 /* =========================================
@@ -440,13 +431,13 @@ header {
 }
 
 /* =========================================
-   CATEGORIAS EM LEQUE (FAN-OUT) + MESA + CARROSSEL
+   MINHA TRAJETÓRIA — 4 MODOS DE VISUALIZAÇÃO
    ========================================= */
 .leque-section {
     padding-top: 28px;
     padding-bottom: 72px;
 
-    /* Fallback para controles quando nenhum card estiver aberto */
+    /* Fallback para controles */
     --ativo-main: var(--verde-menta);
     --ativo-rgb: 85, 242, 201;
     --ativo-glow-rgb: 85, 242, 201;
@@ -454,9 +445,9 @@ header {
     --ativo-text-on-solid: var(--preto);
 }
 
-/* Sincroniza setas e botão "Voltar" com a cor do card aberto */
+/* Sincroniza setas, contador e botão "Voltar" com a cor do card ativo */
 /* Card 01 — Habilidades técnicas: Vermelho (#E82F39) */
-.leque-section:has(.leque-card[data-index="0"].ativo) {
+.leque-section[data-ativo="0"] {
     --ativo-main: #E82F39;
     --ativo-rgb: 232, 47, 57;
     --ativo-glow-rgb: 245, 72, 82;
@@ -465,7 +456,7 @@ header {
 }
 
 /* Card 02 — Meus projetos: Amarelo (#FFC414) */
-.leque-section:has(.leque-card[data-index="1"].ativo) {
+.leque-section[data-ativo="1"] {
     --ativo-main: #FFC414;
     --ativo-rgb: 255, 196, 20;
     --ativo-glow-rgb: 255, 204, 51;
@@ -474,7 +465,7 @@ header {
 }
 
 /* Card 03 — Formação acadêmica: Azul (#1785D9) */
-.leque-section:has(.leque-card[data-index="2"].ativo) {
+.leque-section[data-ativo="2"] {
     --ativo-main: #1785D9;
     --ativo-rgb: 23, 133, 217;
     --ativo-glow-rgb: 56, 165, 245;
@@ -483,7 +474,7 @@ header {
 }
 
 /* Card 04 — Experiência profissional: Azul-escuro (#211B6B) */
-.leque-section:has(.leque-card[data-index="3"].ativo) {
+.leque-section[data-ativo="3"] {
     --ativo-main: #211B6B;
     --ativo-rgb: 33, 27, 107;
     --ativo-glow-rgb: 92, 83, 224;
@@ -492,7 +483,7 @@ header {
 }
 
 /* Card 05 — Objetivos profissionais: Roxo (#6B2392) */
-.leque-section:has(.leque-card[data-index="4"].ativo) {
+.leque-section[data-ativo="4"] {
     --ativo-main: #6B2392;
     --ativo-rgb: 107, 35, 146;
     --ativo-glow-rgb: 162, 74, 212;
@@ -594,13 +585,14 @@ header {
     --card-text-on-solid: #FFFFFF;
 }
 
+/* Cabeçalho da seção e seletor de modos */
 .leque-topo {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 36px;
+    gap: 20px;
+    margin-bottom: 34px;
 }
 
 .leque-dica {
@@ -610,6 +602,91 @@ header {
     margin-top: 6px;
 }
 
+.leque-acoes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.modo-controle {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 5px;
+    background: rgba(5, 13, 11, 0.86);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(44, 125, 103, 0.62);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.modo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 7px 14px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--cinza-esverdeado);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, opacity 0.25s ease;
+}
+
+.modo-btn-icone {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.modo-badge-desktop {
+    display: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid rgba(184, 197, 193, 0.35);
+    color: var(--cinza-esverdeado);
+}
+
+.modo-btn:hover:not(.ativo):not(:disabled) {
+    color: var(--branco-gelo);
+    background: rgba(22, 76, 66, 0.32);
+    border-color: rgba(72, 207, 171, 0.28);
+}
+
+.modo-btn.ativo {
+    background: linear-gradient(135deg, rgba(85, 242, 201, 0.20), rgba(22, 76, 66, 0.72));
+    color: var(--verde-menta);
+    border-color: rgba(85, 242, 201, 0.65);
+    box-shadow: 0 0 18px rgba(85, 242, 201, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.modo-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+}
+
+.modo-btn:focus-visible,
+.card-accordion-trigger:focus-visible,
+.btn-recolher:focus-visible,
+.nav-seta:focus-visible,
+.indicador:focus-visible {
+    outline: 2px solid var(--verde-menta);
+    outline-offset: 2px;
+}
+
+/* Botão Voltar ao leque / à mesa */
 .btn-recolher {
     display: none;
     background: linear-gradient(135deg, rgba(var(--ativo-rgb), 0.22), rgba(8, 10, 14, 0.84));
@@ -619,6 +696,7 @@ header {
     border-radius: 6px;
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 600;
+    font-size: 0.9rem;
     cursor: pointer;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
@@ -631,75 +709,41 @@ header {
     box-shadow: 0 0 20px rgba(var(--ativo-glow-rgb), 0.30);
 }
 
-.leque-section.espalhado .btn-recolher {
-    display: inline-block;
+.leque-section.modo-leque.espalhado .btn-recolher,
+.leque-section.modo-distribuir.espalhado .btn-recolher {
+    display: inline-flex;
+    align-items: center;
 }
 
-.leque-section.espalhado .leque-dica {
-    display: none;
-}
-
+/* =========================================
+   BASE COMUM DOS CARDS
+   ========================================= */
 .leque-palco {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
-    min-height: 325px;
-    padding-top: 0;
-    transition: padding-top 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Espaçamento de ~3 dedos entre o botão (em cima à esquerda) e os cards distribuídos */
-.leque-section.modo-mesa:not(.espalhado) .leque-palco {
-    padding-top: 96px;
-}
-
-.leque-deck {
-    position: relative;
-    width: 480px;
-    max-width: 100%;
-    height: 325px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    perspective: 1000px;
-    transition: width 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.leque-section.modo-mesa .leque-deck,
-.leque-section.espalhado .leque-deck {
-    width: 100%;
+    gap: 20px;
 }
 
 .leque-card {
-    position: absolute;
-    width: 215px;
-    height: 285px;
+    position: relative;
+    width: 100%;
     background:
         radial-gradient(120% 72% at 16% 0%, rgba(var(--card-glow-rgb), 0.24) 0%, rgba(var(--card-rgb), 0.14) 38%, transparent 72%),
         radial-gradient(95% 65% at 92% 100%, rgba(var(--card-rgb), 0.22) 0%, transparent 66%),
         linear-gradient(160deg, var(--card-surface-top) 0%, var(--card-surface-mid) 54%, var(--card-surface-bottom) 100%);
     border: 1.5px solid var(--card-border);
     border-radius: 14px;
-    padding: 22px;
-    cursor: pointer;
     box-shadow:
-        0 16px 32px rgba(0, 0, 0, 0.80),
+        0 18px 36px rgba(0, 0, 0, 0.78),
         0 8px 24px -8px rgba(var(--card-rgb), 0.34),
         inset 0 1px 0 rgba(255, 255, 255, 0.14),
         inset 0 0 24px rgba(var(--card-glow-rgb), 0.10);
-    transform-origin: bottom center;
-    backface-visibility: hidden;
-    will-change: transform, translate, opacity;
-    translate: 0px 0px;
-    transform: translate3d(calc(var(--offset) * 54px), calc(var(--abs) * 12px), 0)
-               rotate(calc(var(--offset) * 8deg));
     transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
                 border-color 0.35s ease,
                 box-shadow 0.38s ease,
                 opacity 0.42s ease;
-    z-index: calc(10 - var(--abs));
 }
 
 /* Reflexo especular de superfície e linha de luz na borda superior */
@@ -731,7 +775,7 @@ header {
     transition: opacity 0.35s ease;
 }
 
-/* Halo externo colorido + iluminação de borda ativados no hover */
+/* Halo externo colorido ativado no hover (Leque e Distribuir) */
 .leque-card::after {
     content: "";
     position: absolute;
@@ -747,13 +791,354 @@ header {
     transition: opacity 0.38s ease;
 }
 
-/* Hover no modo Leque */
-.leque-section:not(.espalhado):not(.modo-mesa) .leque-deck:hover .leque-card {
+/* =========================================
+   MODO 1 — PADRONIZAR (ACORDEÃO VERTICAL)
+   ========================================= */
+.leque-section.modo-padronizar .leque-palco {
+    display: block;
+}
+
+.leque-section.modo-padronizar .nav-seta,
+.leque-section.modo-padronizar .seguimento-status,
+.leque-section.modo-padronizar .leque-indicadores,
+.leque-section.modo-padronizar .card-preview {
+    display: none;
+}
+
+.leque-section.modo-padronizar .leque-deck {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    height: auto;
+}
+
+.leque-section.modo-padronizar .leque-card {
+    background:
+        radial-gradient(62% 52% at 10% 0%, rgba(var(--card-glow-rgb), 0.20) 0%, rgba(var(--card-rgb), 0.12) 42%, transparent 74%),
+        radial-gradient(50% 55% at 96% 100%, rgba(var(--card-rgb), 0.18) 0%, transparent 68%),
+        linear-gradient(155deg, var(--card-surface-top) 0%, rgba(10, 11, 16, 0.90) 44%, rgba(5, 6, 9, 0.94) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.leque-section.modo-padronizar .leque-card:hover {
+    border-color: var(--card-border-hover);
+    box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.80),
+        0 10px 30px -8px rgba(var(--card-glow-rgb), 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 0 30px rgba(var(--card-glow-rgb), 0.14);
+}
+
+.leque-section.modo-padronizar .leque-card.aberta {
+    border-color: var(--card-border-active);
+    box-shadow:
+        0 24px 52px rgba(0, 0, 0, 0.84),
+        0 0 38px -12px rgba(var(--card-glow-rgb), 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 0 36px rgba(var(--card-rgb), 0.14);
+}
+
+.leque-section.modo-padronizar .leque-card:hover::before,
+.leque-section.modo-padronizar .leque-card.aberta::before {
+    opacity: 1;
+}
+
+/* Linha clicável de cada categoria no modo Padronizar */
+.card-accordion-trigger {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 28px;
+    background: transparent;
+    border: none;
+    border-radius: 13px;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.28s ease;
+}
+
+.leque-card.aberta .card-accordion-trigger {
+    border-radius: 13px 13px 0 0;
+}
+
+.card-accordion-trigger:hover {
+    background: rgba(var(--card-glow-rgb), 0.06);
+}
+
+.card-accordion-esquerda {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+}
+
+.card-accordion-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.card-accordion-titulo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.28rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #F7F9FC;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.leque-card.aberta .card-accordion-titulo,
+.card-accordion-trigger:hover .card-accordion-titulo {
+    color: var(--card-light);
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85), 0 0 18px rgba(var(--card-glow-rgb), 0.30);
+}
+
+.card-accordion-resumo {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    color: var(--cinza-esverdeado);
+    line-height: 1.4;
+}
+
+.card-accordion-seta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(var(--card-glow-rgb), 0.36);
+    background: rgba(var(--card-rgb), 0.16);
+    color: var(--card-light);
+    transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.28s ease,
+                border-color 0.28s ease,
+                color 0.28s ease,
+                box-shadow 0.28s ease;
+}
+
+.card-accordion-seta svg {
+    width: 18px;
+    height: 18px;
+}
+
+.card-accordion-trigger:hover .card-accordion-seta {
+    border-color: var(--card-light);
+    background: rgba(var(--card-glow-rgb), 0.24);
+    box-shadow: 0 0 14px rgba(var(--card-glow-rgb), 0.28);
+}
+
+.leque-card.aberta .card-accordion-seta {
+    transform: rotate(180deg);
+    background: var(--card-main);
+    border-color: var(--card-light);
+    color: var(--card-text-on-solid);
+    box-shadow: 0 0 16px rgba(var(--card-glow-rgb), 0.42);
+}
+
+/* Painel expansível suave via CSS Grid */
+.card-accordion-panel {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.35s ease;
+}
+
+.leque-card.aberta .card-accordion-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.card-accordion-inner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.leque-section.modo-padronizar .card-conteudo {
+    padding: 24px 28px 30px;
+    border-top: 1px solid rgba(var(--card-glow-rgb), 0.22);
+}
+
+.leque-section.modo-padronizar .card-projetos.aberta .card-conteudo {
+    padding-bottom: 64px;
+}
+
+.leque-section.modo-padronizar .card-conteudo-header {
+    display: none;
+}
+
+/* =========================================
+   MODO 2 — SEGUIMENTO (CARD INDIVIDUAL)
+   ========================================= */
+.leque-section.modo-seguimento .leque-deck {
+    flex: 1;
+    min-width: 0;
+    max-width: 880px;
+    min-height: 360px;
+}
+
+.leque-section.modo-seguimento .card-preview,
+.leque-section.modo-seguimento .card-accordion-trigger {
+    display: none;
+}
+
+.leque-section.modo-seguimento .leque-card {
+    display: none;
+}
+
+.leque-section.modo-seguimento .leque-card.ativo {
+    display: block;
+    padding: 34px;
+    background:
+        radial-gradient(62% 52% at 10% 0%, rgba(var(--card-glow-rgb), 0.20) 0%, rgba(var(--card-rgb), 0.12) 42%, transparent 74%),
+        radial-gradient(50% 55% at 96% 100%, rgba(var(--card-rgb), 0.18) 0%, transparent 68%),
+        linear-gradient(155deg, var(--card-surface-top) 0%, rgba(10, 11, 16, 0.90) 44%, rgba(5, 6, 9, 0.94) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-color: var(--card-border-active);
+    box-shadow:
+        0 24px 54px rgba(0, 0, 0, 0.82),
+        0 0 40px -10px rgba(var(--card-glow-rgb), 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 0 36px rgba(var(--card-rgb), 0.14);
+}
+
+.leque-section.modo-seguimento .card-projetos.ativo {
+    padding-bottom: 64px;
+}
+
+.leque-section.modo-seguimento .card-accordion-panel {
+    display: block;
+    opacity: 1;
+    transition: none;
+}
+
+.leque-section.modo-seguimento .card-accordion-inner {
+    overflow: visible;
+}
+
+.leque-section.modo-seguimento .card-conteudo-header {
+    display: flex;
+}
+
+/* Indicador numérico de posição (01 / 05) */
+.seguimento-status {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.leque-section.modo-seguimento .seguimento-status {
+    display: flex;
+}
+
+.seguimento-contador {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(8, 12, 14, 0.84);
+    border: 1px solid rgba(var(--ativo-glow-rgb), 0.42);
+    color: var(--ativo-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 16px rgba(var(--ativo-glow-rgb), 0.14);
+    transition: border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.seguimento-contador::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--ativo-light);
+    box-shadow: 0 0 8px rgba(var(--ativo-glow-rgb), 0.90);
+}
+
+/* =========================================
+   MODOS 3 & 4 — LEQUE E DISTRIBUIR (MESA)
+   ========================================= */
+.leque-section.modo-leque .card-accordion-trigger,
+.leque-section.modo-distribuir .card-accordion-trigger,
+.leque-section.modo-leque .seguimento-status,
+.leque-section.modo-distribuir .seguimento-status {
+    display: none;
+}
+
+.leque-section.modo-leque:not(.espalhado) .leque-palco,
+.leque-section.modo-distribuir:not(.espalhado) .leque-palco {
+    min-height: 325px;
+}
+
+.leque-section.modo-leque:not(.espalhado) .leque-deck {
+    position: relative;
+    width: 480px;
+    max-width: 100%;
+    height: 325px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.leque-section.modo-distribuir:not(.espalhado) .leque-deck {
+    position: relative;
+    width: 100%;
+    height: 325px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.leque-section.modo-leque:not(.espalhado) .leque-card,
+.leque-section.modo-distribuir:not(.espalhado) .leque-card {
+    position: absolute;
+    width: 215px;
+    height: 285px;
+    padding: 22px;
+    cursor: pointer;
+    backface-visibility: hidden;
+    will-change: transform, translate, opacity;
+    translate: 0px 0px;
+}
+
+.leque-section.modo-leque:not(.espalhado) .card-accordion-panel,
+.leque-section.modo-distribuir:not(.espalhado) .card-accordion-panel {
+    display: none;
+}
+
+/* Cartas no formato Leque */
+.leque-section.modo-leque:not(.espalhado) .leque-card {
+    transform-origin: bottom center;
+    transform: translate3d(calc(var(--offset) * 54px), calc(var(--abs) * 12px), 0)
+               rotate(calc(var(--offset) * 8deg));
+    z-index: calc(10 - var(--abs));
+}
+
+.leque-section.modo-leque:not(.espalhado) .leque-deck:hover .leque-card {
     transform: translate3d(calc(var(--offset) * 70px), calc(var(--abs) * 14px), 0)
                rotate(calc(var(--offset) * 10deg));
 }
 
-.leque-section:not(.espalhado):not(.modo-mesa) .leque-deck .leque-card:hover {
+.leque-section.modo-leque:not(.espalhado) .leque-deck .leque-card:hover {
     transform: translate3d(calc(var(--offset) * 70px), -22px, 0)
                rotate(calc(var(--offset) * 4deg))
                scale(1.05);
@@ -766,15 +1151,13 @@ header {
     z-index: 30;
 }
 
-.leque-section:not(.espalhado):not(.modo-mesa) .leque-deck .leque-card:hover::before,
-.leque-section:not(.espalhado):not(.modo-mesa) .leque-deck .leque-card:hover::after {
+.leque-section.modo-leque:not(.espalhado) .leque-deck .leque-card:hover::before,
+.leque-section.modo-leque:not(.espalhado) .leque-deck .leque-card:hover::after {
     opacity: 1;
 }
 
-/* =========================================
-   MODO MESA (CARTAS DISTRIBUÍDAS)
-   ========================================= */
-.leque-section.modo-mesa:not(.espalhado) .leque-card {
+/* Cartas no formato Distribuir (Mesa) */
+.leque-section.modo-distribuir:not(.espalhado) .leque-card {
     transform-origin: center center;
     transform: translate3d(calc(var(--offset) * 202px), 0, 0)
                rotate(0deg)
@@ -783,7 +1166,7 @@ header {
     z-index: calc(5 + var(--i));
 }
 
-.leque-section.modo-mesa:not(.espalhado) .leque-card:hover {
+.leque-section.modo-distribuir:not(.espalhado) .leque-card:hover {
     transform: translate3d(calc(var(--offset) * 202px), -14px, 0)
                rotate(0deg)
                scale(0.95);
@@ -797,95 +1180,238 @@ header {
     z-index: 30;
 }
 
-.leque-section.modo-mesa:not(.espalhado) .leque-card:hover::before,
-.leque-section.modo-mesa:not(.espalhado) .leque-card:hover::after {
+.leque-section.modo-distribuir:not(.espalhado) .leque-card:hover::before,
+.leque-section.modo-distribuir:not(.espalhado) .leque-card:hover::after {
     opacity: 1;
 }
 
-/* Botão posicionado mais à esquerda das cartas */
-.mesa-controle {
+/* Preview das cartas (Leque e Distribuir fechados) */
+.card-preview {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-preview h4 {
+    color: #F7F9FC;
+    font-size: 1.15rem;
+    margin: 8px 0 6px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.leque-card:hover .card-preview h4 {
+    color: #FFFFFF;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8), 0 0 16px rgba(var(--card-glow-rgb), 0.28);
+}
+
+.card-preview p {
+    font-size: 0.86rem;
+    color: #CBD2DC;
+    margin-bottom: 0;
+}
+
+.card-projetos .card-preview p {
+    font-size: 0.81rem;
+    line-height: 1.46;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
+}
+
+.card-cta {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--card-light);
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(var(--card-glow-rgb), 0.24);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+    transition: color 0.3s ease, text-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.leque-card:hover .card-cta {
+    color: var(--card-soft);
+    border-top-color: rgba(var(--card-glow-rgb), 0.48);
+    text-shadow: 0 0 12px rgba(var(--card-glow-rgb), 0.50);
+}
+
+/* Estado aberto (carta clicada em Leque ou Distribuir) */
+.leque-section.espalhado .leque-deck {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    max-width: 880px;
+    height: auto;
+    min-height: 360px;
+}
+
+.leque-section.espalhado .leque-card {
     position: absolute;
-    left: max(0px, calc(50% - 485px));
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 25;
-    transition: top 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                left 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                opacity 0.35s ease;
-}
-
-/* Quando distribui na mesa, o botão permanece alinhado mais à esquerda */
-.leque-section.modo-mesa .mesa-controle {
-    top: 0;
-    left: 12px;
-    transform: translateY(0);
-}
-
-.leque-section.espalhado .mesa-controle {
     opacity: 0;
     pointer-events: none;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+    transition-delay: 0ms;
+    cursor: default;
 }
 
-.toggle-mesa {
+.leque-section.espalhado .leque-card.ativo {
+    position: relative;
+    width: 100%;
+    height: auto;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    translate: 0px 0px !important;
+    background:
+        radial-gradient(62% 52% at 10% 0%, rgba(var(--card-glow-rgb), 0.20) 0%, rgba(var(--card-rgb), 0.12) 42%, transparent 74%),
+        radial-gradient(50% 55% at 96% 100%, rgba(var(--card-rgb), 0.18) 0%, transparent 68%),
+        linear-gradient(155deg, var(--card-surface-top) 0%, rgba(10, 11, 16, 0.90) 44%, rgba(5, 6, 9, 0.94) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-color: var(--card-border-active);
+    box-shadow:
+        0 24px 54px rgba(0, 0, 0, 0.82),
+        0 0 40px -10px rgba(var(--card-glow-rgb), 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 0 36px rgba(var(--card-rgb), 0.14);
+    padding: 34px;
+    z-index: 5;
+}
+
+.leque-section.espalhado .card-projetos.ativo {
+    padding-bottom: 64px;
+}
+
+.leque-section.espalhado .leque-card.ativo::before {
+    opacity: 0.78;
+}
+
+.leque-section.espalhado .leque-card.ativo::after {
+    opacity: 0;
+}
+
+.leque-section.espalhado .leque-card.ativo .card-preview {
+    display: none;
+}
+
+.leque-section.espalhado .leque-card.ativo .card-accordion-panel {
+    display: block;
+    opacity: 1;
+    transition: none;
+}
+
+.leque-section.espalhado .leque-card.ativo .card-accordion-inner {
+    overflow: visible;
+}
+
+.leque-section.espalhado .leque-card.ativo .card-conteudo-header {
+    display: flex;
+}
+
+/* =========================================
+   SETAS LATERAIS & INDICADORES INFERIORES
+   ========================================= */
+.nav-seta {
+    display: none;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(var(--ativo-glow-rgb), 0.52);
+    background: linear-gradient(145deg, rgba(var(--ativo-rgb), 0.34), rgba(8, 10, 14, 0.88));
+    color: var(--ativo-light);
+    font-size: 1.25rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition: background-color 0.25s ease, transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+}
+
+.leque-section.modo-seguimento .nav-seta,
+.leque-section.espalhado .nav-seta {
+    display: flex;
+}
+
+.nav-seta:hover:not(:disabled) {
+    background: var(--ativo-main);
+    color: var(--ativo-text-on-solid);
+    border-color: var(--ativo-light);
+    box-shadow: 0 0 22px rgba(var(--ativo-glow-rgb), 0.45);
+    transform: scale(1.08);
+}
+
+.nav-seta:disabled {
+    opacity: 0.26;
+    cursor: not-allowed;
+    border-color: rgba(184, 197, 193, 0.25);
+    background: rgba(8, 10, 14, 0.55);
+    color: var(--cinza-esverdeado);
+    box-shadow: none;
+    transform: none;
+}
+
+.leque-indicadores {
+    display: none;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.leque-section.modo-seguimento .leque-indicadores,
+.leque-section.espalhado .leque-indicadores {
+    display: flex;
+}
+
+.indicador {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    background: rgba(5, 13, 11, 0.82);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    border: 1px solid rgba(44, 125, 103, 0.6);
+    gap: 8px;
+    min-height: 36px;
+    background: rgba(12, 14, 20, 0.78);
+    color: #CBD2DC;
+    border: 1px solid rgba(var(--card-glow-rgb), 0.32);
+    padding: 7px 15px;
     border-radius: 999px;
-    padding: 7px 14px 7px 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
     cursor: pointer;
-    color: var(--cinza-esverdeado);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    transition: border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    transition: all 0.25s ease;
 }
 
-.toggle-mesa:hover {
-    border-color: var(--turquesa);
-    color: var(--branco-gelo);
-    box-shadow: 0 0 16px rgba(85, 242, 201, 0.16);
-}
-
-.toggle-trilho {
-    position: relative;
-    width: 40px;
-    height: 22px;
-    border-radius: 999px;
-    background: rgba(22, 76, 66, 0.45);
-    border: 1px solid var(--verde-profundo);
-    transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.toggle-thumb {
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 16px;
-    height: 16px;
+.indicador::before {
+    content: "";
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background: var(--cinza-esverdeado);
-    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: var(--card-light);
+    box-shadow: 0 0 8px rgba(var(--card-glow-rgb), 0.75);
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.toggle-mesa[aria-checked="true"] {
-    border-color: var(--verde-menta);
-    color: var(--verde-menta);
+.indicador:hover {
+    background: rgba(var(--card-rgb), 0.20);
+    border-color: var(--card-border-hover);
+    color: #FFFFFF;
+    box-shadow: 0 0 16px rgba(var(--card-glow-rgb), 0.22);
 }
 
-.toggle-mesa[aria-checked="true"] .toggle-trilho {
-    background: rgba(85, 242, 201, 0.22);
-    border-color: var(--verde-menta);
+.indicador.ativo {
+    background: var(--card-pill-bg);
+    color: var(--card-text-on-solid);
+    border-color: var(--card-border-hover);
+    font-weight: 600;
+    box-shadow: 0 6px 20px -4px rgba(var(--card-glow-rgb), 0.55);
 }
 
-.toggle-mesa[aria-checked="true"] .toggle-thumb {
-    transform: translateX(18px);
-    background: var(--verde-menta);
-    box-shadow: 0 0 10px rgba(85, 242, 201, 0.75);
+.indicador.ativo::before {
+    background-color: var(--card-text-on-solid);
+    box-shadow: none;
 }
 
 /* =========================================
@@ -904,9 +1430,9 @@ header {
     position: absolute;
     left: -10px;
     bottom: -10px;
-    width: 124px;
+    width: 118px;
     height: auto;
-    opacity: 0.34;
+    opacity: 0.28;
     filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.72));
     transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1),
                 opacity 0.45s ease,
@@ -914,10 +1440,17 @@ header {
     transform-origin: bottom left;
 }
 
-.card-projetos:hover .card-daisies-svg {
-    opacity: 0.48;
+.leque-section.modo-padronizar .card-projetos:not(.aberta) .card-daisies-svg {
+    width: 104px;
+    opacity: 0.16;
 }
 
+.card-projetos:hover .card-daisies-svg {
+    opacity: 0.46;
+}
+
+.leque-section.modo-padronizar .card-projetos.aberta .card-daisies-svg,
+.leque-section.modo-seguimento .card-projetos.ativo .card-daisies-svg,
 .leque-section.espalhado .card-projetos.ativo .card-daisies-svg {
     left: -8px;
     bottom: -8px;
@@ -934,6 +1467,12 @@ header {
     transition: opacity 0.45s ease;
 }
 
+.leque-section.modo-padronizar .card-projetos:not(.aberta) .card-petals {
+    opacity: 0;
+}
+
+.leque-section.modo-padronizar .card-projetos.aberta .card-petals,
+.leque-section.modo-seguimento .card-projetos.ativo .card-petals,
 .leque-section.espalhado .card-projetos.ativo .card-petals {
     opacity: 0.95;
 }
@@ -1111,27 +1650,24 @@ header {
         animation: none;
         opacity: 0;
     }
+
+    .card-accordion-panel,
+    .card-accordion-seta {
+        transition: none;
+    }
 }
 
 /* =========================================
-   ELEMENTOS INTERNOS — PREVIEW
+   ELEMENTOS INTERNOS DOS CARDS
    ========================================= */
-.card-preview {
-    position: relative;
-    z-index: 2;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
 .card-numero {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     width: fit-content;
+    flex-shrink: 0;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.80rem;
+    font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     color: var(--card-light);
@@ -1149,119 +1685,11 @@ header {
     flex-shrink: 0;
 }
 
-.card-preview h4 {
-    color: #F7F9FC;
-    font-size: 1.15rem;
-    margin: 8px 0 6px;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
-    transition: color 0.3s ease, text-shadow 0.3s ease;
-}
-
-.leque-card:hover .card-preview h4 {
-    color: #FFFFFF;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8), 0 0 16px rgba(var(--card-glow-rgb), 0.28);
-}
-
-.card-preview p {
-    font-size: 0.86rem;
-    color: #CBD2DC;
-    margin-bottom: 0;
-}
-
-.card-projetos .card-preview p {
-    font-size: 0.81rem;
-    line-height: 1.46;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
-}
-
-.card-cta {
-    display: inline-block;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--card-light);
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(var(--card-glow-rgb), 0.24);
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
-    transition: color 0.3s ease, text-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.leque-card:hover .card-cta {
-    color: var(--card-soft);
-    border-top-color: rgba(var(--card-glow-rgb), 0.48);
-    text-shadow: 0 0 12px rgba(var(--card-glow-rgb), 0.50);
-}
-
 .card-conteudo {
     position: relative;
     z-index: 2;
-    display: none;
 }
 
-/* =========================================
-   ESTADO ESPALHADO (CARTA CLICADA / ABERTA)
-   ========================================= */
-.leque-section.espalhado .leque-deck {
-    height: auto;
-    min-height: 360px;
-}
-
-.leque-section.espalhado .leque-card {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-    transform: translate3d(0, 12px, 0) scale(0.96);
-    transition-delay: 0ms;
-    cursor: default;
-}
-
-.leque-section.espalhado .leque-card.ativo {
-    position: relative;
-    width: 100%;
-    height: auto;
-    opacity: 1;
-    pointer-events: auto;
-    transform: none;
-    translate: 0px 0px !important;
-    background:
-        radial-gradient(62% 52% at 10% 0%, rgba(var(--card-glow-rgb), 0.20) 0%, rgba(var(--card-rgb), 0.12) 42%, transparent 74%),
-        radial-gradient(50% 55% at 96% 100%, rgba(var(--card-rgb), 0.18) 0%, transparent 68%),
-        linear-gradient(155deg, var(--card-surface-top) 0%, rgba(10, 11, 16, 0.90) 44%, rgba(5, 6, 9, 0.94) 100%);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-color: var(--card-border-active);
-    box-shadow:
-        0 24px 54px rgba(0, 0, 0, 0.82),
-        0 0 40px -10px rgba(var(--card-glow-rgb), 0.30),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
-        inset 0 0 36px rgba(var(--card-rgb), 0.14);
-    padding: 34px;
-    z-index: 5;
-}
-
-/* Respiro inferior no card de projetos para valorizar as margaridas sem sobrepor o texto */
-.leque-section.espalhado .card-projetos.ativo {
-    padding-bottom: 64px;
-}
-
-.leque-section.espalhado .leque-card.ativo::before {
-    opacity: 0.78;
-}
-
-.leque-section.espalhado .leque-card.ativo::after {
-    opacity: 0;
-}
-
-.leque-section.espalhado .leque-card.ativo .card-preview {
-    display: none;
-}
-
-.leque-section.espalhado .leque-card.ativo .card-conteudo {
-    display: block;
-}
-
-/* Cabeçalho e tipografia interna do card aberto */
 .card-conteudo-header {
     position: relative;
     display: flex;
@@ -1468,94 +1896,6 @@ header {
     transform: translateY(-1px);
 }
 
-/* Setas laterais */
-.nav-seta {
-    display: none;
-    flex-shrink: 0;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(var(--ativo-glow-rgb), 0.52);
-    background: linear-gradient(145deg, rgba(var(--ativo-rgb), 0.34), rgba(8, 10, 14, 0.85));
-    color: var(--ativo-light);
-    font-size: 1.25rem;
-    cursor: pointer;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    transition: background-color 0.25s ease, transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
-}
-
-.nav-seta:hover {
-    background: var(--ativo-main);
-    color: var(--ativo-text-on-solid);
-    border-color: var(--ativo-light);
-    box-shadow: 0 0 22px rgba(var(--ativo-glow-rgb), 0.45);
-    transform: scale(1.08);
-}
-
-.leque-section.espalhado .nav-seta {
-    display: flex;
-}
-
-/* Indicadores inferiores */
-.leque-indicadores {
-    display: none;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 24px;
-}
-
-.leque-section.espalhado .leque-indicadores {
-    display: flex;
-}
-
-.indicador {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(12, 14, 20, 0.78);
-    color: #CBD2DC;
-    border: 1px solid rgba(var(--card-glow-rgb), 0.32);
-    padding: 7px 15px;
-    border-radius: 999px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: all 0.25s ease;
-}
-
-.indicador::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: var(--card-light);
-    box-shadow: 0 0 8px rgba(var(--card-glow-rgb), 0.75);
-    transition: background-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.indicador:hover {
-    background: rgba(var(--card-rgb), 0.20);
-    border-color: var(--card-border-hover);
-    color: #FFFFFF;
-    box-shadow: 0 0 16px rgba(var(--card-glow-rgb), 0.22);
-}
-
-.indicador.ativo {
-    background: var(--card-pill-bg);
-    color: var(--card-text-on-solid);
-    border-color: var(--card-border-hover);
-    font-weight: 600;
-    box-shadow: 0 6px 20px -4px rgba(var(--card-glow-rgb), 0.55);
-}
-
-.indicador.ativo::before {
-    background-color: var(--card-text-on-solid);
-    box-shadow: none;
-}
-
 /* Grids internos e blocos de conteúdo */
 .grid-habilidades {
     display: grid;
@@ -1582,30 +1922,6 @@ header {
 
 .card-habilidade ul {
     margin-bottom: 0;
-}
-
-.projeto {
-    background: linear-gradient(135deg, rgba(var(--card-rgb), 0.15) 0%, rgba(10, 11, 16, 0.74) 62%, rgba(6, 7, 10, 0.84) 100%);
-    border: 1px solid rgba(var(--card-glow-rgb), 0.22);
-    border-left: 3px solid var(--card-light);
-    box-shadow:
-        inset 10px 0 20px -14px rgba(var(--card-glow-rgb), 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06),
-        0 8px 22px rgba(0, 0, 0, 0.36);
-    padding: 20px;
-    margin-bottom: 20px;
-    border-radius: 0 10px 10px 0;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.projeto:last-child {
-    margin-bottom: 0;
-}
-
-.tech {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.85rem;
-    color: var(--card-soft);
 }
 
 /* =========================================
@@ -1651,109 +1967,211 @@ footer {
 }
 
 /* =========================================
-   RESPONSIVO
+   RESPONSIVO — TABLET (<= 1080px)
    ========================================= */
 @media (max-width: 1080px) {
-    .leque-section.modo-mesa:not(.espalhado) .leque-palco {
-        padding-top: 0;
-    }
-
-    .leque-section.modo-mesa:not(.espalhado) .leque-deck {
+    .leque-section.modo-distribuir:not(.espalhado) .leque-deck {
         height: auto;
         flex-wrap: wrap;
         gap: 16px;
-        padding-top: 12px;
+        padding-top: 8px;
     }
 
-    .leque-section.modo-mesa:not(.espalhado) .leque-card {
+    .leque-section.modo-distribuir:not(.espalhado) .leque-card {
         position: relative;
         transform: none;
         transition-delay: 0ms;
     }
 
-    .leque-section.modo-mesa:not(.espalhado) .leque-card:hover {
+    .leque-section.modo-distribuir:not(.espalhado) .leque-card:hover {
         transform: translate3d(0, -8px, 0) scale(1.03);
-    }
-
-    .leque-palco {
-        flex-direction: column-reverse;
-        align-items: flex-start;
-    }
-
-    .mesa-controle,
-    .leque-section.modo-mesa .mesa-controle {
-        position: static;
-        transform: none;
-        margin-bottom: 24px;
-    }
-
-    .leque-section.modo-mesa .mesa-controle {
-        margin-bottom: 52px;
     }
 }
 
+/* =========================================
+   RESPONSIVO — MOBILE (<= 768px)
+   ========================================= */
 @media (max-width: 768px) {
     .sobre-surface {
         padding: 28px 22px;
     }
 
-    .leque-deck {
-        width: 340px;
-        height: 290px;
+    .leque-topo {
+        align-items: flex-start;
     }
 
-    .leque-card {
-        width: 185px;
-        height: 255px;
-        padding: 18px;
-        transform: translate3d(calc(var(--offset) * 32px), calc(var(--abs) * 10px), 0)
-                   rotate(calc(var(--offset) * 7deg));
-    }
-
-    .leque-section:not(.espalhado):not(.modo-mesa) .leque-deck:hover .leque-card {
-        transform: translate3d(calc(var(--offset) * 40px), calc(var(--abs) * 10px), 0)
-                   rotate(calc(var(--offset) * 8deg));
-    }
-
-    .leque-palco {
-        flex-direction: row;
-        flex-wrap: wrap;
-    }
-
-    .leque-section.espalhado .leque-card.ativo {
-        padding: 22px;
-    }
-
-    .nav-seta {
-        order: 2;
-    }
-
-    .leque-deck {
-        order: 1;
-    }
-
-    .mesa-controle {
-        order: 3;
+    .leque-acoes {
         width: 100%;
-        display: flex;
-        justify-content: flex-start;
-        position: static;
-        transform: none;
+        align-items: stretch;
     }
 
-    .card-projetos .card-preview p {
-        font-size: 0.75rem;
-        line-height: 1.38;
+    .modo-controle {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
     }
 
-    .card-daisies-svg {
-        width: 102px;
+    .modo-btn {
+        min-height: 44px;
+        padding: 8px 10px;
+        font-size: 0.84rem;
     }
 
+    .modo-badge-desktop {
+        display: inline-block;
+    }
+
+    .btn-recolher {
+        align-self: flex-start;
+    }
+
+    /* Padronizar (Acordeão) no mobile */
+    .card-accordion-trigger {
+        padding: 18px 18px;
+        gap: 14px;
+    }
+
+    .card-accordion-esquerda {
+        gap: 14px;
+        align-items: flex-start;
+    }
+
+    .card-accordion-esquerda .card-numero {
+        margin-top: 4px;
+    }
+
+    .card-accordion-titulo {
+        font-size: 1.12rem;
+    }
+
+    .card-accordion-resumo {
+        font-size: 0.82rem;
+    }
+
+    .leque-section.modo-padronizar .card-conteudo {
+        padding: 20px 18px 24px;
+    }
+
+    .leque-section.modo-padronizar .card-projetos.aberta .card-conteudo {
+        padding-bottom: 54px;
+    }
+
+    /* Seguimento e Leque expandido no mobile: setas centralizadas nas extremidades direita e esquerda do card */
+    .leque-section.modo-seguimento .leque-palco,
+    .leque-section.espalhado .leque-palco {
+        position: relative;
+        display: block;
+    }
+
+    .leque-section.modo-seguimento .leque-deck,
+    .leque-section.espalhado .leque-deck {
+        width: 100%;
+        max-width: 100%;
+        min-height: 0;
+    }
+
+    .leque-section.modo-seguimento .leque-card.ativo,
+    .leque-section.espalhado .leque-card.ativo {
+        padding: 24px 30px;
+    }
+
+    .leque-section.modo-seguimento .card-projetos.ativo,
     .leque-section.espalhado .card-projetos.ativo {
         padding-bottom: 54px;
     }
 
+    .leque-section.modo-seguimento .nav-seta,
+    .leque-section.espalhado .nav-seta {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        font-size: 1.05rem;
+        z-index: 20;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+    }
+
+    .leque-section.modo-seguimento .nav-seta.prev,
+    .leque-section.espalhado .nav-seta.prev {
+        left: -14px;
+    }
+
+    .leque-section.modo-seguimento .nav-seta.next,
+    .leque-section.espalhado .nav-seta.next {
+        right: -14px;
+    }
+
+    .leque-section.modo-seguimento .nav-seta:hover:not(:disabled),
+    .leque-section.espalhado .nav-seta:hover:not(:disabled) {
+        transform: translateY(-50%) scale(1.06);
+    }
+
+    .leque-section.modo-seguimento .nav-seta:disabled,
+    .leque-section.espalhado .nav-seta:disabled {
+        transform: translateY(-50%);
+    }
+
+    /* Leque adaptado para mobile (fechado) */
+    .leque-section.modo-leque:not(.espalhado) .leque-palco {
+        min-height: 280px;
+    }
+
+    .leque-section.modo-leque:not(.espalhado) .leque-deck {
+        width: 100%;
+        max-width: 340px;
+        height: 275px;
+    }
+
+    .leque-section.modo-leque:not(.espalhado) .leque-card {
+        width: 175px;
+        height: 242px;
+        padding: 16px;
+        transform: translate3d(calc(var(--offset) * 32px), calc(var(--abs) * 10px), 0)
+                   rotate(calc(var(--offset) * 7deg));
+    }
+
+    .leque-section.modo-leque:not(.espalhado) .leque-deck:hover .leque-card {
+        transform: translate3d(calc(var(--offset) * 36px), calc(var(--abs) * 10px), 0)
+                   rotate(calc(var(--offset) * 7.5deg));
+    }
+
+    .leque-section.modo-leque:not(.espalhado) .leque-deck .leque-card:hover {
+        transform: translate3d(calc(var(--offset) * 36px), -14px, 0)
+                   rotate(calc(var(--offset) * 3.5deg))
+                   scale(1.04);
+    }
+
+    .card-preview h4 {
+        font-size: 1.02rem;
+    }
+
+    .card-preview p {
+        font-size: 0.78rem;
+        line-height: 1.38;
+    }
+
+    .card-projetos .card-preview p {
+        font-size: 0.73rem;
+        line-height: 1.34;
+    }
+
+    .leque-indicadores {
+        gap: 8px;
+    }
+
+    .indicador {
+        padding: 7px 12px;
+        font-size: 0.80rem;
+    }
+
+    .card-daisies-svg {
+        width: 96px;
+    }
+
+    .leque-section.modo-padronizar .card-projetos.aberta .card-daisies-svg,
+    .leque-section.modo-seguimento .card-projetos.ativo .card-daisies-svg,
     .leque-section.espalhado .card-projetos.ativo .card-daisies-svg {
         width: 175px;
         opacity: 0.68;
@@ -1766,5 +2184,38 @@ footer {
     .beeflux-descricao,
     .beeflux-bloco {
         padding: 16px 18px;
+    }
+}
+
+/* Ajuste fino para telas mobile muito compactas (<= 400px) */
+@media (max-width: 400px) {
+    .leque-section.modo-leque:not(.espalhado) .leque-card {
+        width: 158px;
+        height: 228px;
+        padding: 14px;
+        transform: translate3d(calc(var(--offset) * 26px), calc(var(--abs) * 9px), 0)
+                   rotate(calc(var(--offset) * 6.5deg));
+    }
+
+    .leque-section.modo-seguimento .nav-seta,
+    .leque-section.espalhado .nav-seta {
+        width: 34px;
+        height: 34px;
+        font-size: 0.95rem;
+    }
+
+    .leque-section.modo-seguimento .nav-seta.prev,
+    .leque-section.espalhado .nav-seta.prev {
+        left: -11px;
+    }
+
+    .leque-section.modo-seguimento .nav-seta.next,
+    .leque-section.espalhado .nav-seta.next {
+        right: -11px;
+    }
+
+    .leque-section.modo-seguimento .leque-card.ativo,
+    .leque-section.espalhado .leque-card.ativo {
+        padding: 22px 26px;
     }
 }

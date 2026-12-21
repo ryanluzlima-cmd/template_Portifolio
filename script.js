@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // =========================================
+    // REVELAÇÃO SUAVE DE ELEMENTOS + VARREDURA DE LUZ
+    // =========================================
     const elementosRevelar = Array.from(document.querySelectorAll('.reveal-text'));
 
     function revelarElemento(el, atraso = 0) {
@@ -22,7 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 };
 
                 el.addEventListener('transitionend', onTransitionEnd);
-                // Garante o disparo da varredura mesmo se a aba ficar em segundo plano
                 setTimeout(ativarVarredura, 950);
             }
         }, atraso);
@@ -55,252 +57,545 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // =========================================
+    // MINHA TRAJETÓRIA — 4 MODOS (PADRONIZAR, SEGUIMENTO, LEQUE, DISTRIBUIR)
+    // =========================================
     const lequeSection = document.querySelector('.leque-section');
     const cards = Array.from(document.querySelectorAll('.leque-card'));
     const indicadores = Array.from(document.querySelectorAll('.indicador'));
     const btnPrev = document.getElementById('btnPrev');
     const btnNext = document.getElementById('btnNext');
     const btnRecolher = document.getElementById('btnRecolher');
-    const toggleMesa = document.getElementById('toggleMesa');
-    const toggleTexto = toggleMesa.querySelector('.toggle-texto');
+    const btnModoPadronizar = document.getElementById('btnModoPadronizar');
+    const btnModoSeguimento = document.getElementById('btnModoSeguimento');
+    const btnModoLeque = document.getElementById('btnModoLeque');
+    const btnModoDistribuir = document.getElementById('btnModoDistribuir');
+    const seguimentoContador = document.getElementById('seguimentoContador');
+    const lequeDica = document.getElementById('lequeDica');
 
-    let indiceAtual = 0;
-    let estaEspalhado = false;
-    let estaNaMesa = false;
+    if (lequeSection && cards.length > 0) {
+        const totalCards = cards.length;
+        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const mobileQuery = window.matchMedia('(max-width: 768px)');
+        const podeUsarIman = window.matchMedia('(pointer: fine)').matches;
 
-    const podeUsarIman = window.matchMedia('(pointer: fine)').matches;
-    const RAIO_IMAN = 280;       // alcance da atração magnética em px
-    const FORCA_MAXIMA = 24;     // deslocamento máximo em px
-    const SUAVIDADE_IMAN = 0.08; // menor = mais fluido e suave
+        const MODOS_VALIDOS = ['padronizar', 'seguimento', 'leque', 'distribuir'];
+        const botoesModo = {
+            padronizar: btnModoPadronizar,
+            seguimento: btnModoSeguimento,
+            leque: btnModoLeque,
+            distribuir: btnModoDistribuir
+        };
 
-    const estadoIman = cards.map(() => ({
-        atualX: 0,
-        atualY: 0,
-        alvoX: 0,
-        alvoY: 0
-    }));
+        let modoAtual = 'padronizar';
+        let indiceAtual = 0;
+        let estaEspalhado = false;
 
-    let animacaoImanId = null;
+        // -----------------------------------------
+        // EFEITO MAGNÉTICO DO MODO DISTRIBUIR (MESA)
+        // -----------------------------------------
+        const RAIO_IMAN = 280;
+        const FORCA_MAXIMA = 24;
+        const SUAVIDADE_IMAN = 0.08;
 
-    function animarIman() {
-        let emMovimento = false;
+        const estadoIman = cards.map(() => ({
+            atualX: 0,
+            atualY: 0,
+            alvoX: 0,
+            alvoY: 0
+        }));
 
-        cards.forEach((card, i) => {
-            const estado = estadoIman[i];
-            estado.atualX += (estado.alvoX - estado.atualX) * SUAVIDADE_IMAN;
-            estado.atualY += (estado.alvoY - estado.atualY) * SUAVIDADE_IMAN;
+        let animacaoImanId = null;
 
-            if (Math.abs(estado.atualX) < 0.05 && estado.alvoX === 0) estado.atualX = 0;
-            if (Math.abs(estado.atualY) < 0.05 && estado.alvoY === 0) estado.atualY = 0;
-
-            if (
-                Math.abs(estado.alvoX - estado.atualX) > 0.05 ||
-                Math.abs(estado.alvoY - estado.atualY) > 0.05 ||
-                estado.atualX !== 0 ||
-                estado.atualY !== 0
-            ) {
-                emMovimento = true;
-            }
-
-            card.style.translate = `${estado.atualX.toFixed(2)}px ${estado.atualY.toFixed(2)}px`;
-        });
-
-        if (emMovimento) {
-            animacaoImanId = requestAnimationFrame(animarIman);
-        } else {
-            animacaoImanId = null;
-        }
-    }
-
-    function iniciarLoopIman() {
-        if (!animacaoImanId) {
-            animacaoImanId = requestAnimationFrame(animarIman);
-        }
-    }
-
-    function resetarIman(imediato = false) {
-        estadoIman.forEach((estado, i) => {
-            estado.alvoX = 0;
-            estado.alvoY = 0;
-            if (imediato) {
-                estado.atualX = 0;
-                estado.atualY = 0;
-                cards[i].style.translate = '0px 0px';
-            }
-        });
-        if (!imediato) iniciarLoopIman();
-    }
-
-    if (podeUsarIman) {
-        lequeSection.addEventListener('mousemove', (e) => {
-            if (!estaNaMesa || estaEspalhado) return;
+        function animarIman() {
+            let emMovimento = false;
 
             cards.forEach((card, i) => {
-                const rect = card.getBoundingClientRect();
                 const estado = estadoIman[i];
+                estado.atualX += (estado.alvoX - estado.atualX) * SUAVIDADE_IMAN;
+                estado.atualY += (estado.alvoY - estado.atualY) * SUAVIDADE_IMAN;
 
-                // Centro original do card sem o deslocamento atual do imã
-                const centroX = rect.left + rect.width / 2 - estado.atualX;
-                const centroY = rect.top + rect.height / 2 - estado.atualY;
+                if (Math.abs(estado.atualX) < 0.05 && estado.alvoX === 0) estado.atualX = 0;
+                if (Math.abs(estado.atualY) < 0.05 && estado.alvoY === 0) estado.atualY = 0;
 
-                const dx = e.clientX - centroX;
-                const dy = e.clientY - centroY;
-                const distancia = Math.hypot(dx, dy);
+                if (
+                    Math.abs(estado.alvoX - estado.atualX) > 0.05 ||
+                    Math.abs(estado.alvoY - estado.atualY) > 0.05 ||
+                    estado.atualX !== 0 ||
+                    estado.atualY !== 0
+                ) {
+                    emMovimento = true;
+                }
 
-                if (distancia < RAIO_IMAN) {
-                    const fator = Math.pow(1 - distancia / RAIO_IMAN, 1.2);
-                    const puxaoX = dx * 0.28 * fator;
-                    const puxaoY = dy * 0.28 * fator;
+                card.style.translate = `${estado.atualX.toFixed(2)}px ${estado.atualY.toFixed(2)}px`;
+            });
 
-                    estado.alvoX = Math.max(-FORCA_MAXIMA, Math.min(FORCA_MAXIMA, puxaoX));
-                    estado.alvoY = Math.max(-FORCA_MAXIMA, Math.min(FORCA_MAXIMA, puxaoY));
-                } else {
-                    estado.alvoX = 0;
-                    estado.alvoY = 0;
+            if (emMovimento) {
+                animacaoImanId = requestAnimationFrame(animarIman);
+            } else {
+                animacaoImanId = null;
+            }
+        }
+
+        function iniciarLoopIman() {
+            if (!animacaoImanId) {
+                animacaoImanId = requestAnimationFrame(animarIman);
+            }
+        }
+
+        function resetarIman(imediato = false) {
+            if (imediato && animacaoImanId) {
+                cancelAnimationFrame(animacaoImanId);
+                animacaoImanId = null;
+            }
+
+            estadoIman.forEach((estado, i) => {
+                estado.alvoX = 0;
+                estado.alvoY = 0;
+                if (imediato) {
+                    estado.atualX = 0;
+                    estado.atualY = 0;
+                    cards[i].style.translate = '';
                 }
             });
 
-            iniciarLoopIman();
-        });
-
-        lequeSection.addEventListener('mouseleave', () => resetarIman(false));
-    }
-
-    function cancelarAnimacoesCards() {
-        cards.forEach((card) => {
-            card.getAnimations().forEach((anim) => anim.cancel());
-            const conteudo = card.querySelector('.card-conteudo');
-            if (conteudo) {
-                conteudo.getAnimations().forEach((anim) => anim.cancel());
-            }
-        });
-    }
-
-    function atualizarTextoBotaoVoltar() {
-        btnRecolher.textContent = estaNaMesa ? '← Voltar à mesa' : '← Voltar ao leque';
-    }
-
-    function alternarModoMesa() {
-        estaNaMesa = !estaNaMesa;
-        lequeSection.classList.toggle('modo-mesa', estaNaMesa);
-        toggleMesa.setAttribute('aria-checked', String(estaNaMesa));
-        toggleTexto.textContent = estaNaMesa ? 'Agrupar' : 'Distribuir';
-        atualizarTextoBotaoVoltar();
-
-        if (!estaNaMesa) {
-            resetarIman(false);
+            if (!imediato) iniciarLoopIman();
         }
-    }
 
-    function mostrarCategoria(novoIndice) {
-        cancelarAnimacoesCards();
-        indiceAtual = (novoIndice + cards.length) % cards.length;
+        if (podeUsarIman) {
+            lequeSection.addEventListener('mousemove', (e) => {
+                if (modoAtual !== 'distribuir' || estaEspalhado || mobileQuery.matches) return;
 
-        cards.forEach((card, i) => {
-            card.classList.toggle('ativo', i === indiceAtual);
-        });
+                cards.forEach((card, i) => {
+                    const rect = card.getBoundingClientRect();
+                    const estado = estadoIman[i];
 
-        indicadores.forEach((btn, i) => {
-            btn.classList.toggle('ativo', i === indiceAtual);
-        });
-    }
+                    const centroX = rect.left + rect.width / 2 - estado.atualX;
+                    const centroY = rect.top + rect.height / 2 - estado.atualY;
 
-    function abrirLeque(indiceInicial) {
-        cancelarAnimacoesCards();
-        const cardClicado = cards[indiceInicial];
+                    const dx = e.clientX - centroX;
+                    const dy = e.clientY - centroY;
+                    const distancia = Math.hypot(dx, dy);
 
-        // 1. Captura a posição e o tamanho exatos da carta antes de abrir
-        const inicio = cardClicado.getBoundingClientRect();
+                    if (distancia < RAIO_IMAN) {
+                        const fator = Math.pow(1 - distancia / RAIO_IMAN, 1.2);
+                        const puxaoX = dx * 0.28 * fator;
+                        const puxaoY = dy * 0.28 * fator;
 
-        estaEspalhado = true;
-        resetarIman(true);
-        atualizarTextoBotaoVoltar();
-        lequeSection.classList.add('espalhado');
-        mostrarCategoria(indiceInicial);
+                        estado.alvoX = Math.max(-FORCA_MAXIMA, Math.min(FORCA_MAXIMA, puxaoX));
+                        estado.alvoY = Math.max(-FORCA_MAXIMA, Math.min(FORCA_MAXIMA, puxaoY));
+                    } else {
+                        estado.alvoX = 0;
+                        estado.alvoY = 0;
+                    }
+                });
 
-        // 2. Captura a posição e o tamanho finais na tela
-        const fim = cardClicado.getBoundingClientRect();
+                iniciarLoopIman();
+            });
 
-        // 3. Calcula o deslocamento e a escala entre o ponto inicial e o final
-        const dx = (inicio.left + inicio.width / 2) - (fim.left + fim.width / 2);
-        const dy = (inicio.top + inicio.height / 2) - (fim.top + fim.height / 2);
-        const escalaX = inicio.width / fim.width;
-        const escalaY = inicio.height / fim.height;
-
-        // 4. Anima a carta viajando e expandindo suavemente
-        cardClicado.animate(
-            [
-                {
-                    transform: `translate3d(${dx}px, ${dy}px, 0) scale(${escalaX}, ${escalaY})`,
-                    opacity: 0.75
-                },
-                {
-                    transform: 'translate3d(0, 0, 0) scale(1, 1)',
-                    opacity: 1
+            lequeSection.addEventListener('mouseleave', () => {
+                if (modoAtual === 'distribuir' && !estaEspalhado) {
+                    resetarIman(false);
                 }
-            ],
-            {
-                duration: 900,
-                easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                fill: 'none'
-            }
-        );
+            });
+        }
 
-        // 5. Revela o texto interno suavemente
-        const conteudo = cardClicado.querySelector('.card-conteudo');
-        if (conteudo) {
-            conteudo.animate(
+        // -----------------------------------------
+        // UTILITÁRIOS DE CONTROLE E ACESSIBILIDADE
+        // -----------------------------------------
+        function formatarNumero(numero) {
+            return String(numero).padStart(2, '0');
+        }
+
+        function cancelarAnimacoesCards() {
+            cards.forEach((card) => {
+                if (typeof card.getAnimations === 'function') {
+                    card.getAnimations().forEach((anim) => anim.cancel());
+                }
+                const conteudo = card.querySelector('.card-conteudo');
+                if (conteudo && typeof conteudo.getAnimations === 'function') {
+                    conteudo.getAnimations().forEach((anim) => anim.cancel());
+                }
+            });
+        }
+
+        function atualizarDica() {
+            if (!lequeDica) return;
+
+            if (modoAtual === 'padronizar') {
+                lequeDica.textContent = 'Clique em qualquer categoria para expandir ou recolher os detalhes';
+            } else if (modoAtual === 'seguimento') {
+                lequeDica.textContent = 'Use as setas laterais ou os indicadores abaixo para avançar e voltar';
+            } else if (modoAtual === 'leque') {
+                lequeDica.textContent = estaEspalhado
+                    ? 'Navegue pelas categorias ou volte ao leque de cartas'
+                    : 'Clique em qualquer carta do leque para explorar os detalhes';
+            } else if (modoAtual === 'distribuir') {
+                lequeDica.textContent = estaEspalhado
+                    ? 'Navegue pelas categorias ou volte às cartas na mesa'
+                    : 'Passe o mouse sobre a mesa e clique em qualquer carta para abrir';
+            }
+        }
+
+        function atualizarTextoBotaoVoltar() {
+            if (!btnRecolher) return;
+            btnRecolher.textContent = modoAtual === 'distribuir'
+                ? '← Voltar à mesa'
+                : '← Voltar ao leque';
+        }
+
+        function sincronizarAriaPaineis() {
+            cards.forEach((card, i) => {
+                const trigger = card.querySelector('.card-accordion-trigger');
+                const panel = card.querySelector('.card-accordion-panel');
+                if (!trigger || !panel) return;
+
+                if (modoAtual === 'padronizar') {
+                    const aberta = card.classList.contains('aberta');
+                    trigger.setAttribute('aria-expanded', String(aberta));
+                    panel.setAttribute('aria-hidden', String(!aberta));
+                } else if (modoAtual === 'seguimento' || estaEspalhado) {
+                    const ativo = i === indiceAtual;
+                    panel.setAttribute('aria-hidden', String(!ativo));
+                } else {
+                    panel.setAttribute('aria-hidden', 'true');
+                }
+            });
+        }
+
+        function atualizarControlesNavegacao() {
+            if (modoAtual === 'seguimento' || estaEspalhado) {
+                lequeSection.setAttribute('data-ativo', String(indiceAtual));
+            } else {
+                lequeSection.removeAttribute('data-ativo');
+            }
+
+            if (seguimentoContador) {
+                seguimentoContador.textContent = `${formatarNumero(indiceAtual + 1)} / ${formatarNumero(totalCards)}`;
+            }
+
+            // No modo Seguimento, bloqueia as setas nos limites (01 e 05).
+            // Nos modos Leque/Distribuir expandidos, permite rotação contínua.
+            const limitarExtremos = modoAtual === 'seguimento';
+
+            if (btnPrev) {
+                const desabilitarPrev = limitarExtremos && indiceAtual === 0;
+                btnPrev.disabled = desabilitarPrev;
+                btnPrev.setAttribute('aria-disabled', String(desabilitarPrev));
+            }
+
+            if (btnNext) {
+                const desabilitarNext = limitarExtremos && indiceAtual === totalCards - 1;
+                btnNext.disabled = desabilitarNext;
+                btnNext.setAttribute('aria-disabled', String(desabilitarNext));
+            }
+
+            indicadores.forEach((btn, i) => {
+                const ativo = (modoAtual === 'seguimento' || estaEspalhado) && i === indiceAtual;
+                btn.classList.toggle('ativo', ativo);
+                if (ativo) {
+                    btn.setAttribute('aria-current', 'true');
+                } else {
+                    btn.removeAttribute('aria-current');
+                }
+            });
+        }
+
+        // -----------------------------------------
+        // MODO PADRONIZAR (ACORDEÃO)
+        // -----------------------------------------
+        function alternarCategoriaPadronizar(card) {
+            const vaiAbrir = !card.classList.contains('aberta');
+            card.classList.toggle('aberta', vaiAbrir);
+
+            const trigger = card.querySelector('.card-accordion-trigger');
+            const panel = card.querySelector('.card-accordion-panel');
+
+            if (trigger) trigger.setAttribute('aria-expanded', String(vaiAbrir));
+            if (panel) panel.setAttribute('aria-hidden', String(!vaiAbrir));
+        }
+
+        // -----------------------------------------
+        // MODO SEGUIMENTO (CARD INDIVIDUAL)
+        // -----------------------------------------
+        function mostrarCardSeguimento(novoIndice, animar = true) {
+            const indiceLimitado = Math.max(0, Math.min(totalCards - 1, novoIndice));
+            const direcao = indiceLimitado >= indiceAtual ? 1 : -1;
+            const mudou = indiceLimitado !== indiceAtual;
+
+            cancelarAnimacoesCards();
+            indiceAtual = indiceLimitado;
+
+            cards.forEach((card, i) => {
+                card.classList.toggle('ativo', i === indiceAtual);
+            });
+
+            atualizarControlesNavegacao();
+            sincronizarAriaPaineis();
+
+            const cardAtivo = cards[indiceAtual];
+            if (
+                animar &&
+                mudou &&
+                cardAtivo &&
+                !reducedMotionQuery.matches &&
+                typeof cardAtivo.animate === 'function'
+            ) {
+                cardAtivo.animate(
+                    [
+                        {
+                            opacity: 0,
+                            transform: `translate3d(${direcao * 44}px, 0, 0) scale(0.985)`
+                        },
+                        {
+                            opacity: 1,
+                            transform: 'translate3d(0, 0, 0) scale(1)'
+                        }
+                    ],
+                    {
+                        duration: 420,
+                        easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                        fill: 'none'
+                    }
+                );
+            }
+        }
+
+        // -----------------------------------------
+        // MODOS LEQUE E DISTRIBUIR (EXPANSÃO FLIP)
+        // -----------------------------------------
+        function mostrarCategoriaExpandida(novoIndice) {
+            cancelarAnimacoesCards();
+            indiceAtual = (novoIndice + totalCards) % totalCards;
+
+            cards.forEach((card, i) => {
+                card.classList.toggle('ativo', i === indiceAtual);
+            });
+
+            atualizarControlesNavegacao();
+            sincronizarAriaPaineis();
+        }
+
+        function abrirCarta(indiceInicial) {
+            cancelarAnimacoesCards();
+            const cardClicado = cards[indiceInicial];
+            if (!cardClicado) return;
+
+            const inicio = cardClicado.getBoundingClientRect();
+
+            estaEspalhado = true;
+            resetarIman(true);
+            atualizarTextoBotaoVoltar();
+            lequeSection.classList.add('espalhado');
+            mostrarCategoriaExpandida(indiceInicial);
+            atualizarDica();
+
+            if (reducedMotionQuery.matches || typeof cardClicado.animate !== 'function') {
+                return;
+            }
+
+            const fim = cardClicado.getBoundingClientRect();
+            const dx = (inicio.left + inicio.width / 2) - (fim.left + fim.width / 2);
+            const dy = (inicio.top + inicio.height / 2) - (fim.top + fim.height / 2);
+            const escalaX = inicio.width / fim.width;
+            const escalaY = inicio.height / fim.height;
+
+            cardClicado.animate(
                 [
-                    { opacity: 0, transform: 'translateY(14px)' },
-                    { opacity: 1, transform: 'translateY(0)' }
+                    {
+                        transform: `translate3d(${dx}px, ${dy}px, 0) scale(${escalaX}, ${escalaY})`,
+                        opacity: 0.75
+                    },
+                    {
+                        transform: 'translate3d(0, 0, 0) scale(1, 1)',
+                        opacity: 1
+                    }
                 ],
                 {
-                    duration: 600,
-                    delay: 260,
+                    duration: 820,
                     easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                    fill: 'backwards'
+                    fill: 'none'
                 }
             );
+
+            const conteudo = cardClicado.querySelector('.card-conteudo');
+            if (conteudo && typeof conteudo.animate === 'function') {
+                conteudo.animate(
+                    [
+                        { opacity: 0, transform: 'translateY(14px)' },
+                        { opacity: 1, transform: 'translateY(0)' }
+                    ],
+                    {
+                        duration: 560,
+                        delay: 220,
+                        easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                        fill: 'backwards'
+                    }
+                );
+            }
         }
-    }
 
-    function recolherLeque() {
-        cancelarAnimacoesCards();
-        estaEspalhado = false;
-        lequeSection.classList.remove('espalhado');
-        cards.forEach(card => card.classList.remove('ativo'));
-        indicadores.forEach(btn => btn.classList.remove('ativo'));
-    }
+        function recolherCarta() {
+            cancelarAnimacoesCards();
+            estaEspalhado = false;
+            lequeSection.classList.remove('espalhado');
+            cards.forEach((card) => card.classList.remove('ativo'));
+            atualizarControlesNavegacao();
+            sincronizarAriaPaineis();
+            atualizarDica();
+        }
 
-    // Botão deslizante para distribuir/agrupar as cartas
-    toggleMesa.addEventListener('click', alternarModoMesa);
+        // -----------------------------------------
+        // CONTROLE DE BLOQUEIO MOBILE PARA DISTRIBUIR
+        // -----------------------------------------
+        function sincronizarRestricaoMobile() {
+            const ehMobile = mobileQuery.matches;
 
-    // Clique nos cartões
-    cards.forEach((card, index) => {
-        card.addEventListener('click', () => {
-            if (!estaEspalhado) {
-                abrirLeque(index);
+            if (btnModoDistribuir) {
+                btnModoDistribuir.disabled = ehMobile;
+                btnModoDistribuir.setAttribute('aria-disabled', String(ehMobile));
+                btnModoDistribuir.title = ehMobile
+                    ? 'Modo Distribuir (mesa) disponível apenas no desktop'
+                    : 'Distribuir cartas lado a lado na mesa';
+            }
+
+            if (ehMobile && modoAtual === 'distribuir') {
+                definirModo('leque');
+            }
+        }
+
+        // -----------------------------------------
+        // ALTERNÂNCIA ENTRE OS 4 MODOS
+        // -----------------------------------------
+        function definirModo(novoModo) {
+            if (!MODOS_VALIDOS.includes(novoModo)) return;
+            if (novoModo === 'distribuir' && mobileQuery.matches) return;
+
+            cancelarAnimacoesCards();
+            resetarIman(true);
+            estaEspalhado = false;
+            lequeSection.classList.remove('espalhado');
+
+            modoAtual = novoModo;
+
+            MODOS_VALIDOS.forEach((modo) => {
+                const ativo = modo === modoAtual;
+                lequeSection.classList.toggle(`modo-${modo}`, ativo);
+
+                const botao = botoesModo[modo];
+                if (botao) {
+                    botao.classList.toggle('ativo', ativo);
+                    botao.setAttribute('aria-pressed', String(ativo));
+                }
+            });
+
+            if (modoAtual === 'seguimento') {
+                mostrarCardSeguimento(indiceAtual, false);
+            } else {
+                cards.forEach((card) => card.classList.remove('ativo'));
+                atualizarTextoBotaoVoltar();
+                atualizarControlesNavegacao();
+                sincronizarAriaPaineis();
+            }
+
+            atualizarDica();
+        }
+
+        // Eventos dos botões de modo
+        MODOS_VALIDOS.forEach((modo) => {
+            const botao = botoesModo[modo];
+            if (botao) {
+                botao.addEventListener('click', () => definirModo(modo));
             }
         });
-    });
 
-    // Setas de navegação
-    btnPrev.addEventListener('click', () => mostrarCategoria(indiceAtual - 1));
-    btnNext.addEventListener('click', () => mostrarCategoria(indiceAtual + 1));
-    btnRecolher.addEventListener('click', recolherLeque);
+        // Eventos nos cards (Acordeão em Padronizar; Clique na carta em Leque e Distribuir)
+        cards.forEach((card, index) => {
+            const trigger = card.querySelector('.card-accordion-trigger');
+            if (trigger) {
+                trigger.addEventListener('click', () => {
+                    if (modoAtual === 'padronizar') {
+                        alternarCategoriaPadronizar(card);
+                    }
+                });
+            }
 
-    // Indicadores inferiores
-    indicadores.forEach((btn, index) => {
-        btn.addEventListener('click', () => mostrarCategoria(index));
-    });
+            card.addEventListener('click', () => {
+                if ((modoAtual === 'leque' || modoAtual === 'distribuir') && !estaEspalhado) {
+                    abrirCarta(index);
+                }
+            });
+        });
 
-    document.addEventListener('keydown', (e) => {
-        if (!estaEspalhado) return;
-        if (e.key === 'ArrowRight') mostrarCategoria(indiceAtual + 1);
-        if (e.key === 'ArrowLeft') mostrarCategoria(indiceAtual - 1);
-        if (e.key === 'Escape') recolherLeque();
-    });
+        // Setas de navegação
+        if (btnPrev) {
+            btnPrev.addEventListener('click', () => {
+                if (modoAtual === 'seguimento' && indiceAtual > 0) {
+                    mostrarCardSeguimento(indiceAtual - 1, true);
+                } else if ((modoAtual === 'leque' || modoAtual === 'distribuir') && estaEspalhado) {
+                    mostrarCategoriaExpandida(indiceAtual - 1);
+                }
+            });
+        }
 
+        if (btnNext) {
+            btnNext.addEventListener('click', () => {
+                if (modoAtual === 'seguimento' && indiceAtual < totalCards - 1) {
+                    mostrarCardSeguimento(indiceAtual + 1, true);
+                } else if ((modoAtual === 'leque' || modoAtual === 'distribuir') && estaEspalhado) {
+                    mostrarCategoriaExpandida(indiceAtual + 1);
+                }
+            });
+        }
+
+        if (btnRecolher) {
+            btnRecolher.addEventListener('click', recolherCarta);
+        }
+
+        // Indicadores inferiores
+        indicadores.forEach((btn, index) => {
+            btn.addEventListener('click', () => {
+                if (modoAtual === 'seguimento') {
+                    mostrarCardSeguimento(index, true);
+                } else if ((modoAtual === 'leque' || modoAtual === 'distribuir') && estaEspalhado) {
+                    mostrarCategoriaExpandida(index);
+                }
+            });
+        });
+
+        // Teclado (setas e Escape)
+        document.addEventListener('keydown', (e) => {
+            const tag = document.activeElement ? document.activeElement.tagName : '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+            if (modoAtual === 'seguimento') {
+                if (e.key === 'ArrowRight' && indiceAtual < totalCards - 1) {
+                    mostrarCardSeguimento(indiceAtual + 1, true);
+                } else if (e.key === 'ArrowLeft' && indiceAtual > 0) {
+                    mostrarCardSeguimento(indiceAtual - 1, true);
+                }
+            } else if ((modoAtual === 'leque' || modoAtual === 'distribuir') && estaEspalhado) {
+                if (e.key === 'ArrowRight') mostrarCategoriaExpandida(indiceAtual + 1);
+                if (e.key === 'ArrowLeft') mostrarCategoriaExpandida(indiceAtual - 1);
+                if (e.key === 'Escape') recolherCarta();
+            }
+        });
+
+        // Observa mudanças de tamanho entre desktop e mobile
+        if (typeof mobileQuery.addEventListener === 'function') {
+            mobileQuery.addEventListener('change', sincronizarRestricaoMobile);
+        } else if (typeof mobileQuery.addListener === 'function') {
+            mobileQuery.addListener(sincronizarRestricaoMobile);
+        }
+
+        // Inicialização
+        sincronizarRestricaoMobile();
+        definirModo('padronizar');
+    }
+
+    // =========================================
+    // SCROLL SUAVE PARA ÂNCORAS INTERNAS
+    // =========================================
     const links = document.querySelectorAll('a[href^="#"]');
     for (const link of links) {
         link.addEventListener('click', function (e) {
@@ -329,7 +624,6 @@ function initEmeraldCyberWaves() {
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
-    // Paleta oficial Emerald Cyber (RGB para controle fino de transparência)
     const CORES = {
         petroleo: '22, 76, 66',    // #164C42
         profundo: '44, 125, 103',  // #2C7D67
@@ -338,16 +632,14 @@ function initEmeraldCyberWaves() {
         menta: '85, 242, 201'      // #55F2C9
     };
 
-    // Ciclos de ondas lentos e contínuos (entre 42s e 56s)
     const TWO_PI = Math.PI * 2;
-    const VEL_ONDA_1 = TWO_PI / 48; // 48s — ondulação horizontal principal
-    const VEL_ONDA_2 = TWO_PI / 56; // 56s — ondulação diagonal secundária
-    const VEL_ONDA_3 = TWO_PI / 42; // 42s — ondulação diagonal cruzada sutil
+    const VEL_ONDA_1 = TWO_PI / 48;
+    const VEL_ONDA_2 = TWO_PI / 56;
+    const VEL_ONDA_3 = TWO_PI / 42;
 
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let prefersReducedMotion = reducedMotionQuery.matches;
 
-    // Sprite pré-renderizado de brilho neon (#55F2C9) para alto desempenho na GPU
     const glowSprite = document.createElement('canvas');
     glowSprite.width = 40;
     glowSprite.height = 40;
@@ -372,7 +664,7 @@ function initEmeraldCyberWaves() {
     let points = [];
     let isMobile = false;
 
-    let elapsedTime = 10; // inicia com a onda já em formato orgânico
+    let elapsedTime = 10;
     let lastTimestamp = 0;
     let rafId = null;
     let isPageVisible = !document.hidden;
@@ -756,26 +1048,21 @@ function initEmeraldMolecularFooter() {
         return min + Math.random() * (max - min);
     }
 
-    // Distribuição orgânica priorizando laterais e regiões superior/inferior para manter o centro limpo
     function gerarPosicaoOrganica(radius) {
         const margin = radius + 12;
         const zona = Math.random();
         let x, y;
 
         if (zona < 0.36) {
-            // Lateral esquerda
             x = randomBetween(margin, Math.max(margin + 10, width * 0.30));
             y = randomBetween(margin, Math.max(margin + 10, height - margin));
         } else if (zona < 0.72) {
-            // Lateral direita
             x = randomBetween(Math.min(width - margin - 10, width * 0.70), width - margin);
             y = randomBetween(margin, Math.max(margin + 10, height - margin));
         } else if (zona < 0.86) {
-            // Faixa superior
             x = randomBetween(margin, Math.max(margin + 10, width - margin));
             y = randomBetween(margin, Math.max(margin + 10, height * 0.28));
         } else {
-            // Faixa inferior
             x = randomBetween(margin, Math.max(margin + 10, width - margin));
             y = randomBetween(Math.min(height - margin - 10, height * 0.72), height - margin);
         }
@@ -783,7 +1070,6 @@ function initEmeraldMolecularFooter() {
         return { x, y };
     }
 
-    // Atenuação suave de opacidade na área central onde ficam os textos e links
     function fatorVisibilidadeCentro(x, y) {
         const dx = (x - width * 0.5) / (width * 0.34);
         const dy = (y - height * 0.5) / (height * 0.38);
@@ -803,23 +1089,21 @@ function initEmeraldMolecularFooter() {
         const particleCount = width < 640 ? 18 : width < 1024 ? 28 : 40;
         const traceCount = width < 640 ? 4 : width < 1024 ? 7 : 10;
 
-        // 1. Geração procedural dos 3 tipos de hexágonos
         for (let i = 0; i < hexCount; i++) {
             const roll = Math.random();
             let type;
             if (roll < 0.50) {
-                type = 'hollow';     // Vazado (verde profundo e turquesa)
+                type = 'hollow';
             } else if (roll < 0.82) {
-                type = 'filled';     // Preenchido (verde petróleo e tons escuros)
+                type = 'filled';
             } else {
-                type = 'highlight';  // Destaque (verde menta com brilho neon sutil)
+                type = 'highlight';
             }
 
             const baseRadius = isMobile
                 ? randomBetween(11, 24)
                 : randomBetween(13, 34);
 
-            // Tenta evitar sobreposição inicial excessiva
             let pos = gerarPosicaoOrganica(baseRadius);
             for (let attempt = 0; attempt < 10; attempt++) {
                 let overlapped = false;
@@ -871,7 +1155,6 @@ function initEmeraldMolecularFooter() {
             });
         }
 
-        // 2. Pequenos pontos circulares (partículas flutuantes)
         for (let i = 0; i < particleCount; i++) {
             const pAngle = randomBetween(0, TWO_PI);
             const pSpeed = randomBetween(4, 14);
@@ -892,7 +1175,6 @@ function initEmeraldMolecularFooter() {
             });
         }
 
-        // 3. Pequenos segmentos geométricos semelhantes a circuitos eletrônicos
         for (let i = 0; i < traceCount; i++) {
             const pos = gerarPosicaoOrganica(28);
             const seg1 = randomBetween(18, 42);
@@ -940,13 +1222,10 @@ function initEmeraldMolecularFooter() {
         }
     }
 
-    // Atualização física suave e independente de cada elemento
     function atualizarElementos(dt, t) {
-        // 1. Hexágonos
         for (let i = 0; i < hexagons.length; i++) {
             const h = hexagons[i];
 
-            // Mudança gradual e orgânica de direção
             h.dirAngle += Math.sin(t * h.wanderSpeed + h.wanderPhase) * 0.22 * dt;
             const targetVx = Math.cos(h.dirAngle) * h.speed;
             const targetVy = Math.sin(h.dirAngle) * h.speed;
@@ -954,7 +1233,6 @@ function initEmeraldMolecularFooter() {
             h.vx += (targetVx - h.vx) * Math.min(1, dt * 1.5);
             h.vy += (targetVy - h.vy) * Math.min(1, dt * 1.5);
 
-            // Repulsão suave entre hexágonos para evitar sobreposição excessiva
             for (let j = i + 1; j < hexagons.length; j++) {
                 const other = hexagons[j];
                 const dx = h.x - other.x;
@@ -974,7 +1252,6 @@ function initEmeraldMolecularFooter() {
                 }
             }
 
-            // Limita velocidade para manter o movimento sempre sereno
             const curSpeed = Math.hypot(h.vx, h.vy);
             const maxSpeed = h.speed * 1.35;
             if (curSpeed > maxSpeed) {
@@ -987,7 +1264,6 @@ function initEmeraldMolecularFooter() {
             h.rotation += h.rotSpeed * dt;
             h.radius = h.baseRadius * (1 + Math.sin(t * h.pulseSpeed + h.pulsePhase) * h.scaleAmp);
 
-            // Retorno suave nas bordas do footer
             const pad = h.baseRadius + 10;
             if (h.x < pad) {
                 h.x = pad;
@@ -1010,7 +1286,6 @@ function initEmeraldMolecularFooter() {
             }
         }
 
-        // 2. Partículas circulares
         for (let i = 0; i < particles.length; i++) {
             const p = particles[i];
             p.x += p.vx * dt;
@@ -1022,7 +1297,6 @@ function initEmeraldMolecularFooter() {
             if (p.y > height + 8) p.y = -8;
         }
 
-        // 3. Segmentos de circuito
         for (let i = 0; i < circuitTraces.length; i++) {
             const tr = circuitTraces[i];
             tr.x += tr.vx * dt;
@@ -1083,7 +1357,6 @@ function initEmeraldMolecularFooter() {
                     ctx.lineTo(b.x, b.y);
                     ctx.stroke();
 
-                    // Pequeno nó de conexão no ponto médio em alguns pares
                     if (fade > 0.45 && (i + j) % 3 === 0) {
                         const mx = (a.x + b.x) * 0.5;
                         const my = (a.y + b.y) * 0.5;
@@ -1121,7 +1394,6 @@ function initEmeraldMolecularFooter() {
             ctx.lineTo(x2, y2);
             ctx.stroke();
 
-            // Terminais circulares discretos nas pontas do circuito
             ctx.fillStyle = `rgba(${PALETA.menta}, ${(alpha * 1.45).toFixed(3)})`;
             ctx.beginPath();
             ctx.arc(tr.x, tr.y, 1.6, 0, TWO_PI);
@@ -1155,20 +1427,17 @@ function initEmeraldMolecularFooter() {
                 ctx.lineWidth = h.lineWidth;
                 ctx.stroke();
 
-                // Núcleo discreto no centro do hexágono de destaque
                 ctx.shadowBlur = 0;
                 ctx.fillStyle = `rgba(${PALETA.gelo}, ${(alpha * 0.55).toFixed(3)})`;
                 ctx.beginPath();
                 ctx.arc(h.x, h.y, 1.5, 0, TWO_PI);
                 ctx.fill();
             } else {
-                // Vazado
                 ctx.strokeStyle = `rgba(${h.strokeColor}, ${alpha.toFixed(3)})`;
                 ctx.lineWidth = h.lineWidth;
                 ctx.stroke();
             }
 
-            // Hexágono interno sutil para profundidade molecular
             if (h.hasInnerHex) {
                 ctx.shadowBlur = 0;
                 tracarCaminhoHexagono(h.x, h.y, h.radius * 0.54, h.rotation);
