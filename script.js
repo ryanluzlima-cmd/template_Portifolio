@@ -1,29 +1,59 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const elementosRevelar = Array.from(document.querySelectorAll('.reveal-text'));
 
-    const caracteres = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&*<>/{}[]';
-
-        const elementosRevelar = document.querySelectorAll('.reveal-text');
-
-    elementosRevelar.forEach((el, index) => {
+    function revelarElemento(el, atraso = 0) {
         setTimeout(() => {
             el.classList.add('visivel');
 
             if (el.classList.contains('light-sweep')) {
-                const iniciarVarredura = (e) => {
-                    if (e.propertyName === 'opacity') {
-                        el.classList.add('varredura-ativa');
-                        el.removeEventListener('transitionend', iniciarVarredura);
+                let sweepIniciado = false;
+
+                const ativarVarredura = () => {
+                    if (sweepIniciado) return;
+                    sweepIniciado = true;
+                    el.classList.add('varredura-ativa');
+                };
+
+                const onTransitionEnd = (e) => {
+                    if (e.target === el && e.propertyName === 'opacity') {
+                        ativarVarredura();
+                        el.removeEventListener('transitionend', onTransitionEnd);
                     }
                 };
-                el.addEventListener('transitionend', iniciarVarredura);
+
+                el.addEventListener('transitionend', onTransitionEnd);
+                // Garante o disparo da varredura mesmo se a aba ficar em segundo plano
+                setTimeout(ativarVarredura, 950);
             }
-        }, 120 + index * 260);
-    });
+        }, atraso);
+    }
 
+    if (typeof IntersectionObserver !== 'undefined') {
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+                let ordemNoLote = 0;
 
-    elementosDecifrar.forEach((el, index) => {
-        decifrarTexto(el, index * 350);
-    });
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+
+                    const el = entry.target;
+                    observer.unobserve(el);
+                    revelarElemento(el, 80 + ordemNoLote * 130);
+                    ordemNoLote++;
+                });
+            },
+            {
+                threshold: 0.05,
+                rootMargin: '0px'
+            }
+        );
+
+        elementosRevelar.forEach((el) => revealObserver.observe(el));
+    } else {
+        elementosRevelar.forEach((el, index) => {
+            revelarElemento(el, 100 + index * 130);
+        });
+    }
 
     const lequeSection = document.querySelector('.leque-section');
     const cards = Array.from(document.querySelectorAll('.leque-card'));
