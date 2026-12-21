@@ -123,11 +123,81 @@ li {
 }
 
 /* Efeito de texto sendo decifrado */
-.decrypt-text.decifrando {
-    font-family: 'JetBrains Mono', monospace;
-    letter-spacing: 0.02em;
-    text-shadow: 0 6px 14px rgba(0, 0, 0, 0.9), 0 0 14px rgba(85, 242, 201, 0.5);
+/* =========================================
+   ANIMAÇÃO DE ENTRADA (SUBIR + OPACIDADE)
+   ========================================= */
+.reveal-text {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
 }
+
+.reveal-text.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   VARREDURA DE LUZ NO TÍTULO "RYAN BRAYAN"
+   ========================================= */
+.light-sweep {
+    position: relative;
+    display: inline-block;
+}
+
+.light-sweep::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    color: transparent;
+    background: linear-gradient(
+        110deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.95) 48%,
+        rgba(85, 242, 201, 0.85) 54%,
+        transparent 70%
+    );
+    background-size: 250% 100%;
+    background-position: 120% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    pointer-events: none;
+    opacity: 0;
+    text-shadow: none;
+}
+
+.light-sweep.varredura-ativa::after {
+    opacity: 1;
+    animation: lightSweep 1.15s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes lightSweep {
+    0% {
+        background-position: 120% 0;
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        background-position: -20% 0;
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-text {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .light-sweep::after {
+        display: none;
+    }
+}
+
 
 /* =========================================
    HEADER + HERO COM LOW POLY ART
