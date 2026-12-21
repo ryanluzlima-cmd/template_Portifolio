@@ -58,6 +58,111 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================
+    // PERSONALIZAÇÃO VISUAL — TEMA & TEXTURA
+    // =========================================
+    const rootEl = document.documentElement;
+    const btnTogglePersonalizar = document.getElementById('btnTogglePersonalizar');
+    const painelPersonalizacao = document.getElementById('painelPersonalizacao');
+    const personalizadorStatus = document.getElementById('personalizadorStatus');
+    const themeButtons = Array.from(document.querySelectorAll('[data-theme-choice]'));
+    const textureButtons = Array.from(document.querySelectorAll('[data-texture-choice]'));
+
+    const NOMES_TEMAS = {
+        emerald: 'Emerald Cyber',
+        mocha: 'Mocha & Caramel'
+    };
+
+    const NOMES_TEXTURAS = {
+        'low-poly': 'Low Poly',
+        'halftone-wave': 'Halftone Wave',
+        'molecular': 'Molecular Network',
+        'cyber-waves': 'Cyber Waves'
+    };
+
+    const TEXTURA_PADRAO_POR_TEMA = {
+        emerald: 'cyber-waves',
+        mocha: 'low-poly'
+    };
+
+    let temaAtual = 'emerald';
+    let texturaAtual = 'cyber-waves';
+
+    try {
+        const temaSalvo = localStorage.getItem('portfolio_theme');
+        const texturaSalva = localStorage.getItem('portfolio_texture');
+        if (temaSalvo && NOMES_TEMAS[temaSalvo]) temaAtual = temaSalvo;
+        if (texturaSalva && NOMES_TEXTURAS[texturaSalva]) texturaAtual = texturaSalva;
+    } catch (_) {
+        // Ignora indisponibilidade de localStorage
+    }
+
+    function aplicarPersonalizacao(novoTema, novaTextura, salvar = true) {
+        if (NOMES_TEMAS[novoTema]) temaAtual = novoTema;
+        if (NOMES_TEXTURAS[novaTextura]) texturaAtual = novaTextura;
+
+        rootEl.setAttribute('data-theme', temaAtual);
+        rootEl.setAttribute('data-texture', texturaAtual);
+
+        themeButtons.forEach((btn) => {
+            const ativo = btn.getAttribute('data-theme-choice') === temaAtual;
+            btn.classList.toggle('ativo', ativo);
+            btn.setAttribute('aria-pressed', String(ativo));
+        });
+
+        textureButtons.forEach((btn) => {
+            const ativo = btn.getAttribute('data-texture-choice') === texturaAtual;
+            btn.classList.toggle('ativo', ativo);
+            btn.setAttribute('aria-pressed', String(ativo));
+        });
+
+        if (personalizadorStatus) {
+            personalizadorStatus.textContent = `${NOMES_TEMAS[temaAtual]} · ${NOMES_TEXTURAS[texturaAtual]}`;
+        }
+
+        if (salvar) {
+            try {
+                localStorage.setItem('portfolio_theme', temaAtual);
+                localStorage.setItem('portfolio_texture', texturaAtual);
+            } catch (_) {
+                // Ignora indisponibilidade de localStorage
+            }
+        }
+
+        window.dispatchEvent(
+            new CustomEvent('portfolio:visualchange', {
+                detail: { theme: temaAtual, texture: texturaAtual }
+            })
+        );
+    }
+
+    if (btnTogglePersonalizar && painelPersonalizacao) {
+        btnTogglePersonalizar.addEventListener('click', () => {
+            const vaiAbrir = !painelPersonalizacao.classList.contains('aberto');
+            painelPersonalizacao.classList.toggle('aberto', vaiAbrir);
+            btnTogglePersonalizar.setAttribute('aria-expanded', String(vaiAbrir));
+            painelPersonalizacao.setAttribute('aria-hidden', String(!vaiAbrir));
+        });
+    }
+
+    themeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const escolha = btn.getAttribute('data-theme-choice');
+            if (!escolha || escolha === temaAtual) return;
+            // Ao trocar a paleta, aplica a textura recomendada como padrão (ex: Low Poly no Mocha)
+            aplicarPersonalizacao(escolha, TEXTURA_PADRAO_POR_TEMA[escolha] || texturaAtual, true);
+        });
+    });
+
+    textureButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const escolha = btn.getAttribute('data-texture-choice');
+            if (!escolha || escolha === texturaAtual) return;
+            // Permite combinar livremente qualquer textura com a paleta ativa
+            aplicarPersonalizacao(temaAtual, escolha, true);
+        });
+    });
+
+    // =========================================
     // MINHA TRAJETÓRIA — 4 MODOS (PADRONIZAR, SEGUIMENTO, LEQUE, DISTRIBUIR)
     // =========================================
     const lequeSection = document.querySelector('.leque-section');
@@ -91,9 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let indiceAtual = 0;
         let estaEspalhado = false;
 
-        // -----------------------------------------
-        // EFEITO MAGNÉTICO DO MODO DISTRIBUIR (MESA)
-        // -----------------------------------------
+        // Efeito magnético no modo Distribuir (mesa)
         const RAIO_IMAN = 280;
         const FORCA_MAXIMA = 24;
         const SUAVIDADE_IMAN = 0.08;
@@ -200,9 +303,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // -----------------------------------------
-        // UTILITÁRIOS DE CONTROLE E ACESSIBILIDADE
-        // -----------------------------------------
         function formatarNumero(numero) {
             return String(numero).padStart(2, '0');
         }
@@ -274,8 +374,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 seguimentoContador.textContent = `${formatarNumero(indiceAtual + 1)} / ${formatarNumero(totalCards)}`;
             }
 
-            // No modo Seguimento, bloqueia as setas nos limites (01 e 05).
-            // Nos modos Leque/Distribuir expandidos, permite rotação contínua.
             const limitarExtremos = modoAtual === 'seguimento';
 
             if (btnPrev) {
@@ -301,9 +399,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // -----------------------------------------
-        // MODO PADRONIZAR (ACORDEÃO)
-        // -----------------------------------------
         function alternarCategoriaPadronizar(card) {
             const vaiAbrir = !card.classList.contains('aberta');
             card.classList.toggle('aberta', vaiAbrir);
@@ -315,9 +410,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (panel) panel.setAttribute('aria-hidden', String(!vaiAbrir));
         }
 
-        // -----------------------------------------
-        // MODO SEGUIMENTO (CARD INDIVIDUAL)
-        // -----------------------------------------
         function mostrarCardSeguimento(novoIndice, animar = true) {
             const indiceLimitado = Math.max(0, Math.min(totalCards - 1, novoIndice));
             const direcao = indiceLimitado >= indiceAtual ? 1 : -1;
@@ -361,9 +453,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // -----------------------------------------
-        // MODOS LEQUE E DISTRIBUIR (EXPANSÃO FLIP)
-        // -----------------------------------------
         function mostrarCategoriaExpandida(novoIndice) {
             cancelarAnimacoesCards();
             indiceAtual = (novoIndice + totalCards) % totalCards;
@@ -445,9 +534,6 @@ document.addEventListener('DOMContentLoaded', () => {
             atualizarDica();
         }
 
-        // -----------------------------------------
-        // CONTROLE DE BLOQUEIO MOBILE PARA DISTRIBUIR
-        // -----------------------------------------
         function sincronizarRestricaoMobile() {
             const ehMobile = mobileQuery.matches;
 
@@ -464,9 +550,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // -----------------------------------------
-        // ALTERNÂNCIA ENTRE OS 4 MODOS
-        // -----------------------------------------
         function definirModo(novoModo) {
             if (!MODOS_VALIDOS.includes(novoModo)) return;
             if (novoModo === 'distribuir' && mobileQuery.matches) return;
@@ -501,7 +584,6 @@ document.addEventListener('DOMContentLoaded', () => {
             atualizarDica();
         }
 
-        // Eventos dos botões de modo
         MODOS_VALIDOS.forEach((modo) => {
             const botao = botoesModo[modo];
             if (botao) {
@@ -509,7 +591,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Eventos nos cards (Acordeão em Padronizar; Clique na carta em Leque e Distribuir)
         cards.forEach((card, index) => {
             const trigger = card.querySelector('.card-accordion-trigger');
             if (trigger) {
@@ -527,7 +608,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        // Setas de navegação
         if (btnPrev) {
             btnPrev.addEventListener('click', () => {
                 if (modoAtual === 'seguimento' && indiceAtual > 0) {
@@ -552,7 +632,6 @@ document.addEventListener('DOMContentLoaded', () => {
             btnRecolher.addEventListener('click', recolherCarta);
         }
 
-        // Indicadores inferiores
         indicadores.forEach((btn, index) => {
             btn.addEventListener('click', () => {
                 if (modoAtual === 'seguimento') {
@@ -563,7 +642,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        // Teclado (setas e Escape)
         document.addEventListener('keydown', (e) => {
             const tag = document.activeElement ? document.activeElement.tagName : '';
             if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -581,14 +659,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Observa mudanças de tamanho entre desktop e mobile
         if (typeof mobileQuery.addEventListener === 'function') {
             mobileQuery.addEventListener('change', sincronizarRestricaoMobile);
         } else if (typeof mobileQuery.addListener === 'function') {
             mobileQuery.addListener(sincronizarRestricaoMobile);
         }
 
-        // Inicialização
         sincronizarRestricaoMobile();
         definirModo('padronizar');
     }
@@ -611,26 +687,53 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    initEmeraldCyberWaves();
-
-    initEmeraldMolecularFooter();
+    // Inicializa os 3 sistemas de Canvas e aplica tema/textura salvos
+    initMainBackgroundCanvas();
+    initProjetosDottedMeshWave();
+    initFooterMolecularCanvas();
+    aplicarPersonalizacao(temaAtual, texturaAtual, false);
 });
 
-function initEmeraldCyberWaves() {
+// =========================================
+// PALETAS COMPARTILHADAS PARA CANVAS
+// =========================================
+function getCanvasPalette(theme) {
+    if (theme === 'mocha') {
+        return {
+            c1: '73, 50, 37',      // Café #493225
+            c2: '121, 84, 58',     // Marrom #79543A
+            c3: '166, 138, 112',   // Taupe #A68A70
+            c4: '183, 139, 98',    // Caramelo #B78B62
+            c5: '232, 220, 203',   // Bege #E8DCCB
+            gelo: '245, 239, 230', // Creme #F5EFE6
+            fadeTopo: '38, 26, 21',
+            fadeBase: '26, 17, 13'
+        };
+    }
+
+    return {
+        c1: '22, 76, 66',      // Petróleo #164C42
+        c2: '44, 125, 103',    // Profundo #2C7D67
+        c3: '58, 166, 137',    // Médio #3AA689
+        c4: '72, 207, 171',    // Turquesa #48CFAB
+        c5: '85, 242, 201',    // Menta #55F2C9
+        gelo: '242, 245, 244', // Gelo #F2F5F4
+        fadeTopo: '13, 25, 22',
+        fadeBase: '0, 0, 0'
+    };
+}
+
+// =========================================
+// CANVAS PRINCIPAL — 4 TEXTURAS COMBINÁVEIS
+// (Cyber Waves | Low Poly | Halftone Wave | Molecular Network)
+// =========================================
+function initMainBackgroundCanvas() {
     const container = document.getElementById('mainContent');
     const canvas = document.getElementById('cyberWavesCanvas');
     if (!container || !canvas) return;
 
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
-
-    const CORES = {
-        petroleo: '22, 76, 66',    // #164C42
-        profundo: '44, 125, 103',  // #2C7D67
-        medio: '58, 166, 137',     // #3AA689
-        turquesa: '72, 207, 171',  // #48CFAB
-        menta: '85, 242, 201'      // #55F2C9
-    };
 
     const TWO_PI = Math.PI * 2;
     const VEL_ONDA_1 = TWO_PI / 48;
@@ -640,17 +743,27 @@ function initEmeraldCyberWaves() {
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let prefersReducedMotion = reducedMotionQuery.matches;
 
+    let currentTheme = document.documentElement.getAttribute('data-theme') || 'emerald';
+    let currentTexture = document.documentElement.getAttribute('data-texture') || 'cyber-waves';
+    let paleta = getCanvasPalette(currentTheme);
+
     const glowSprite = document.createElement('canvas');
     glowSprite.width = 40;
     glowSprite.height = 40;
     const gCtx = glowSprite.getContext('2d');
-    const glowGrad = gCtx.createRadialGradient(20, 20, 0, 20, 20, 20);
-    glowGrad.addColorStop(0, 'rgba(85, 242, 201, 0.95)');
-    glowGrad.addColorStop(0.28, 'rgba(72, 207, 171, 0.45)');
-    glowGrad.addColorStop(0.65, 'rgba(44, 125, 103, 0.12)');
-    glowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    gCtx.fillStyle = glowGrad;
-    gCtx.fillRect(0, 0, 40, 40);
+
+    function atualizarGlowSprite() {
+        gCtx.clearRect(0, 0, 40, 40);
+        const grad = gCtx.createRadialGradient(20, 20, 0, 20, 20, 20);
+        grad.addColorStop(0, `rgba(${paleta.c5}, 0.92)`);
+        grad.addColorStop(0.28, `rgba(${paleta.c4}, 0.44)`);
+        grad.addColorStop(0.65, `rgba(${paleta.c2}, 0.14)`);
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        gCtx.fillStyle = grad;
+        gCtx.fillRect(0, 0, 40, 40);
+    }
+
+    atualizarGlowSprite();
 
     let width = 0;
     let height = 0;
@@ -658,11 +771,16 @@ function initEmeraldCyberWaves() {
     let targetWidth = 0;
     let targetHeight = 0;
     let needsResize = true;
+    let isMobile = false;
 
+    // Estruturas das texturas
     let cols = 0;
     let rows = 0;
     let points = [];
-    let isMobile = false;
+    let lowPolyPoints = [];
+    let lpCols = 0;
+    let lpRows = 0;
+    let molNodes = [];
 
     let elapsedTime = 10;
     let lastTimestamp = 0;
@@ -682,8 +800,81 @@ function initEmeraldCyberWaves() {
 
             if (prefersReducedMotion) {
                 aplicarResize();
-                renderizarFrame(elapsedTime);
+                renderizarFrame(elapsedTime, 0);
             }
+        }
+    }
+
+    function construirEstruturas() {
+        // 1. Grade Cyber Waves
+        const esp = width < 640 ? 82 : width < 1024 ? 66 : 56;
+        const ovX = esp * 1.4;
+        const ovY = esp * 1.4;
+
+        cols = Math.max(7, Math.ceil((width + ovX * 2) / esp) + 1);
+        rows = Math.max(8, Math.ceil((height + ovY * 2) / esp) + 1);
+
+        const stepX = (width + ovX * 2) / (cols - 1);
+        const stepY = (height + ovY * 2) / (rows - 1);
+
+        points = new Array(cols * rows);
+        for (let r = 0; r < rows; r++) {
+            const baseY = -ovY + r * stepY;
+            const ny = r / (rows - 1);
+            for (let c = 0; c < cols; c++) {
+                const baseX = -ovX + c * stepX;
+                const nx = c / (cols - 1);
+                points[r * cols + c] = { baseX, baseY, nx, ny, x: baseX, y: baseY, z: 0, peak: 0.5, slope: 0 };
+            }
+        }
+
+        // 2. Grade Low Poly Terroso / Geométrico
+        const lpEsp = width < 640 ? 115 : 135;
+        lpCols = Math.max(6, Math.ceil((width + lpEsp * 2) / lpEsp) + 1);
+        lpRows = Math.max(6, Math.ceil((height + lpEsp * 2) / lpEsp) + 1);
+        const lpStepX = (width + lpEsp * 2) / (lpCols - 1);
+        const lpStepY = (height + lpEsp * 2) / (lpRows - 1);
+
+        lowPolyPoints = new Array(lpCols * lpRows);
+        for (let r = 0; r < lpRows; r++) {
+            for (let c = 0; c < lpCols; c++) {
+                const seed = Math.sin(r * 127.1 + c * 311.7) * 43758.5453;
+                const rnd1 = seed - Math.floor(seed);
+                const seed2 = Math.sin(r * 269.5 + c * 183.3) * 43758.5453;
+                const rnd2 = seed2 - Math.floor(seed2);
+
+                const baseX = -lpEsp + c * lpStepX + (rnd1 - 0.5) * lpStepX * 0.58;
+                const baseY = -lpEsp + r * lpStepY + (rnd2 - 0.5) * lpStepY * 0.58;
+
+                lowPolyPoints[r * lpCols + c] = {
+                    baseX,
+                    baseY,
+                    x: baseX,
+                    y: baseY,
+                    phase: rnd1 * TWO_PI,
+                    amp: 6 + rnd2 * 10,
+                    tone: rnd2
+                };
+            }
+        }
+
+        // 3. Nós Molecular Network
+        const nodeCount = width < 640 ? 28 : width < 1024 ? 44 : 64;
+        molNodes = [];
+        for (let i = 0; i < nodeCount; i++) {
+            const ang = Math.random() * TWO_PI;
+            const speed = 7 + Math.random() * 14;
+            molNodes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: Math.cos(ang) * speed,
+                vy: Math.sin(ang) * speed,
+                radius: 2 + Math.random() * 3.2,
+                isHex: Math.random() < 0.38,
+                rot: Math.random() * TWO_PI,
+                rotSpeed: (Math.random() - 0.5) * 0.35,
+                phase: Math.random() * TWO_PI
+            });
         }
     }
 
@@ -699,47 +890,28 @@ function initEmeraldCyberWaves() {
         canvas.height = Math.round(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        construirGrade();
+        construirEstruturas();
         needsResize = false;
     }
 
-    function construirGrade() {
-        const espacamento = width < 640 ? 82 : width < 1024 ? 66 : 56;
-        const overscanX = espacamento * 1.4;
-        const overscanY = espacamento * 1.4;
+    function desenharFadeExtremidades() {
+        const fadeAltura = Math.min(110, height * 0.14);
 
-        cols = Math.max(7, Math.ceil((width + overscanX * 2) / espacamento) + 1);
-        rows = Math.max(8, Math.ceil((height + overscanY * 2) / espacamento) + 1);
+        const gradTopo = ctx.createLinearGradient(0, 0, 0, fadeAltura);
+        gradTopo.addColorStop(0, `rgba(${paleta.fadeTopo}, 0.90)`);
+        gradTopo.addColorStop(1, `rgba(${paleta.fadeTopo}, 0)`);
+        ctx.fillStyle = gradTopo;
+        ctx.fillRect(0, 0, width, fadeAltura);
 
-        const stepX = (width + overscanX * 2) / (cols - 1);
-        const stepY = (height + overscanY * 2) / (rows - 1);
-
-        points = new Array(cols * rows);
-
-        for (let r = 0; r < rows; r++) {
-            const baseY = -overscanY + r * stepY;
-            const ny = r / (rows - 1);
-
-            for (let c = 0; c < cols; c++) {
-                const baseX = -overscanX + c * stepX;
-                const nx = c / (cols - 1);
-
-                points[r * cols + c] = {
-                    baseX,
-                    baseY,
-                    nx,
-                    ny,
-                    x: baseX,
-                    y: baseY,
-                    z: 0,
-                    peak: 0.5,
-                    slope: 0
-                };
-            }
-        }
+        const gradBase = ctx.createLinearGradient(0, height - fadeAltura, 0, height);
+        gradBase.addColorStop(0, `rgba(${paleta.fadeTopo}, 0)`);
+        gradBase.addColorStop(1, `rgba(${paleta.fadeBase}, 0.92)`);
+        ctx.fillStyle = gradBase;
+        ctx.fillRect(0, height - fadeAltura, width, fadeAltura);
     }
 
-    function atualizarOndas(t) {
+    // Textura A: Cyber Waves
+    function renderCyberWaves(t) {
         const amplitude = isMobile ? 24 : 36;
         const halfW = width * 0.5;
         const p1 = t * VEL_ONDA_1;
@@ -748,15 +920,12 @@ function initEmeraldCyberWaves() {
 
         for (let i = 0; i < points.length; i++) {
             const pt = points[i];
-
             const w1 = Math.sin(pt.nx * 5.2 - p1 + pt.ny * 1.35) * 0.46;
             const w2 = Math.cos(pt.nx * 3.1 + pt.ny * 4.8 + p2) * 0.34;
             const w3 = Math.sin(pt.nx * 6.4 - pt.ny * 3.3 - p3) * 0.20;
-
             const h = w1 + w2 + w3;
             const z = h * amplitude;
             const peak = Math.max(0, Math.min(1, (h + 1) * 0.5));
-
             const perspectiva = 1 + z * 0.0016;
             const derivaX = Math.sin(pt.ny * 2.8 + p2) * (isMobile ? 4 : 7);
 
@@ -766,10 +935,6 @@ function initEmeraldCyberWaves() {
             pt.x = halfW + (pt.baseX - halfW) * perspectiva + derivaX;
             pt.y = pt.baseY - z * 0.9;
         }
-    }
-
-    function desenharSuperficie() {
-        ctx.clearRect(0, 0, width, height);
 
         const facetPaths = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
         const edgePaths = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
@@ -816,10 +981,10 @@ function initEmeraldCyberWaves() {
         }
 
         const facetStyles = [
-            `rgba(${CORES.petroleo}, 0.045)`,
-            `rgba(${CORES.profundo}, 0.065)`,
-            `rgba(${CORES.medio}, 0.085)`,
-            `rgba(${CORES.turquesa}, 0.115)`
+            `rgba(${paleta.c1}, 0.06)`,
+            `rgba(${paleta.c2}, 0.08)`,
+            `rgba(${paleta.c3}, 0.10)`,
+            `rgba(${paleta.c4}, 0.13)`
         ];
 
         for (let i = 0; i < 4; i++) {
@@ -828,10 +993,10 @@ function initEmeraldCyberWaves() {
         }
 
         const edgeStyles = [
-            `rgba(${CORES.petroleo}, 0.24)`,
-            `rgba(${CORES.profundo}, 0.26)`,
-            `rgba(${CORES.medio}, 0.30)`,
-            `rgba(${CORES.turquesa}, 0.38)`
+            `rgba(${paleta.c1}, 0.26)`,
+            `rgba(${paleta.c2}, 0.28)`,
+            `rgba(${paleta.c3}, 0.32)`,
+            `rgba(${paleta.c4}, 0.40)`
         ];
 
         ctx.lineWidth = isMobile ? 0.65 : 0.8;
@@ -844,7 +1009,6 @@ function initEmeraldCyberWaves() {
 
         for (let i = 0; i < points.length; i++) {
             const pt = points[i];
-
             if (pt.x < -30 || pt.x > width + 30 || pt.y < -30 || pt.y > height + 30) continue;
 
             const size = (isMobile ? 1.8 : 2.1) + pt.peak * (isMobile ? 1.6 : 2.2);
@@ -869,52 +1033,205 @@ function initEmeraldCyberWaves() {
             if (pt.peak > 0.70) {
                 const intensidade = (pt.peak - 0.70) / 0.30;
                 const haloRaio = (isMobile ? 9 : 13) + intensidade * (isMobile ? 6 : 9);
-
-                ctx.globalAlpha = intensidade * (isMobile ? 0.55 : 0.72);
-                ctx.drawImage(
-                    glowSprite,
-                    pt.x - haloRaio,
-                    pt.y - haloRaio,
-                    haloRaio * 2,
-                    haloRaio * 2
-                );
+                ctx.globalAlpha = intensidade * (isMobile ? 0.50 : 0.68);
+                ctx.drawImage(glowSprite, pt.x - haloRaio, pt.y - haloRaio, haloRaio * 2, haloRaio * 2);
                 ctx.globalAlpha = 1;
             }
         }
 
         const triStyles = [
-            `rgba(${CORES.profundo}, 0.42)`,
-            `rgba(${CORES.medio}, 0.58)`,
-            `rgba(${CORES.turquesa}, 0.74)`,
-            `rgba(${CORES.menta}, 0.92)`
+            `rgba(${paleta.c2}, 0.44)`,
+            `rgba(${paleta.c3}, 0.60)`,
+            `rgba(${paleta.c4}, 0.76)`,
+            `rgba(${paleta.c5}, 0.92)`
         ];
 
         for (let i = 0; i < 4; i++) {
             ctx.fillStyle = triStyles[i];
             ctx.fill(triPaths[i]);
         }
-
-        const fadeAltura = Math.min(110, height * 0.14);
-
-        const gradTopo = ctx.createLinearGradient(0, 0, 0, fadeAltura);
-        gradTopo.addColorStop(0, 'rgba(0, 0, 0, 0.92)');
-        gradTopo.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = gradTopo;
-        ctx.fillRect(0, 0, width, fadeAltura);
-
-        const gradBase = ctx.createLinearGradient(0, height - fadeAltura, 0, height);
-        gradBase.addColorStop(0, 'rgba(0, 0, 0, 0)');
-        gradBase.addColorStop(1, 'rgba(0, 0, 0, 0.95)');
-        ctx.fillStyle = gradBase;
-        ctx.fillRect(0, height - fadeAltura, width, fadeAltura);
     }
 
-    function renderizarFrame(t) {
+    // Textura B: Low Poly Terroso / Geométrico
+    function renderLowPoly(t) {
+        for (let i = 0; i < lowPolyPoints.length; i++) {
+            const p = lowPolyPoints[i];
+            p.x = p.baseX + Math.cos(t * 0.28 + p.phase) * p.amp;
+            p.y = p.baseY + Math.sin(t * 0.24 + p.phase) * p.amp;
+        }
+
+        const fills = [
+            `rgba(${paleta.c1}, 0.24)`,
+            `rgba(${paleta.c2}, 0.17)`,
+            `rgba(${paleta.c3}, 0.13)`,
+            `rgba(${paleta.c4}, 0.11)`
+        ];
+
+        const paths = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
+        const edgePath = new Path2D();
+
+        for (let r = 0; r < lpRows - 1; r++) {
+            for (let c = 0; c < lpCols - 1; c++) {
+                const p00 = lowPolyPoints[r * lpCols + c];
+                const p10 = lowPolyPoints[r * lpCols + c + 1];
+                const p01 = lowPolyPoints[(r + 1) * lpCols + c];
+                const p11 = lowPolyPoints[(r + 1) * lpCols + c + 1];
+
+                const shade1 = Math.floor(((p00.tone + p10.tone + Math.sin(t * 0.35 + r + c) * 0.15 + 1) % 1) * 4);
+                const t1 = Math.max(0, Math.min(3, shade1));
+                paths[t1].moveTo(p00.x, p00.y);
+                paths[t1].lineTo(p10.x, p10.y);
+                paths[t1].lineTo(p11.x, p11.y);
+                paths[t1].closePath();
+
+                const shade2 = Math.floor(((p01.tone + p11.tone + Math.cos(t * 0.30 + r - c) * 0.15 + 1) % 1) * 4);
+                const t2 = Math.max(0, Math.min(3, shade2));
+                paths[t2].moveTo(p00.x, p00.y);
+                paths[t2].lineTo(p11.x, p11.y);
+                paths[t2].lineTo(p01.x, p01.y);
+                paths[t2].closePath();
+
+                edgePath.moveTo(p00.x, p00.y);
+                edgePath.lineTo(p10.x, p10.y);
+                edgePath.moveTo(p00.x, p00.y);
+                edgePath.lineTo(p01.x, p01.y);
+                edgePath.moveTo(p00.x, p00.y);
+                edgePath.lineTo(p11.x, p11.y);
+            }
+        }
+
+        for (let i = 0; i < 4; i++) {
+            ctx.fillStyle = fills[i];
+            ctx.fill(paths[i]);
+        }
+
+        ctx.strokeStyle = `rgba(${paleta.c3}, 0.24)`;
+        ctx.lineWidth = 0.85;
+        ctx.stroke(edgePath);
+    }
+
+    // Textura C: Halftone Wave
+    function renderHalftoneWave(t) {
+        const esp = isMobile ? 28 : 24;
+        const hCols = Math.ceil(width / esp) + 2;
+        const hRows = Math.ceil(height / esp) + 2;
+
+        for (let r = 0; r < hRows; r++) {
+            const yBase = r * esp;
+            const ny = r / hRows;
+
+            for (let c = 0; c < hCols; c++) {
+                const x = c * esp;
+                const nx = c / hCols;
+
+                const wave =
+                    Math.sin(nx * 6.5 - t * 0.75 + ny * 3.0) * 0.55 +
+                    Math.cos(nx * 3.8 + ny * 5.2 + t * 0.52) * 0.45;
+
+                const norm = (wave + 1) * 0.5; // 0..1
+                const y = yBase + wave * 9;
+                const radius = 0.9 + Math.pow(norm, 1.55) * (isMobile ? 4.2 : 5.2);
+                const alpha = 0.10 + norm * 0.42;
+
+                ctx.fillStyle =
+                    norm > 0.74
+                        ? `rgba(${paleta.c5}, ${alpha.toFixed(3)})`
+                        : norm > 0.46
+                            ? `rgba(${paleta.c4}, ${alpha.toFixed(3)})`
+                            : `rgba(${paleta.c2}, ${alpha.toFixed(3)})`;
+
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, TWO_PI);
+                ctx.fill();
+            }
+        }
+    }
+
+    // Textura D: Molecular Network
+    function renderMolecular(dt, t) {
+        const maxDist = isMobile ? 130 : 175;
+
+        for (let i = 0; i < molNodes.length; i++) {
+            const n = molNodes[i];
+            n.x += n.vx * dt;
+            n.y += n.vy * dt;
+            n.rot += n.rotSpeed * dt;
+
+            if (n.x < -20) n.x = width + 20;
+            if (n.x > width + 20) n.x = -20;
+            if (n.y < -20) n.y = height + 20;
+            if (n.y > height + 20) n.y = -20;
+        }
+
+        // Conexões
+        for (let i = 0; i < molNodes.length; i++) {
+            const a = molNodes[i];
+            let linksCount = 0;
+
+            for (let j = i + 1; j < molNodes.length; j++) {
+                if (linksCount >= 3) break;
+                const b = molNodes[j];
+                const dist = Math.hypot(b.x - a.x, b.y - a.y);
+
+                if (dist < maxDist) {
+                    const fade = 1 - dist / maxDist;
+                    ctx.strokeStyle = `rgba(${paleta.c3}, ${(fade * 0.32).toFixed(3)})`;
+                    ctx.lineWidth = 0.85;
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.lineTo(b.x, b.y);
+                    ctx.stroke();
+                    linksCount++;
+                }
+            }
+        }
+
+        // Nós e hexágonos
+        for (let i = 0; i < molNodes.length; i++) {
+            const n = molNodes[i];
+            const pulse = 0.78 + 0.22 * Math.sin(t * 1.1 + n.phase);
+
+            if (n.isHex) {
+                const rad = n.radius * 4.2;
+                ctx.beginPath();
+                for (let s = 0; s < 6; s++) {
+                    const a = n.rot + (s * Math.PI) / 3;
+                    const px = n.x + Math.cos(a) * rad;
+                    const py = n.y + Math.sin(a) * rad;
+                    if (s === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+                ctx.strokeStyle = `rgba(${paleta.c4}, ${(0.38 * pulse).toFixed(3)})`;
+                ctx.lineWidth = 1.05;
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = `rgba(${paleta.c5}, ${(0.62 * pulse).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.radius, 0, TWO_PI);
+            ctx.fill();
+        }
+    }
+
+    function renderizarFrame(t, dt) {
         if (needsResize) {
             aplicarResize();
         }
-        atualizarOndas(t);
-        desenharSuperficie();
+
+        ctx.clearRect(0, 0, width, height);
+
+        if (currentTexture === 'low-poly') {
+            renderLowPoly(t);
+        } else if (currentTexture === 'halftone-wave') {
+            renderHalftoneWave(t);
+        } else if (currentTexture === 'molecular') {
+            renderMolecular(dt, t);
+        } else {
+            renderCyberWaves(t);
+        }
+
+        desenharFadeExtremidades();
     }
 
     function loop(timestamp) {
@@ -923,21 +1240,18 @@ function initEmeraldCyberWaves() {
             return;
         }
 
-        if (!lastTimestamp) {
-            lastTimestamp = timestamp;
-        }
-
+        if (!lastTimestamp) lastTimestamp = timestamp;
         const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
         lastTimestamp = timestamp;
         elapsedTime += dt;
 
-        renderizarFrame(elapsedTime);
+        renderizarFrame(elapsedTime, dt);
         rafId = requestAnimationFrame(loop);
     }
 
     function iniciarAnimacao() {
         if (prefersReducedMotion) {
-            renderizarFrame(elapsedTime);
+            renderizarFrame(elapsedTime, 0);
             return;
         }
 
@@ -955,44 +1269,43 @@ function initEmeraldCyberWaves() {
         lastTimestamp = 0;
     }
 
+    window.addEventListener('portfolio:visualchange', (e) => {
+        if (!e.detail) return;
+        currentTheme = e.detail.theme || currentTheme;
+        currentTexture = e.detail.texture || currentTexture;
+        paleta = getCanvasPalette(currentTheme);
+        atualizarGlowSprite();
+        renderizarFrame(elapsedTime, 0);
+    });
+
     if (typeof ResizeObserver !== 'undefined') {
-        const resizeObserver = new ResizeObserver(() => {
-            medirContainer();
-        });
-        resizeObserver.observe(container);
+        new ResizeObserver(medirContainer).observe(container);
     } else {
         window.addEventListener('resize', medirContainer, { passive: true });
     }
 
     document.addEventListener('visibilitychange', () => {
         isPageVisible = !document.hidden;
-        if (isPageVisible) {
-            iniciarAnimacao();
-        } else {
-            pausarAnimacao();
-        }
+        if (isPageVisible) iniciarAnimacao();
+        else pausarAnimacao();
     });
 
     if (typeof IntersectionObserver !== 'undefined') {
-        const intersectionObserver = new IntersectionObserver(
+        new IntersectionObserver(
             (entries) => {
                 isInViewport = entries[0].isIntersecting;
-                if (isInViewport) {
-                    iniciarAnimacao();
-                } else {
-                    pausarAnimacao();
-                }
+                if (isInViewport) iniciarAnimacao();
+                else pausarAnimacao();
             },
             { threshold: 0 }
-        );
-        intersectionObserver.observe(container);
+        ).observe(container);
     }
 
     const onMotionChange = (e) => {
         prefersReducedMotion = e.matches;
         if (prefersReducedMotion) {
             pausarAnimacao();
-            renderizarFrame(elapsedTime);
+            renderizarFrame(elapsedTime, 0);
         } else {
             iniciarAnimacao();
         }
@@ -1008,7 +1321,187 @@ function initEmeraldCyberWaves() {
     iniciarAnimacao();
 }
 
-function initEmeraldMolecularFooter() {
+// =========================================
+// CARD MEUS PROJETOS — DOTTED MESH WAVE EM ROXO
+// =========================================
+function initProjetosDottedMeshWave() {
+    const card = document.querySelector('.card-projetos');
+    const canvas = document.getElementById('projetosDottedWaveCanvas');
+    if (!card || !canvas) return;
+
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let prefersReducedMotion = reducedMotionQuery.matches;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let elapsedTime = 0;
+    let lastTimestamp = 0;
+    let rafId = null;
+    let isPageVisible = !document.hidden;
+    let isInViewport = true;
+
+    function aplicarResize() {
+        const rect = card.getBoundingClientRect();
+        const w = Math.max(1, Math.round(rect.width));
+        const h = Math.max(1, Math.round(rect.height));
+
+        if (Math.abs(w - width) < 2 && Math.abs(h - height) < 2) return;
+
+        width = w;
+        height = h;
+        dpr = Math.min(window.devicePixelRatio || 1, width < 768 ? 1.5 : 2);
+
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        renderizar(elapsedTime);
+    }
+
+    function renderizar(t) {
+        if (width < 4 || height < 4) return;
+        ctx.clearRect(0, 0, width, height);
+
+        const cols = width < 320 ? 14 : width < 640 ? 22 : 34;
+        const rows = height < 140 ? 6 : height < 320 ? 10 : 14;
+
+        const padX = width * 0.04;
+        const startY = height * 0.14;
+        const spanX = width - padX * 2;
+        const spanY = height * 0.78;
+
+        for (let r = 0; r < rows; r++) {
+            const v = rows > 1 ? r / (rows - 1) : 0.5;
+            const perspectiva = 0.72 + v * 0.34;
+            const linhaBaseY = startY + v * spanY;
+
+            ctx.beginPath();
+            for (let c = 0; c < cols; c++) {
+                const u = cols > 1 ? c / (cols - 1) : 0.5;
+                const onda =
+                    Math.sin(u * 5.2 + t * 0.85 + v * 2.4) * 11 +
+                    Math.cos(u * 3.1 - t * 0.65 + v * 4.0) * 6;
+
+                const x = width * 0.5 + (padX + u * spanX - width * 0.5) * perspectiva;
+                const y = linhaBaseY + onda * (0.6 + v * 0.55);
+
+                if (c === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = `rgba(168, 85, 247, ${(0.07 + v * 0.08).toFixed(3)})`;
+            ctx.lineWidth = 0.75;
+            ctx.stroke();
+
+            for (let c = 0; c < cols; c++) {
+                const u = cols > 1 ? c / (cols - 1) : 0.5;
+                const onda =
+                    Math.sin(u * 5.2 + t * 0.85 + v * 2.4) * 11 +
+                    Math.cos(u * 3.1 - t * 0.65 + v * 4.0) * 6;
+
+                const x = width * 0.5 + (padX + u * spanX - width * 0.5) * perspectiva;
+                const y = linhaBaseY + onda * (0.6 + v * 0.55);
+
+                const pico = (onda + 17) / 34;
+                const raio = 1.05 + pico * 1.45 * (0.75 + v * 0.4);
+                const alpha = (0.16 + pico * 0.42) * (0.65 + v * 0.35);
+
+                ctx.fillStyle =
+                    pico > 0.72
+                        ? `rgba(216, 180, 254, ${alpha.toFixed(3)})`
+                        : `rgba(168, 85, 247, ${alpha.toFixed(3)})`;
+
+                ctx.beginPath();
+                ctx.arc(x, y, raio, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+    }
+
+    function loop(timestamp) {
+        if (!isPageVisible || !isInViewport || prefersReducedMotion) {
+            rafId = null;
+            return;
+        }
+
+        if (!lastTimestamp) lastTimestamp = timestamp;
+        const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
+        lastTimestamp = timestamp;
+        elapsedTime += dt;
+
+        renderizar(elapsedTime);
+        rafId = requestAnimationFrame(loop);
+    }
+
+    function iniciar() {
+        if (prefersReducedMotion) {
+            renderizar(elapsedTime);
+            return;
+        }
+        if (!rafId && isPageVisible && isInViewport) {
+            lastTimestamp = 0;
+            rafId = requestAnimationFrame(loop);
+        }
+    }
+
+    function pausar() {
+        if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+        lastTimestamp = 0;
+    }
+
+    if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(aplicarResize).observe(card);
+    } else {
+        window.addEventListener('resize', aplicarResize, { passive: true });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        isPageVisible = !document.hidden;
+        if (isPageVisible) iniciar();
+        else pausar();
+    });
+
+    if (typeof IntersectionObserver !== 'undefined') {
+        new IntersectionObserver(
+            (entries) => {
+                isInViewport = entries[0].isIntersecting;
+                if (isInViewport) iniciar();
+                else pausar();
+            },
+            { threshold: 0 }
+        ).observe(card);
+    }
+
+    const onMotionChange = (e) => {
+        prefersReducedMotion = e.matches;
+        if (prefersReducedMotion) {
+            pausar();
+            renderizar(elapsedTime);
+        } else {
+            iniciar();
+        }
+    };
+
+    if (typeof reducedMotionQuery.addEventListener === 'function') {
+        reducedMotionQuery.addEventListener('change', onMotionChange);
+    } else if (typeof reducedMotionQuery.addListener === 'function') {
+        reducedMotionQuery.addListener(onMotionChange);
+    }
+
+    aplicarResize();
+    iniciar();
+}
+
+// =========================================
+// FOOTER — MOLECULAR NETWORK (EMERALD ESCURO / MOCHA)
+// =========================================
+function initFooterMolecularCanvas() {
     const footer = document.getElementById('contato');
     const canvas = document.getElementById('footerMolecularCanvas');
     if (!footer || !canvas) return;
@@ -1016,18 +1509,12 @@ function initEmeraldMolecularFooter() {
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
-    const PALETA = {
-        menta: '85, 242, 201',     // #55F2C9
-        turquesa: '72, 207, 171',  // #48CFAB
-        medio: '58, 166, 137',     // #3AA689
-        profundo: '44, 125, 103',  // #2C7D67
-        petroleo: '22, 76, 66',    // #164C42
-        gelo: '242, 245, 244'      // #F2F5F4
-    };
-
     const TWO_PI = Math.PI * 2;
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let prefersReducedMotion = reducedMotionQuery.matches;
+
+    let currentTheme = document.documentElement.getAttribute('data-theme') || 'emerald';
+    let PALETA = getCanvasPalette(currentTheme);
 
     let width = 0;
     let height = 0;
@@ -1091,18 +1578,8 @@ function initEmeraldMolecularFooter() {
 
         for (let i = 0; i < hexCount; i++) {
             const roll = Math.random();
-            let type;
-            if (roll < 0.50) {
-                type = 'hollow';
-            } else if (roll < 0.82) {
-                type = 'filled';
-            } else {
-                type = 'highlight';
-            }
-
-            const baseRadius = isMobile
-                ? randomBetween(11, 24)
-                : randomBetween(13, 34);
+            const type = roll < 0.50 ? 'hollow' : roll < 0.82 ? 'filled' : 'highlight';
+            const baseRadius = isMobile ? randomBetween(11, 24) : randomBetween(13, 34);
 
             let pos = gerarPosicaoOrganica(baseRadius);
             for (let attempt = 0; attempt < 10; attempt++) {
@@ -1136,9 +1613,7 @@ function initEmeraldMolecularFooter() {
                 wanderPhase: randomBetween(0, TWO_PI),
                 rotation: randomBetween(0, TWO_PI),
                 rotSpeed: randomBetween(-0.14, 0.14),
-                lineWidth: type === 'highlight'
-                    ? randomBetween(1.2, 1.8)
-                    : randomBetween(0.8, 1.45),
+                lineWidth: type === 'highlight' ? randomBetween(1.2, 1.8) : randomBetween(0.8, 1.45),
                 baseAlpha: type === 'filled'
                     ? randomBetween(0.20, 0.42)
                     : type === 'highlight'
@@ -1147,10 +1622,8 @@ function initEmeraldMolecularFooter() {
                 pulseSpeed: randomBetween(0.45, 1.1),
                 pulsePhase: randomBetween(0, TWO_PI),
                 scaleAmp: randomBetween(0.02, 0.06),
-                strokeColor: type === 'highlight'
-                    ? PALETA.menta
-                    : Math.random() < 0.5 ? PALETA.profundo : PALETA.turquesa,
-                fillColor: Math.random() < 0.65 ? PALETA.petroleo : PALETA.medio,
+                useAltStroke: Math.random() < 0.5,
+                useAltFill: Math.random() < 0.65,
                 hasInnerHex: type !== 'filled' && Math.random() < 0.28
             });
         }
@@ -1167,7 +1640,7 @@ function initEmeraldMolecularFooter() {
                 vx: Math.cos(pAngle) * pSpeed,
                 vy: Math.sin(pAngle) * pSpeed,
                 radius: isAccent ? randomBetween(1.6, 2.6) : randomBetween(1.0, 2.0),
-                color: isAccent ? PALETA.menta : isIce ? PALETA.gelo : PALETA.turquesa,
+                kind: isAccent ? 'accent' : isIce ? 'ice' : 'base',
                 baseAlpha: isAccent ? randomBetween(0.45, 0.85) : randomBetween(0.22, 0.52),
                 pulseSpeed: randomBetween(0.6, 1.6),
                 pulsePhase: randomBetween(0, TWO_PI),
@@ -1194,7 +1667,7 @@ function initEmeraldMolecularFooter() {
                 angle: baseAngle,
                 bendAngle: baseAngle + (Math.PI / 3) * bendDir,
                 alpha: randomBetween(0.16, 0.34),
-                color: Math.random() < 0.35 ? PALETA.turquesa : PALETA.profundo,
+                bright: Math.random() < 0.35,
                 pulsePhase: randomBetween(0, TWO_PI)
             });
         }
@@ -1316,11 +1789,8 @@ function initEmeraldMolecularFooter() {
             const ang = rotation + (s * Math.PI) / 3;
             const px = cx + Math.cos(ang) * radius;
             const py = cy + Math.sin(ang) * radius;
-            if (s === 0) {
-                ctx.moveTo(px, py);
-            } else {
-                ctx.lineTo(px, py);
-            }
+            if (s === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
         }
         ctx.closePath();
     }
@@ -1335,9 +1805,7 @@ function initEmeraldMolecularFooter() {
             for (let j = i + 1; j < hexagons.length; j++) {
                 if (conexoesAtuais >= 2) break;
                 const b = hexagons[j];
-                const dx = b.x - a.x;
-                const dy = b.y - a.y;
-                const dist = Math.hypot(dx, dy);
+                const dist = Math.hypot(b.x - a.x, b.y - a.y);
 
                 if (dist > (a.radius + b.radius) * 0.9 && dist < maxDist) {
                     const fade = 1 - dist / maxDist;
@@ -1348,8 +1816,8 @@ function initEmeraldMolecularFooter() {
 
                     const isHighlightLink = a.type === 'highlight' || b.type === 'highlight';
                     ctx.strokeStyle = isHighlightLink
-                        ? `rgba(${PALETA.turquesa}, ${(alpha * 1.15).toFixed(3)})`
-                        : `rgba(${PALETA.profundo}, ${alpha.toFixed(3)})`;
+                        ? `rgba(${PALETA.c4}, ${(alpha * 1.15).toFixed(3)})`
+                        : `rgba(${PALETA.c2}, ${alpha.toFixed(3)})`;
                     ctx.lineWidth = isHighlightLink ? 1.0 : 0.75;
 
                     ctx.beginPath();
@@ -1360,7 +1828,7 @@ function initEmeraldMolecularFooter() {
                     if (fade > 0.45 && (i + j) % 3 === 0) {
                         const mx = (a.x + b.x) * 0.5;
                         const my = (a.y + b.y) * 0.5;
-                        ctx.fillStyle = `rgba(${PALETA.menta}, ${(alpha * 1.8).toFixed(3)})`;
+                        ctx.fillStyle = `rgba(${PALETA.c5}, ${(alpha * 1.8).toFixed(3)})`;
                         ctx.beginPath();
                         ctx.arc(mx, my, 1.5, 0, TWO_PI);
                         ctx.fill();
@@ -1386,7 +1854,7 @@ function initEmeraldMolecularFooter() {
             const x2 = x1 + Math.cos(tr.bendAngle) * tr.seg2;
             const y2 = y1 + Math.sin(tr.bendAngle) * tr.seg2;
 
-            ctx.strokeStyle = `rgba(${tr.color}, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(${tr.bright ? PALETA.c4 : PALETA.c2}, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 0.9;
             ctx.beginPath();
             ctx.moveTo(tr.x, tr.y);
@@ -1394,7 +1862,7 @@ function initEmeraldMolecularFooter() {
             ctx.lineTo(x2, y2);
             ctx.stroke();
 
-            ctx.fillStyle = `rgba(${PALETA.menta}, ${(alpha * 1.45).toFixed(3)})`;
+            ctx.fillStyle = `rgba(${PALETA.c5}, ${(alpha * 1.45).toFixed(3)})`;
             ctx.beginPath();
             ctx.arc(tr.x, tr.y, 1.6, 0, TWO_PI);
             ctx.arc(x2, y2, 1.6, 0, TWO_PI);
@@ -1411,19 +1879,22 @@ function initEmeraldMolecularFooter() {
 
             if (alpha < 0.02) continue;
 
+            const strokeCol = h.type === 'highlight' ? PALETA.c5 : h.useAltStroke ? PALETA.c2 : PALETA.c4;
+            const fillCol = h.useAltFill ? PALETA.c1 : PALETA.c3;
+
             ctx.save();
             tracarCaminhoHexagono(h.x, h.y, h.radius, h.rotation);
 
             if (h.type === 'filled') {
-                ctx.fillStyle = `rgba(${h.fillColor}, ${(alpha * 0.72).toFixed(3)})`;
+                ctx.fillStyle = `rgba(${fillCol}, ${(alpha * 0.72).toFixed(3)})`;
                 ctx.fill();
-                ctx.strokeStyle = `rgba(${PALETA.profundo}, ${(alpha * 0.95).toFixed(3)})`;
+                ctx.strokeStyle = `rgba(${PALETA.c2}, ${(alpha * 0.95).toFixed(3)})`;
                 ctx.lineWidth = h.lineWidth;
                 ctx.stroke();
             } else if (h.type === 'highlight') {
-                ctx.shadowColor = `rgba(${PALETA.menta}, ${(alpha * 0.65).toFixed(3)})`;
+                ctx.shadowColor = `rgba(${PALETA.c5}, ${(alpha * 0.65).toFixed(3)})`;
                 ctx.shadowBlur = isMobile ? 8 : 12;
-                ctx.strokeStyle = `rgba(${PALETA.menta}, ${alpha.toFixed(3)})`;
+                ctx.strokeStyle = `rgba(${PALETA.c5}, ${alpha.toFixed(3)})`;
                 ctx.lineWidth = h.lineWidth;
                 ctx.stroke();
 
@@ -1433,7 +1904,7 @@ function initEmeraldMolecularFooter() {
                 ctx.arc(h.x, h.y, 1.5, 0, TWO_PI);
                 ctx.fill();
             } else {
-                ctx.strokeStyle = `rgba(${h.strokeColor}, ${alpha.toFixed(3)})`;
+                ctx.strokeStyle = `rgba(${strokeCol}, ${alpha.toFixed(3)})`;
                 ctx.lineWidth = h.lineWidth;
                 ctx.stroke();
             }
@@ -1441,7 +1912,7 @@ function initEmeraldMolecularFooter() {
             if (h.hasInnerHex) {
                 ctx.shadowBlur = 0;
                 tracarCaminhoHexagono(h.x, h.y, h.radius * 0.54, h.rotation);
-                ctx.strokeStyle = `rgba(${h.strokeColor}, ${(alpha * 0.45).toFixed(3)})`;
+                ctx.strokeStyle = `rgba(${strokeCol}, ${(alpha * 0.45).toFixed(3)})`;
                 ctx.lineWidth = 0.7;
                 ctx.stroke();
             }
@@ -1459,12 +1930,14 @@ function initEmeraldMolecularFooter() {
 
             if (alpha < 0.02) continue;
 
+            const col = p.kind === 'accent' ? PALETA.c5 : p.kind === 'ice' ? PALETA.gelo : PALETA.c4;
+
             ctx.save();
             if (p.glow) {
-                ctx.shadowColor = `rgba(${PALETA.menta}, ${(alpha * 0.7).toFixed(3)})`;
+                ctx.shadowColor = `rgba(${PALETA.c5}, ${(alpha * 0.7).toFixed(3)})`;
                 ctx.shadowBlur = 6;
             }
-            ctx.fillStyle = `rgba(${p.color}, ${alpha.toFixed(3)})`;
+            ctx.fillStyle = `rgba(${col}, ${alpha.toFixed(3)})`;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.radius, 0, TWO_PI);
             ctx.fill();
@@ -1486,10 +1959,7 @@ function initEmeraldMolecularFooter() {
             return;
         }
 
-        if (!lastTimestamp) {
-            lastTimestamp = timestamp;
-        }
-
+        if (!lastTimestamp) lastTimestamp = timestamp;
         const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
         lastTimestamp = timestamp;
         elapsedTime += dt;
@@ -1520,37 +1990,34 @@ function initEmeraldMolecularFooter() {
         lastTimestamp = 0;
     }
 
+    window.addEventListener('portfolio:visualchange', (e) => {
+        if (!e.detail || !e.detail.theme) return;
+        currentTheme = e.detail.theme;
+        PALETA = getCanvasPalette(currentTheme);
+        renderizar(elapsedTime);
+    });
+
     if (typeof ResizeObserver !== 'undefined') {
-        const resizeObserver = new ResizeObserver(() => {
-            aplicarResize();
-        });
-        resizeObserver.observe(footer);
+        new ResizeObserver(aplicarResize).observe(footer);
     } else {
         window.addEventListener('resize', aplicarResize, { passive: true });
     }
 
     document.addEventListener('visibilitychange', () => {
         isPageVisible = !document.hidden;
-        if (isPageVisible) {
-            iniciarAnimacao();
-        } else {
-            pausarAnimacao();
-        }
+        if (isPageVisible) iniciarAnimacao();
+        else pausarAnimacao();
     });
 
     if (typeof IntersectionObserver !== 'undefined') {
-        const intersectionObserver = new IntersectionObserver(
+        new IntersectionObserver(
             (entries) => {
                 isInViewport = entries[0].isIntersecting;
-                if (isInViewport) {
-                    iniciarAnimacao();
-                } else {
-                    pausarAnimacao();
-                }
+                if (isInViewport) iniciarAnimacao();
+                else pausarAnimacao();
             },
             { threshold: 0 }
-        );
-        intersectionObserver.observe(footer);
+        ).observe(footer);
     }
 
     const onMotionChange = (e) => {
